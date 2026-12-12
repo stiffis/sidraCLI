@@ -66,8 +66,12 @@ module.exports = async function operate({op, args}) {
   switch (op) {
     case 'status': {
       const item = mk.nowPlayingItem
+      const playingState = window.MusicKit?.PlaybackStates?.playing
+      const playing = typeof mk.playbackState === 'number' && typeof playingState === 'number'
+        ? mk.playbackState === playingState : Boolean(mk.isPlaying)
       return {track: item ? song(item, queue.currentOccurrenceId || item.id) : null,
-        playing: Boolean(mk.isPlaying), positionMS: Math.round((mk.currentPlaybackTime || 0) * 1000),
+        playing, rate: Number.isFinite(mk.playbackRate) ? mk.playbackRate : 1,
+        positionMS: Math.round((mk.currentPlaybackTime || 0) * 1000),
         volume: Math.round(mk.volume * 100), repeat: mk.repeatMode || 0, shuffle: Boolean(mk.shuffleMode)}
     }
     case 'lyrics': {

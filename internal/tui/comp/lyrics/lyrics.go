@@ -171,15 +171,9 @@ func (m *Model) onPlayback(env *comp.Env, e event.PlaybackChanged) {
 			m.rev++
 		}
 	}
-	if e.Changed&(music.FieldPosition|music.FieldState|music.FieldTrack) != 0 {
-		sample := e.Status
-		sample.Known = e.Changed & (music.FieldPosition | music.FieldState | music.FieldTrack)
-		m.status = m.status.Merge(sample)
-		if a := m.activeAt(env.Clock.Now()); a != m.active {
-			m.active = a
-			m.rev++
-		}
-	}
+	// The snapshot includes the sampled playhead even when only the state changed.
+	m.status = e.Status
+	m.Tick(env, env.Clock.Now())
 }
 
 func (m *Model) activeAt(now time.Time) int {
@@ -240,6 +234,7 @@ func (m *Model) Act(env *comp.Env, inv keymap.Invocation) comp.Outcome {
 	case keymap.ActCurrent, keymap.ActFollowOn:
 		if !m.follow {
 			m.follow, m.scrolled = true, false
+			m.active = m.activeAt(env.Clock.Now())
 			m.rev++
 		}
 		return comp.Outcome{Handled: true}
@@ -254,6 +249,8 @@ func (m *Model) Act(env *comp.Env, inv keymap.Invocation) comp.Outcome {
 		m.ensure()
 		if m.follow {
 			m.top = m.anchorTop(m.body())
+		} else {
+			m.active = m.activeAt(env.Clock.Now())
 		}
 		m.follow = !m.follow
 		m.rev++

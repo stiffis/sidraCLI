@@ -31,7 +31,10 @@ module.exports = function fixture(record = () => {}) {
             <translation xml:lang="es"><text for="L1">Amanecer de plata</text></translation>
             <transliteration xml:lang="ja-Latn"><text for="L1">Gin no asa</text></transliteration>
           </metadata></head>
-          <body><div><p begin="0s" i:key="L1">銀の朝</p></div></body></tt>`
+          <body><div>
+            <p begin="0s" i:key="L1">銀の朝</p>
+            <p begin="5s" i:key="L2">青い空</p>
+          </div></body></tt>`
         return {data:{data:[{attributes:{ttmlLocalizations}}]}}
       }
       if(route==='/v1/me/recent/played/tracks') return {data:{data:[track]}}

@@ -7,11 +7,13 @@ import (
 
 func (s *Service) apply(st music.Status, evs []event.Event) ([]event.Event, bool) {
 	prev := s.status
-	diff := prev.Diff(st, s.prof.SeekTol)
+	// Compare with the clock consumers received, including drift over quiet polls.
+	diff := s.published.Diff(st, s.prof.SeekTol)
 	s.status = prev.Merge(st)
 	if diff == 0 {
 		return evs, false
 	}
+	s.published = s.status
 	from, to := trackID(prev), trackID(s.status)
 	changed := diff&music.FieldTrack != 0 && to != "" && to != from
 	if changed {

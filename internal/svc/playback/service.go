@@ -122,6 +122,7 @@ type Service struct {
 	gen    atomic.Uint64
 
 	status     music.Status
+	published  music.Status
 	queue      music.Queue
 	queueKnown bool
 	queueErr   bool
@@ -283,6 +284,7 @@ func (s *Service) swap(b backend.Backend) svc.Out {
 	s.Stop()
 	s.bind(b)
 	s.status, s.queue, s.queueKnown, s.queueErr, s.queueStale = music.Status{}, music.Queue{}, false, false, false
+	s.published = music.Status{}
 	s.health = event.Health{}
 	s.quiet, s.step = 0, 0
 	if !wasStarted {

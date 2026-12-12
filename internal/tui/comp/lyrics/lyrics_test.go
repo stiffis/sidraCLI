@@ -38,6 +38,59 @@ func ready(d music.Lyrics) event.LyricsReady {
 	return event.LyricsReady{Track: song.Ref, Doc: d, Tried: []string{"Cider", "LRCLIB"}}
 }
 
+func TestKaraokeTracksPlayerAcrossPauseResumeAndSeek(t *testing.T) {
+	env := comptest.Env()
+	clk := env.Clock.(*clock.Fake)
+	m := synced(env, comp.Box{W: 40, H: 20}, 0)
+	report := func(changed music.FieldMask, state music.State, position time.Duration) {
+		update := playing(env, position)
+		update.Changed = changed
+		update.Status.Known = music.FieldsFast
+		update.Status.State = state
+		m.Handle(env, update)
+	}
+	check := func(want int) {
+		t.Helper()
+		if got := m.Active(); got != want {
+			t.Fatalf("active verse = %d, want %d", got, want)
+		}
+	}
+	clk.Advance(12 * time.Second)
+	m.Tick(env, clk.Now())
+	check(3)
+	report(music.FieldState, music.StatePaused, 12*time.Second)
+	check(3)
+	clk.Advance(45 * time.Second)
+	m.Tick(env, clk.Now())
+	check(3)
+	if _, ok := m.Deadline(); ok {
+		t.Fatal("karaoke timer ran during the pause")
+	}
+	report(music.FieldState, music.StatePlaying, 12*time.Second)
+	check(3)
+	if at, ok := m.Deadline(); !ok || at.Sub(clk.Now()) != 4*time.Second {
+		t.Fatalf("next verse due %v, want four seconds after resume", at)
+	}
+	report(music.FieldPosition, music.StatePlaying, 32*time.Second)
+	check(8)
+	report(music.FieldPosition, music.StatePlaying, 8*time.Second)
+	check(2)
+}
+
+func TestResumingFollowImmediatelyShowsCurrentVerse(t *testing.T) {
+	for _, resume := range []keymap.Action{keymap.ActCurrent, keymap.ActFollowOn, keymap.ActToggleFollow} {
+		env := comptest.Env()
+		clk := env.Clock.(*clock.Fake)
+		m := synced(env, comp.Box{W: 40, H: 20}, 0)
+		m.Act(env, keymap.Invocation{Action: keymap.ActDown, Count: 1})
+		clk.Advance(22 * time.Second)
+		m.Act(env, keymap.Invocation{Action: resume})
+		if got := m.Active(); got != 5 {
+			t.Errorf("action %v showed verse %d after scrolling, want 5", resume, got)
+		}
+	}
+}
+
 func synced(env *comp.Env, box comp.Box, pos time.Duration) *Model {
 	m := New(env)
 	m.Resize(env, box)

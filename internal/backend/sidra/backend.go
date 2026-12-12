@@ -69,6 +69,7 @@ func (p *player) Status(ctx context.Context, r backend.StatusRequest) (music.Sta
 	var s struct {
 		Track      *song
 		Playing    bool
+		Rate       float64
 		PositionMS int64
 		Volume     int
 		Shuffle    bool
@@ -79,7 +80,7 @@ func (p *player) Status(ctx context.Context, r backend.StatusRequest) (music.Sta
 	}
 	const fields = music.FieldTrack | music.FieldPosition | music.FieldState | music.FieldVolume | music.FieldShuffle | music.FieldRepeat
 	out := music.Status{
-		ObservedAt: p.clock.Now(), Position: milliseconds(s.PositionMS),
+		ObservedAt: p.clock.Now(), Position: milliseconds(s.PositionMS), Rate: s.Rate,
 		Volume: s.Volume, Shuffle: s.Shuffle, Repeat: s.Repeat, Known: r.Want & fields,
 	}
 	if s.Track != nil {

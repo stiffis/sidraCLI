@@ -35,6 +35,23 @@ test('sign-in and document changes have explicit outcomes', async () => {
   await assert.rejects(operate({op: 'status'}), /loading/)
 })
 
+test('the lyric clock follows actual playback state and speed during a stall', async () => {
+  global.window = fixture()
+  const mk = window.__sidraHookedMk
+  const states = window.MusicKit.PlaybackStates
+  states.stalled = 8
+  mk.isPlaying = true
+  mk.currentPlaybackTime = 12.75
+  mk.playbackRate = 1.25
+  mk.playbackState = states.stalled
+  const read = () => operate({op:'status'})
+  let s = await read()
+  assert.deepEqual([s.playing,s.positionMS], [false,12750])
+  mk.playbackState = states.playing
+  s = await read()
+  assert.deepEqual([s.playing,s.positionMS,s.rate], [true,12750,1.25])
+})
+
 test('personal playlists use the library session and preserve track order when playing', async () => {
   const events = []
   global.window = fixture((...args) => events.push(args))

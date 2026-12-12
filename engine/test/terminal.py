@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import pty
+import re
 import select
 import signal
 import struct
@@ -52,6 +53,10 @@ def exercise(root):
 
     def logged(op):
         return f'"op":"{op}"' in log.read_text()
+
+    def active_since(start, verse):
+        plain = re.sub(rb"\x1b\[[0-9;:]*m", b"", screen[start:])
+        return ("› " + verse).encode() in plain
 
     reaped = False
     try:
@@ -105,6 +110,19 @@ def exercise(root):
         until(lambda: b"Amanecer de plata" in screen, "translated verse")
         key(b"p")
         until(lambda: b"Gin no asa" in screen, "pronunciation")
+        start = len(screen)
+        key(b"]")
+        key(b"s")
+        until(lambda: active_since(start, "青い空"), "second verse after seeking forward while paused")
+        key(b"g")
+        key(b"l")
+        key(b"[")
+        key(b"s")
+        until(lambda: '"op":"seek","value":0' in log.read_text(), "backward seek with lyrics closed")
+        start = len(screen)
+        key(b"g")
+        key(b"l")
+        until(lambda: active_since(start, "銀の朝"), "first verse after reopening lyrics")
         key(b"\x03")
         deadline = time.monotonic() + 8
         while time.monotonic() < deadline:

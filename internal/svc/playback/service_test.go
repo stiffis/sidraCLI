@@ -210,6 +210,29 @@ func TestEmptyTrackEmitsPlaybackChangedWithoutTrackChanged(t *testing.T) {
 	}
 }
 
+func TestSmallTimingErrorsCannotAccumulateBeyondPublishedTolerance(t *testing.T) {
+	r := newRig(t, Normal())
+	st := music.Status{Track: song("a"), HasTrack: true, State: music.StatePlaying, Known: music.FieldsFast, ObservedAt: r.clk.Now()}
+	r.s.apply(st, nil)
+	// Three one-second polls during which the media advances only 800 ms each.
+	for i := 1; i <= 3; i++ {
+		st.ObservedAt = st.ObservedAt.Add(time.Second)
+		st.Position += 800 * time.Millisecond
+		evs, _ := r.s.apply(st, nil)
+		if i < 3 && len(evs) != 0 {
+			t.Fatalf("unnecessary redraw after poll %d", i)
+		}
+		if i == 3 && !has(evs, event.KindPlaybackChanged) {
+			t.Fatal("the displayed clock is 600 ms ahead and received no correction")
+		}
+	}
+	st.ObservedAt = st.ObservedAt.Add(time.Second)
+	st.Position += time.Second
+	if evs, _ := r.s.apply(st, nil); len(evs) != 0 {
+		t.Fatalf("steady playback emitted %v after the correction", kinds(evs))
+	}
+}
+
 func TestS12_FirstFailureSilentSecondReported(t *testing.T) {
 	r := newRig(t, V1())
 	r.be.Control().FailNext(fake.EndpointStatus, backend.KindUnreachable)
