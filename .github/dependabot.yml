@@ -8,3 +8,12 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Keep x/ansi and its indirect consumers such as x/cellbuf in the same PR.
+    allow:
+      - dependency-type: direct
+      - dependency-name: "github.com/charmbracelet/*"
+        dependency-type: indirect
+    groups:
+      charmbracelet:
+        patterns:
+          - "github.com/charmbracelet/*"
