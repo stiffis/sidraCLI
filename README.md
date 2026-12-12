@@ -1,21 +1,21 @@
 # sidraCLI
 
 ![Linux](https://img.shields.io/badge/Linux-2D353B?logo=linux&logoColor=white)
-![Go 1.25 o posterior](https://img.shields.io/badge/Go-1.25%2B-007D9C?logo=go&logoColor=white)
+![Go 1.25 or later](https://img.shields.io/badge/Go-1.25%2B-007D9C?logo=go&logoColor=white)
 ![Bubble Tea](https://img.shields.io/badge/Bubble%20Tea-865785)
-![Electron de castLabs](https://img.shields.io/badge/Electron-castLabs-355D73?logo=electron&logoColor=white)
+![castLabs Electron](https://img.shields.io/badge/Electron-castLabs-355D73?logo=electron&logoColor=white)
 ![Node-API](https://img.shields.io/badge/Node--API-52763B?logo=nodedotjs&logoColor=white)
 ![MusicKit](https://img.shields.io/badge/MusicKit-B53E53?logo=applemusic&logoColor=white)
 ![MPRIS](https://img.shields.io/badge/MPRIS-36695D)
-[![GPL 3.0](https://img.shields.io/badge/Licencia-GPLv3-2D353B)](LICENSE)
+[![GNU GPL v3](https://img.shields.io/badge/License-GPLv3-2D353B)](LICENSE)
 
-Cliente de Apple Music para la terminal de Linux. Explora tu biblioteca, organiza la cola y sigue las letras sincronizadas con traducción y pronunciación. Usa los atajos de Vim de lazycider y el motor de reproducción de Sidra en una sola aplicación.
+**Apple Music in your Linux terminal.** Browse your library, rearrange the queue, and follow synced lyrics with Vim keybindings. sidraCLI combines lazycider’s terminal interface with Sidra’s MusicKit integration in one application.
 
-![Playlist j-rock en sidraCLI con la biblioteca, la portada y la cola de reproducción](assets/sidraCLI/main.png)
+![Chicago Essentials in sidraCLI, with the library on the left, tracks in the center, and cover art and the queue on the right](assets/sidraCLI/main.png)
 
-## Inicio rápido
+## Quick start
 
-En una sesión gráfica de Linux, instala los [requisitos de compilación](#compilación-y-pruebas) y ejecuta estos comandos.
+You need a graphical Linux session on x86_64 or arm64, an internet connection, and the [build dependencies](#building-and-testing). Full playback requires an Apple Music account with access to the service.
 
 ```sh
 git clone https://github.com/stiffis/sidraCLI.git
@@ -25,51 +25,67 @@ make build
 ./sidraCLI --login
 ```
 
-La comprobación busca «Bach» en el catálogo real de tu región e imprime el título y el artista de un resultado. No reproduce audio. La primera descarga de los componentes multimedia puede tardar.
+The first build downloads the playback runtime. The `--check` command searches your regional catalog for “Bach” and prints one result without playing audio.
 
-Con `--login`, la ventana de Apple Music se abre junto a la TUI. Inicia sesión en esa ventana y vuelve a la terminal. Puedes cerrar la ventana para ocultarla y seguir escuchando. Para los siguientes arranques basta con `./sidraCLI`. La sesión de Apple se guarda en el perfil propio de sidraCLI. La reproducción completa requiere una cuenta con acceso a Apple Music.
+With `--login`, sign in through the Apple Music window and return to the terminal. You can close the sign-in window and keep listening. sidraCLI saves your session in its own profile. On subsequent launches, run `./sidraCLI`.
 
-## Atajos
+To launch from any directory, run `./install.sh`. The installer builds the app and links `~/.local/bin/sidraCLI` to the launcher in this checkout.
 
-| Teclas | Acción |
+## Keyboard shortcuts
+
+Press the keys in a sequence one at a time. For example, `gl` means press `g`, then `l`.
+
+| Keys | Action |
 | --- | --- |
-| `g`, después `/` | Buscar canciones, artistas, álbumes y playlists en el catálogo. Escribe al menos dos caracteres para ver sugerencias. Tab recorre las opciones e Intro busca. |
-| `j` / `k`, `Intro` | Seleccionar una canción en los resultados y reproducirla. |
-| `Espacio`, `>` / `<` | Pausar o reanudar, avanzar o retroceder. |
-| `gq`, después `gt` dentro de la cola | Mostrar u ocultar la cola y alternar a su historial. Con la cola visible, `Ctrl+w` seguido de `l` enfoca el panel derecho. En la cola, usa `/` para buscar por título o artista y `n` para ir a la siguiente coincidencia. |
-| `ga` | Abrir las acciones de la canción seleccionada. |
-| `[E` | Mover la canción seleccionada al primer lugar de las próximas. |
-| `a` / `A` | Añadir la selección a continuación o al final de la cola. |
-| `]e` / `[e`, `x` | Mover o quitar la entrada seleccionada en la cola. |
-| `:queue clear`, `u` / `Ctrl+r` | Vaciar las siguientes canciones, deshacer o rehacer la edición. |
-| `gl`, `gs`, `g?` | Abrir letras, ajustes o ayuda. |
-| `Ctrl+c` | Salir de la aplicación y cerrar el motor de audio. |
+| `g/` | Search the catalog for songs, artists, albums, and playlists. Type at least two characters for suggestions, use Tab to cycle through them, and press Enter to search. |
+| `j` / `k`, then Enter | Move down or up and play the selected song. |
+| Space, `>` / `<` | Pause or resume, skip forward, or go back. |
+| `Ctrl+w` then `h` / `l` | Focus the pane to the left or right. |
+| `ga` | Open actions for the selected song. |
+| `gq` | Toggle Up Next. With the queue focused, press `gt` to switch between Queue and History. |
+| `/`, then `n` | Search the queue by title or artist and jump to the next match. |
+| `a` / `A` | Add the selection next or at the end of the queue. |
+| `[E` | Move the selected queue entry to play next. |
+| `]e` / `[e`, `x` | Move a queue entry down or up, or remove it. |
+| `:queue clear`, `u` / `Ctrl+r` | Clear upcoming songs, undo, or redo a queue edit. |
+| `gl`, `gs`, `g?` | Open lyrics, settings, or help. |
+| `Ctrl+c` | Quit sidraCLI and stop the playback engine. |
 
-## Letras y karaoke
+See the [full keyboard reference](docs/keybindings.md) for commands by pane.
 
-Pulsa `gl` para abrir la letra de la canción que suena. Desde el panel central, pulsa `Ctrl+w` y luego `l` para enfocar la letra. Activa la traducción con `t` o la pronunciación en alfabeto latino con `p`. Puedes ver ambas debajo del verso original cuando Apple Music las ofrece para esa canción.
+## Lyrics and karaoke
 
-| Traducción al español | Pronunciación del japonés |
+Press `gl` to open Lyrics. From the center pane, press `Ctrl+w` then `l` to focus it. Toggle translation with `t` and pronunciation in Latin script with `p`. When Apple Music provides both, you can display them together below each original line.
+
+| Korean lyrics with English translation | Japanese lyrics with pronunciation |
 | :---: | :---: |
-| <img src="assets/sidraCLI/lyrics.png" alt="Verso en inglés con su traducción al español de México" width="320"> | <img src="assets/sidraCLI/karaoke.png" alt="Verso en japonés con su pronunciación en alfabeto latino" width="320"> |
+| <img src="assets/sidraCLI/lyrics.png" alt="Spring Day with the active Korean line and its English translation highlighted" width="320"> | <img src="assets/sidraCLI/karaoke.png" alt="Solanin with the active Japanese line and its pronunciation in Latin script" width="320"> |
 
-Las tres capturas muestran sidraCLI en Kitty con el tema Everforest, datos de Apple Music y una posición de reproducción simulada.
+All three screenshots show sidraCLI running in Kitty with the Everforest theme, Apple Music data, and a simulated playback position.
 
-En letras sincronizadas, selecciona un verso con `j` o `k` y pulsa Intro para saltar a su inicio. Si la música está en pausa, puedes elegir dónde reanudarla. `gc` vuelve a seguir el verso actual.
+Use `j` or `k` to select a synced line and press Enter to jump to it. While paused, you can choose where playback will resume. Press `gc` to follow the current line again.
 
-El idioma de traducción inicial es español. Para cambiarlo, abre `gs` → **Letras → Idioma de traducción**, pulsa `cc`, escribe un código como `fr` o `pt-BR` y pulsa Intro. También puedes escribir `:set lyricslanguage=pt-BR`. El cambio se guarda y se aplica a la canción abierta. Si activas la traducción y no está disponible, el panel indica el idioma solicitado. La variable `SIDRACLI_LYRICS_LANGUAGE` tiene prioridad para esa ejecución.
+### Language preferences
 
-## Inicio, biblioteca y escritorio
+The interface follows your system locale by default. To use the English interface and request English translations for one session, run
 
-Inicio reúne la música fijada, el historial reciente, las recomendaciones que devuelva tu cuenta y las listas de éxitos de tu región. Las búsquedas del catálogo ofrecen nombres de artistas y canciones mientras escribes.
+```sh
+SIDRACLI_LANG=en SIDRACLI_LYRICS_LANGUAGE=en ./sidraCLI
+```
 
-Tus playlists de Apple Music aparecen en la barra lateral. Pulsa `Ctrl+w` y luego `h` para enfocar ese panel desde la página principal. Selecciona una lista con `j` o `k` y pulsa Intro para ver sus canciones. Pulsa `R` para actualizar la biblioteca después de iniciar sesión o guardar una lista en otro dispositivo.
+The translation language defaults to Spanish. To save another language, open `gs` and select **Lyrics → Translation language**. Press `cc`, enter a language tag such as `en`, `fr`, or `pt-BR`, and press Enter. You can also use `:set lyricslanguage=en`. The change applies to the open song. If the translation is unavailable, the pane shows the requested language. The environment variable takes precedence for the current session.
 
-En Biblioteca puedes abrir Canciones, Álbumes, Artistas y Añadido recientemente. Las listas largas cargan la página siguiente al acercarte al final. Al abrir un artista verás sus álbumes. Reproducir desde el encabezado del artista inicia su primer álbum disponible. El adaptador también incluye posición, volumen, repetición, aleatorio e historial reciente. Las páginas editoriales quedan pendientes. Los ajustes permiten elegir también los adaptadores heredados para Cider, MPD o MPRIS. Más atajos en la [referencia de teclado](docs/keybindings.md).
+## Library and playback
 
-Selecciona una canción en los resultados, la biblioteca o la cola y pulsa `ga`. El encabezado del menú identifica la canción. Puedes marcarla como favorita, guardarla en tu biblioteca o elegir una playlist. Si creas una nueva, escribe su nombre y pulsa Intro para guardarla con esa primera canción.
+Home brings together pins, recently played music, recommendations, and regional charts. From the center pane, press `Ctrl+w` then `h` to focus the sidebar. Select a playlist with `j` or `k` and press Enter. Press `R` to refresh after signing in or saving a playlist on another device.
 
-El reproductor integrado se anuncia en el bus de sesión de Linux como `org.mpris.MediaPlayer2.sidraCLI`. Con sidraCLI abierto y una canción cargada, puedes probarlo desde otra terminal.
+Library includes Songs, Albums, Artists, and Recently Added. Long lists load another page as you approach the end. Opening an artist shows their albums. Playing from the artist header starts the first available album. Editorial pages are still in development.
+
+Select a song in search results, your library, or the queue and press `ga` to mark it as a favorite, save it to your library, or add it to a playlist. To create a playlist, enter its name and press Enter to save it with the selected song.
+
+### Desktop controls
+
+The built-in player exposes playback position, volume, repeat, shuffle, and recent history. It registers as `org.mpris.MediaPlayer2.sidraCLI` on the Linux session bus. With a song loaded, try these commands in another terminal.
 
 ```sh
 playerctl --player=sidraCLI metadata xesam:title
@@ -77,36 +93,40 @@ playerctl --player=sidraCLI play-pause
 playerctl --player=sidraCLI next
 ```
 
-## Compilación y pruebas
+Settings also lets you select an external Cider, MPD, or MPRIS backend. Configuration and state live under `$XDG_CONFIG_HOME/sidraCLI`. External lyrics providers receive song metadata when enabled.
 
-La TUI de Go se compila como una biblioteca nativa y se carga en el proceso principal de Electron mediante Node-API. El código de Sidra controla MusicKit dentro del proceso aislado que renderiza Apple Music. La comunicación interna usa llamadas en memoria y los canales privados de Chromium. Puedes ejecutar sidraCLI con Cider y Sidra cerrados.
+## Building and testing
 
-Necesitas Go 1.25 o posterior, un compilador de C, las cabeceras de Node-API, GNU Make, curl, unzip, sha256sum y flock. `make build` descarga Electron de CastLabs para Linux x86_64 o arm64, verifica el SHA-256 de esa arquitectura y construye el módulo nativo en `build/`. Si las cabeceras están en otro lugar, usa `make NODE_INCLUDE=/ruta/a/node build`. Para ejecutar el reproductor necesitas las bibliotecas de escritorio de Electron, conexión a Internet y una sesión gráfica.
+Install Go 1.25 or later, a C compiler, the Node-API headers, GNU Make, curl, unzip, sha256sum, and flock. Running the player also requires Electron’s desktop libraries.
 
-El archivo `./sidraCLI` es el script de arranque que Git conserva en el repositorio. Para compilar la aplicación completa usa `make build`. Si solo quieres comprobar la compilación del ejecutable de Go, usa `go build -o build/sidraCLI ./cmd/sidraCLI` para evitar sobrescribir el script. Git ignora `build/`, `bin/`, `dist/`, `out/` y los módulos nativos compilados.
+`make build` downloads [castLabs Electron 45.2.1+wvcus](https://github.com/castlabs/electron-releases/releases/tag/v45.2.1%2Bwvcus), verifies the SHA-256 checksum for your architecture, and builds the native module in `build/`. To specify a different header directory, run `make NODE_INCLUDE=/path/to/node build`.
+
+The top-level `sidraCLI` file is the tracked shell launcher. To compile just the Go executable, use `go build -o build/sidraCLI ./cmd/sidraCLI` so the launcher stays intact. Git ignores the output directories `build/`, `bin/`, `dist/`, and `out/`, along with compiled native modules.
 
 ```sh
 make test
 ```
 
-Las pruebas requieren también Node.js y Python 3. Incluyen la suite de Go, los contratos de MusicKit y un recorrido con teclado en un pseudoterminal. Este último usa la biblioteca Go real con una sesión musical simulada. Si están instalados `dbus-run-session` y `playerctl`, también comprueba el control multimedia en un bus privado. La comprobación `--check` usa la misma biblioteca con el runtime y el catálogo reales.
+Tests also require Node.js and Python 3. The suite runs Go tests, checks the MusicKit adapter, and drives the native terminal interface through a pseudoterminal with a simulated music session. With `dbus-run-session` and `playerctl` installed, it also tests media controls on a private bus.
 
-Para invocarlo como `sidraCLI` desde cualquier directorio, ejecuta `./install.sh`. El instalador crea un enlace en `~/.local/bin` que apunta a este proyecto. La TUI guarda su configuración y estado en `$XDG_CONFIG_HOME/sidraCLI`. En Ajustes puedes elegir idioma, apariencia y proveedores de letras. Los proveedores externos habilitados reciben metadatos de la canción para buscar sus letras.
+### How it works
 
-## Ramas y versiones
+Electron loads the Go terminal interface as a native library through Node-API. Sidra’s MusicKit controller runs in the isolated renderer that hosts Apple Music. The components communicate through in-memory calls and private Chromium channels. Neither Cider nor a separate Sidra process needs to be running.
 
-| Referencia | Uso |
+## Branches and versions
+
+| Reference | Purpose |
 | --- | --- |
-| [`main`](https://github.com/stiffis/sidraCLI/tree/main) | Rama predeterminada para el desarrollo y las contribuciones. Conserva el historial de lazycider, los cambios de sidraCLI y las capturas originales de `assets/`. |
-| [`publicacion`](https://github.com/stiffis/sidraCLI/tree/publicacion) | Rama con historial independiente. Reúne las versiones preparadas del código fuente, los avisos de licencia y las capturas actuales de `assets/sidraCLI/`. |
-| [`v0.1.0`](https://github.com/stiffis/sidraCLI/tree/v0.1.0) | Primera etiqueta de código fuente en `publicacion`. Para compilar esa versión, ejecuta `git switch --detach v0.1.0` antes de `make build`. |
+| [`main`](https://github.com/stiffis/sidraCLI/tree/main) | Default branch for development and contributions. It preserves the lazycider history, sidraCLI changes, and original screenshots in `assets/`. |
+| [`release`](https://github.com/stiffis/sidraCLI/tree/release) | Source snapshots with an independent history, license notices, and current screenshots under `assets/sidraCLI/`. |
+| [`v0.1.0`](https://github.com/stiffis/sidraCLI/tree/v0.1.0) | First tagged source snapshot. Run `git switch --detach v0.1.0` before `make build` to build that version. |
 
-La visibilidad en GitHub se aplica a todo el repositorio. Ambas ramas comparten el mismo nivel de acceso.
+GitHub visibility applies to the entire repository. Both branches share the same access settings.
 
-## Licencia y procedencia
+See the [dependency policy](docs/dependencies.md) before updating Go modules. The [security audit](docs/security-audit.md) and [rendering benchmarks](docs/render-performance.md) cover the original lazycider v2 codebase.
 
-sidraCLI es un proyecto independiente. El código del proyecto en su conjunto se distribuye bajo GNU GPL versión 3 (`GPL-3.0-only`). Los días 11 y 12 de diciembre de 2026 se adaptó la TUI de lazycider y se integró el controlador de Sidra. Los titulares de los componentes conservan sus derechos. [Licencia del proyecto](LICENSE) · [Componentes y distribución](docs/distribucion.md).
+## License and credits
 
-La TUI parte de [lazycider](https://github.com/stiffis/lazycider), revisión `d647be2`, con su [licencia](LICENSE). El controlador MusicKit procede de [Sidra 1.3.3](https://github.com/wimpysworld/sidra/tree/1ac2692ec35e086b2e705915e9eac5d0d596478c), con [licencia Blue Oak](engine/upstream/LICENSE). La copia integrada expone la cola al adaptador del mismo documento, comunica los errores de MusicKit y aplica las ediciones de cola por aparición de la canción. El runtime está fijado a [Electron de CastLabs 45.2.1+wvcus](https://github.com/castlabs/electron-releases/releases/tag/v45.2.1%2Bwvcus). La cuenta conserva su historial en Apple Music. [Documentación de pistas recientes](https://developer.apple.com/documentation/applemusicapi/get-v1-me-recent-played-tracks).
+sidraCLI is an independent project distributed under the [GNU GPL version 3](LICENSE) (`GPL-3.0-only`). On December 11–12, 2026, the terminal interface from [lazycider](https://github.com/stiffis/lazycider) at `d647be2` was adapted to use the MusicKit controller from [Sidra 1.3.3](https://github.com/wimpysworld/sidra/tree/1ac2692ec35e086b2e705915e9eac5d0d596478c). The controller retains its [Blue Oak license](engine/upstream/LICENSE).
 
-La [auditoría](docs/security-audit.md) y las [mediciones de rendimiento](docs/render-performance.md) documentan la revisión heredada de lazycider.
+The integrated controller exposes the queue to the adapter in the same document, reports MusicKit errors, and distinguishes repeated appearances of a song during queue edits. Apple Music maintains your [recently played tracks](https://developer.apple.com/documentation/applemusicapi/get-v1-me-recent-played-tracks). See the [distribution guide](docs/distribution.md) for component licenses, third-party content, and packaging considerations.
