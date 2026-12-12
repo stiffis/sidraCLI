@@ -34,6 +34,15 @@ Tus playlists de Apple Music aparecen en la barra lateral. Pulsa `Ctrl+w` y lueg
 
 En Biblioteca puedes abrir Canciones, Álbumes, Artistas y Añadido recientemente. Las listas largas cargan la página siguiente al acercarte al final. Al abrir un artista verás sus álbumes. Reproducir desde el encabezado del artista inicia su primer álbum disponible. El adaptador también incluye posición, volumen, repetición, aleatorio e historial reciente. Las páginas editoriales quedan pendientes. Los ajustes permiten elegir también los adaptadores heredados para Cider, MPD o MPRIS. Más atajos en la [referencia de teclado](docs/keybindings.md).
 
+## Pendientes
+
+- [ ] **Elegir el idioma de traducción en Ajustes → Letras.** Guardar la preferencia por separado del idioma de la interfaz y aplicarla a la canción abierta y a las siguientes. Si Apple Music carece de traducción en ese idioma, mostrar la letra original e indicar qué idioma se pidió.
+- [ ] **Guardar canciones y gestionar playlists.** Añadir un menú de acciones para la canción seleccionada en búsqueda, cola o biblioteca. Desde ahí se podrá marcar como favorita, guardarla en la biblioteca y añadirla a una playlist existente o nueva.
+- [ ] **Navegar la cola completa.** Cargar por páginas las entradas que quedan fuera de la ventana actual de 21, buscarlas y mover una para que suene después de la canción actual.
+- [ ] **Controlar sidraCLI desde el escritorio Linux.** Publicar el reproductor con su propio nombre MPRIS para usar las teclas multimedia, los controles de los auriculares y `playerctl`.
+- [ ] **Saltar a un verso desde Letras.** Seleccionar una línea sincronizada con `j` o `k` y pulsar Intro para reproducir desde ese instante, también cuando se muestra la traducción o la pronunciación.
+- [ ] **Descubrir música desde Inicio y búsqueda.** Mostrar recomendaciones personales y listas de éxitos de la región de la cuenta en Inicio. Sugerir artistas y canciones mientras se escribe en la búsqueda del catálogo.
+
 ## Compilación y pruebas
 
 Necesitas Go 1.25 o posterior, un compilador de C, las cabeceras de Node-API, GNU Make, curl, unzip, sha256sum y flock. `make build` descarga Electron de CastLabs para Linux x86_64 o arm64, verifica el SHA-256 de esa arquitectura y construye el módulo nativo en `build/`. Si las cabeceras están en otro lugar, usa `make NODE_INCLUDE=/ruta/a/node build`. Para ejecutar el reproductor necesitas las bibliotecas de escritorio de Electron, conexión a Internet y una sesión gráfica.
