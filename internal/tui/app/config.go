@@ -67,6 +67,7 @@ func lyricsOrder(c *config.Effective) ([]string, []bool) {
 func LyricsConfig(c *config.Effective) lyrics.ChainConfig {
 	cfg := lyricsall.Defaults(c.Backend.Kind)
 	order, on := lyricsOrder(c)
+	cfg.Language = c.LyricsLanguage
 	cfg.Order = order
 	cfg.Disabled = make(map[string]bool, len(order))
 	for i, id := range order {

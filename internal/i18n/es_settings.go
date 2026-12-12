@@ -18,6 +18,8 @@ func esSettings() []Entry {
 		SettingsLabelArtwork & areaMask:       {Other: "Carátulas"},
 		SettingsLabelCacheMB & areaMask:       {Other: "Caché de carátulas (MB)", Short: "Caché MB"},
 		SettingsLabelRedetect & areaMask:      {Other: "Volver a detectar el fondo", Short: "Detectar"},
+		SettingsLyricLanguage & areaMask:      {Other: "Idioma de traducción"},
+		SettingsHelpLyricLanguage & areaMask:  {Other: "Introduce un idioma, por ejemplo es, en o pt-BR."},
 		SettingsLabelLanguage & areaMask:      {Other: "Idioma"},
 		SettingsLabelBackend & areaMask:       {Other: "Backend"},
 		SettingsLabelProfile & areaMask:       {Other: "Perfil"},

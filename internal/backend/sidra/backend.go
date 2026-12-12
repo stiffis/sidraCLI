@@ -3,6 +3,7 @@ package sidra
 import (
 	"context"
 	"regexp"
+	"sync"
 	"sync/atomic"
 	"time"
 
@@ -14,9 +15,14 @@ import (
 )
 
 type player struct {
-	lastEdit atomic.Value // MusicKit edit token, set by the serialized playback lane
-	bridge   *Bridge
-	clock    clock.Clock
+	desktopMu     sync.Mutex
+	updateDesktop func(music.Status)
+	closeDesktop  func()
+	retryDesktop  time.Time
+	closed        bool
+	lastEdit      atomic.Value // MusicKit edit token, set by the serialized playback lane
+	bridge        *Bridge
+	clock         clock.Clock
 }
 
 func Descriptor(bridge *Bridge) backend.Descriptor {
@@ -37,12 +43,38 @@ func Descriptor(bridge *Bridge) backend.Descriptor {
 func (p *player) Info() backend.Info {
 	return backend.Info{Kind: "sidra", Name: "Sidra", Endpoint: "Apple Music"}
 }
-func (p *player) Close() error { return nil }
+func (p *player) Close() error {
+	p.desktopMu.Lock()
+	defer p.desktopMu.Unlock()
+	p.closed = true
+	if p.closeDesktop != nil {
+		p.closeDesktop()
+	}
+	return nil
+}
+func (p *player) publish(s music.Status) {
+	if p.bridge.Publish == nil {
+		return
+	}
+	p.desktopMu.Lock()
+	defer p.desktopMu.Unlock()
+	if p.closed {
+		return
+	}
+	if p.updateDesktop != nil {
+		p.updateDesktop(s)
+		return
+	}
+	if !s.ObservedAt.Before(p.retryDesktop) {
+		p.updateDesktop, p.closeDesktop = p.bridge.Publish(p.bridge.call, s)
+		p.retryDesktop = s.ObservedAt.Add(10 * time.Second)
+	}
+}
 func (p *player) Facets() backend.Facets {
-	return backend.Facets{Player: p, Volume: p, Seeker: p, Modes: p, Starter: p, Queue: p, Catalog: p, History: p, Library: p, Sections: p, Enqueuer: p, QueueEd: p, Lyrics: p}
+	return backend.Facets{Player: p, Volume: p, Seeker: p, Modes: p, Starter: p, Queue: p, Catalog: p, History: p, Library: p, Sections: p, Enqueuer: p, QueueEd: p, Lyrics: p, Browse: p, SongLibrary: p}
 }
 func (p *player) Caps() caps.Set {
-	return p.Facets().Caps() &^ (caps.Quality | caps.EditorialPlaylists)
+	return p.Facets().Caps() &^ (caps.Quality | caps.EditorialPlaylists | caps.Browse)
 }
 
 type song struct {
@@ -67,13 +99,13 @@ func milliseconds(ms int64) time.Duration {
 
 func (p *player) Status(ctx context.Context, r backend.StatusRequest) (music.Status, error) {
 	var s struct {
-		Track      *song
-		Playing    bool
-		Rate       float64
-		PositionMS int64
-		Volume     int
-		Shuffle    bool
-		Repeat     music.RepeatMode
+		Track            *song
+		Stopped, Playing bool
+		Rate             float64
+		PositionMS       int64
+		Volume           int
+		Shuffle          bool
+		Repeat           music.RepeatMode
 	}
 	if err := p.bridge.call(ctx, "status", nil, &s); err != nil {
 		return music.Status{}, err
@@ -81,7 +113,7 @@ func (p *player) Status(ctx context.Context, r backend.StatusRequest) (music.Sta
 	const fields = music.FieldTrack | music.FieldPosition | music.FieldState | music.FieldVolume | music.FieldShuffle | music.FieldRepeat
 	out := music.Status{
 		ObservedAt: p.clock.Now(), Position: milliseconds(s.PositionMS), Rate: s.Rate,
-		Volume: s.Volume, Shuffle: s.Shuffle, Repeat: s.Repeat, Known: r.Want & fields,
+		Volume: s.Volume, Shuffle: s.Shuffle, Repeat: s.Repeat, Known: fields,
 	}
 	if s.Track != nil {
 		out.HasTrack = true
@@ -92,6 +124,11 @@ func (p *player) Status(ctx context.Context, r backend.StatusRequest) (music.Sta
 	if s.Playing {
 		out.State = music.StatePlaying
 	}
+	if s.Stopped {
+		out.State = music.StateStopped
+	}
+	p.publish(out)
+	out.Known = r.Want & fields
 	return out, nil
 }
 
@@ -122,18 +159,29 @@ func (p *player) SetVolume(ctx context.Context, percent int) (int, error) {
 }
 
 func (p *player) Queue(ctx context.Context) (music.Queue, error) {
-	var s struct {
-		Items   []song
-		Current string
+	var q music.Queue
+	q.Current = -1
+	var token string
+	for offset := 0; ; {
+		var page struct {
+			Items          []song
+			Current, Token string
+			Next           int
+		}
+		if err := p.bridge.call(ctx, "queuePage", map[string]any{"offset": offset, "token": token}, &page); err != nil {
+			return music.Queue{}, err
+		}
+		for _, item := range page.Items {
+			q.Items = append(q.Items, item.track(music.OriginLocal))
+		}
+		if page.Next == 0 {
+			return q.ResolveCurrent(page.Current), nil
+		}
+		if page.Next != offset+len(page.Items) || page.Next <= offset || page.Token == "" {
+			return music.Queue{}, backend.ErrBusy
+		}
+		offset, token = page.Next, page.Token
 	}
-	if err := p.bridge.call(ctx, "queue", nil, &s); err != nil {
-		return music.Queue{}, err
-	}
-	q := music.Queue{Current: -1}
-	for _, s := range s.Items {
-		q.Items = append(q.Items, s.track(music.OriginLocal))
-	}
-	return q.ResolveCurrent(s.Current), nil
 }
 
 var catalogID = regexp.MustCompile(`^[0-9]{1,24}$`)

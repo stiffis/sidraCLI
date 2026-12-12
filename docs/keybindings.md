@@ -8,6 +8,7 @@ Generated from the default Vim bindings. Context-specific entries apply while th
 | --- | --- |
 | `<C-c>` | save and quit |
 | `g/` | search the catalog |
+| `ga` | Song actions |
 | `gl` | Lyrics / Up Next button |
 | `gq` | Lyrics / Up Next button |
 | `<C-w>l` | pane left / right |
@@ -134,6 +135,8 @@ Generated from the default Vim bindings. Context-specific entries apply while th
 | `a` | play next / play later |
 | `A` | play next / play later |
 | `dd` | unpin |
+| `p` | put the register: play next / play later |
+| `P` | put the register: play next / play later |
 | `K` | info about the item |
 
 ## Track list
@@ -335,6 +338,7 @@ Generated from the default Vim bindings. Context-specific entries apply while th
 | `p` | put the register: play next / play later |
 | `P` | put the register: play next / play later |
 | `]e` | move the item down / up |
+| `[E` | Move to play next |
 | `[e` | move the item down / up |
 | `V` | Visual mode (select rows) |
 | `v` | Visual mode (select rows) |
@@ -423,8 +427,6 @@ Generated from the default Vim bindings. Context-specific entries apply while th
 
 | Keys | Action |
 | --- | --- |
-| `t` | show or hide the translation |
-| `p` | show or hide the pronunciation |
 | `j` | down / up (5j: five) |
 | `k` | down / up (5j: five) |
 | `<C-n>` | down / up (5j: five) |
@@ -456,6 +458,8 @@ Generated from the default Vim bindings. Context-specific entries apply while th
 | `?` | find in this list |
 | `n` | next / previous match |
 | `N` | next / previous match |
+| `t` | Translation |
+| `p` | Pronunciation |
 
 ## Now playing
 

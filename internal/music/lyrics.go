@@ -17,6 +17,7 @@ type LyricLine struct {
 }
 
 type Lyrics struct {
+	RequestedLanguage     string
 	TranslationLanguage   string
 	PronunciationLanguage string
 	Untimed               bool

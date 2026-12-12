@@ -51,6 +51,7 @@ func optionTable() []option {
 		{name: "language", short: "lang", kind: optEnum, path: config.PathLanguage, values: []string{"auto", "en", "es"}},
 		{name: "artwork", kind: optEnum, path: config.PathArtworkMode, values: []string{"auto", "kitty", "blocks", "off"}},
 		{name: "backend", kind: optEnum, path: config.PathBackendKind, values: []string{"cider", "mpd", "mpris"}},
+		{name: "lyricslanguage", kind: optString, path: config.PathLyricsLanguage},
 		{name: "lyricsproviders", short: "lp", kind: optList, path: config.PathLyricsProviders},
 		{name: "polling", kind: optEnum, path: config.PathPollingProfile, values: []string{"normal", "saver"}},
 		{name: "sidebarwidth", short: "sbw", kind: optWidth, path: config.PathLayoutSidebarWidth, lo: 18, hi: 48},

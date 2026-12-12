@@ -50,10 +50,6 @@ app.whenReady().then(async () => {
 
   async function dispatch(message) {
     const request = JSON.parse(message)
-    if (request.op === 'lyrics') {
-      const language = process.env.SIDRACLI_LYRICS_LANGUAGE || 'es'
-      request.args.language = /^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/i.test(language) ? language : 'es'
-    }
     const call = '(' + operate.toString() + ')(' + JSON.stringify(request) + ')'
     // Return plain error codes from the frame. Electron can redact thrown exceptions.
     const script = call + `.then(value => ({value}), e => {
@@ -63,7 +59,7 @@ app.whenReady().then(async () => {
       return {error: byStatus[status] || (known.includes(e?.message) ? e.message : 'failed')}
     })`
     const deadline = Date.now() + 10000
-    const waitForPage = ['search', 'recent', 'playlists', 'playlistTracks', 'detail', 'section'].includes(request.op)
+    const waitForPage = ['search', 'recent', 'playlists', 'playlistTracks', 'detail', 'section', 'discover', 'suggest'].includes(request.op)
     let result = {error: 'loading'}
     try {
       do {

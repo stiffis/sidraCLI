@@ -2,7 +2,7 @@
 const fs = require('node:fs')
 const vm = require('node:vm')
 const hook = fs.readFileSync(require.resolve('../upstream/musicKitHook.js'), 'utf8')
-module.exports = function fixture(record = () => {}) {
+module.exports = function fixture(record = () => {}, {longQueue = false} = {}) {
   const track = {id: '725', type:'songs', attributes: {name:'Terminal Waltz', artistName:'Test Ensemble',
     durationInMillis:90000, playParams:{id:'725',kind:'song'}}}
   const local = {id:'i.local', type:'library-songs', attributes:{...track.attributes, name:'Library Waltz'}}
@@ -12,11 +12,22 @@ module.exports = function fixture(record = () => {}) {
   const results = {songs:track, albums:album, artists:artist, playlists:playlist}
   const rows = []
   const queue = {position:-1, get items(){return rows.map(row=>row.item)}, queueItem(i){return rows[i]},
-    splice(i,n){rows.splice(i,n);record("remove")}, spliceQueueItems(i,n,segment){rows.splice(i,n,...segment);record("splice")},
+    splice(i,n){record("remove",rows.splice(i,n).map(row=>row.item.id))}, spliceQueueItems(i,n,segment){rows.splice(i,n,...segment);record("splice")},
     clearAfterCurrent(){rows.splice(this.position+1)}}
   const mk = {queue, isAuthorized:true, isPlaying:false, nowPlayingItem:null, currentPlaybackTime:0,
     volume:0.5, repeatMode:0, shuffleMode:0, storefrontId:'pe', addEventListener(){},
-    api:{async music(route,query){
+    api:{async music(route,query,options){
+      if (options?.fetchOptions?.method === 'POST') {
+        record('write',{route,query,body:options.fetchOptions.body && JSON.parse(options.fetchOptions.body)})
+        return {data:{}}
+      }
+      if (route === '/v1/me/library/songs/i.local/catalog') return {data:{data:[track]}}
+      if (route.endsWith('/search/suggestions')) return {data:{results:{suggestions:[
+        {kind:'topResult',content:track},{kind:'term',searchTerm:'Dance Classics'}]}}}
+      if (route.endsWith('/charts')) return {data:{results:{songs:[{name:'Regional hits',data:[track]}]}}}
+      if (route === '/v1/me/recommendations') return {data:{data:[
+        {attributes:{title:{stringForDisplay:'Chosen for you'}},relationships:{contents:{data:[playlist]}}}]}}
+
       if(route==='/v1/me/library/playlists'){
         record('playlists',query.offset)
         return {data:{data:[{id:query.offset?'p.second':'p.first',type:'library-playlists',
@@ -26,9 +37,12 @@ module.exports = function fixture(record = () => {}) {
         record('tracks',query.offset); return {data:{data:[local]}}
       }
       if(route==='/v1/catalog/pe/songs/725/syllable-lyrics'){
+        const language = query['l[lyrics]']
+        record('lyricsLanguage',language)
+        const translation = ({es:'Amanecer de plata',fr:"Aube argentée"})[language]
         const ttmlLocalizations = `<tt xmlns:i="http://music.apple.com/lyric-ttml-internal">
           <head><metadata>
-            <translation xml:lang="es"><text for="L1">Amanecer de plata</text></translation>
+            ${translation ? '<translation xml:lang="' + language + '"><text for="L1">' + translation + '</text></translation>' : ''}
             <transliteration xml:lang="ja-Latn"><text for="L1">Gin no asa</text></transliteration>
           </metadata></head>
           <body><div>
@@ -54,7 +68,11 @@ module.exports = function fixture(record = () => {}) {
     async setQueue(descriptor){
       record('setQueue',descriptor.song || descriptor)
       const make=()=>({item:{...track,id:descriptor.song||track.id}})
-      rows.splice(0,rows.length,make(),make());queue.position=0
+      rows.splice(0,rows.length,make(),make())
+      if (longQueue) for (let i=0;i<105;i++) {
+        rows.push({item:{...track,id:String(9000+i),attributes:{...track.attributes,name:i===104?'Distant Waltz':'Track '+i}}})
+      }
+      queue.position=0
       mk.nowPlayingItem=rows[0].item
     },
     async play(){mk.isPlaying=true;record('play')}, async pause(){mk.isPlaying=false;record('pause')},

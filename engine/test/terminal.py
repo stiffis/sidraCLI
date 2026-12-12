@@ -7,7 +7,10 @@ from pathlib import Path
 import pty
 import re
 import select
+import shutil
 import signal
+import subprocess
+import sys
 import struct
 import termios
 import tempfile
@@ -62,6 +65,7 @@ def exercise(root):
     try:
         until(lambda: b"No Song Playing" in screen, "initial player frame")
         until(lambda: b"Morning Mix" in screen and b"Another Mix" in screen, "both library pages in sidebar")
+        until(lambda: b"Chosen for you" in screen, "personal recommendations on Home")
         key(b"\x17")
         time.sleep(0.1)
         key(b"h")
@@ -75,12 +79,23 @@ def exercise(root):
         key(b"/")
         time.sleep(0.10)
         key(b"waltz")
+        until(lambda: b"Dance Classics" in screen, "catalog search suggestions")
+        key(b"\t")
         key(b"\r")
         until(lambda: b"Terminal Waltz" in screen, "search results")
         key(b"j")
         key(b"\r")
         until(lambda: logged("play"), "play from catalog")
         assert '"value":"725"' in log.read_text()
+        key(b"g")
+        key(b"a")
+        until(lambda: b"Song actions" in screen, "song action menu")
+        key(b"jjj")
+        key(b"\r")
+        until(lambda: b"Playlist name" in screen, "playlist name editor")
+        key("Test Playlist 音".encode())
+        key(b"\r")
+        until(lambda: '"name":"Test Playlist 音"' in log.read_text(), "create playlist with selected song")
         key(b"a")
         until(lambda: logged("playNext"), "enqueue search result")
         key(b"A")
@@ -98,10 +113,18 @@ def exercise(root):
             until(lambda: '"value":"' + route + '"' in log.read_text(), "library " + section)
         key(b"\x17")
         key(b"l")
+        key(b"/")
+        key(b"Distant Waltz")
+        key(b"\r")
+        until(lambda: b"Distant Waltz" in screen, "find track beyond page two")
+        start = len(screen)
+        key(b"[")
+        key(b"E")
+        until(lambda: b"Track 0" in screen[start:] and logged("splice"), "show the new queue order after moving the distant selection")
         key(b"x")
-        until(lambda: logged("remove"), "remove the highlighted queue occurrence")
+        until(lambda: '"op":"remove","value":["9104"]' in log.read_text(), "remove the same distant occurrence after its move")
         key(b"u")
-        until(lambda: logged("splice"), "undo the queue removal")
+        until(lambda: log.read_text().count('"op":"splice"') >= 2, "undo the queue removal")
         key(b"g")
         key(b"l")
         until(lambda: "銀の朝".encode() in screen, "original Apple Music lyrics")
@@ -123,6 +146,36 @@ def exercise(root):
         key(b"g")
         key(b"l")
         until(lambda: active_since(start, "銀の朝"), "first verse after reopening lyrics")
+        key(b"\x17")
+        key(b"l")
+        before = log.read_text().count('"op":"seek","value":5')
+        key(b"j")
+        key(b"\r")
+        until(lambda: log.read_text().count('"op":"seek","value":5') > before, "seek to selected verse")
+        key(b":")
+        key(b"set lyricslanguage=fr")
+        key(b"\r")
+        until(lambda: "Aube argentée".encode() in screen, "new translation on the open track")
+        until(lambda: json.loads((config / "config.json").read_text()).get("lyrics", {}).get("language") == "fr", "saved translation language")
+        key(b":")
+        key(b"set lyricslanguage=ko")
+        key(b"\r")
+        until(lambda: b"Translation unavailable" in screen and b"ko" in screen, "missing translation notice")
+        if "--private-bus" in sys.argv and shutil.which("playerctl"):
+            def remote(*args):
+                return subprocess.run(["playerctl", "--player=sidraCLI", *args], check=True,
+                                      capture_output=True, text=True, timeout=5).stdout.strip()
+            until(lambda: remote("metadata", "xesam:title") == "Terminal Waltz", "MPRIS metadata")
+            remote("play")
+            until(lambda: remote("status") == "Playing", "MPRIS play")
+            remote("pause")
+            until(lambda: remote("status") == "Paused", "MPRIS pause")
+            remote("position", "15")
+            until(lambda: '"op":"seek","value":15' in log.read_text(), "MPRIS set position")
+            remote("position", "2+")
+            until(lambda: '"op":"seek","value":17' in log.read_text(), "MPRIS relative seek")
+            remote("volume", "0.72")
+            until(lambda: abs(float(remote("volume")) - 0.72) < 0.001, "MPRIS volume")
         key(b"\x03")
         deadline = time.monotonic() + 8
         while time.monotonic() < deadline:
@@ -142,6 +195,12 @@ def exercise(root):
 
 
 if __name__ == "__main__":
+    if "--private-bus" not in sys.argv:
+        if shutil.which("dbus-run-session"):
+            os.execvp("dbus-run-session", ["dbus-run-session", "--", sys.executable, __file__, "--private-bus"])
+        os.environ["DBUS_SESSION_BUS_ADDRESS"] = "unix:path=/nonexistent/sidraCLI-test"
     with tempfile.TemporaryDirectory() as tmp:
         exercise(Path(tmp))
-    print("Terminal OK · playlists, tracks, refresh, search, play, enqueue, pause, album details, library sections, queue removal and undo, original lyrics, translation, pronunciation, quit")
+    print("Terminal OK · discovery, suggestions, playlists, queue search and move, lyrics language, verse seeking and playback")
+    if "--private-bus" in sys.argv and shutil.which("playerctl"):
+        print("MPRIS OK · playerctl metadata, play, pause, seek and volume on a private bus")

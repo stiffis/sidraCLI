@@ -4,6 +4,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/stiffis/sidraCLI/internal/caps"
 	"github.com/stiffis/sidraCLI/internal/event"
 	"github.com/stiffis/sidraCLI/internal/i18n"
 	"github.com/stiffis/sidraCLI/internal/intent"
@@ -47,6 +48,7 @@ type Model struct {
 	follow                     bool
 	top                        int
 	active                     int
+	selected                   int
 	status                     music.Status
 	h, w                       int
 	enabled                    bool
@@ -116,6 +118,9 @@ func (m *Model) Handle(env *comp.Env, ev event.Event) comp.Effect {
 		m.tried = append(m.tried[:0:0], e.Tried...)
 		m.doc = e.Doc
 		m.layerNotice = 0
+		if m.translation && e.Doc.TranslationLanguage == "" {
+			m.layerNotice = i18n.ContentLyricNoTranslation
+		}
 		m.docRev++
 		m.top, m.follow, m.scrolled = 0, true, false
 		switch {
@@ -229,6 +234,30 @@ func (m *Model) Act(env *comp.Env, inv keymap.Invocation) comp.Outcome {
 		m.docRev++
 		m.rev++
 		return comp.Outcome{Handled: true}
+	case keymap.ActUp, keymap.ActDown:
+		if m.state == StateSynced {
+			if m.follow || !m.scrolled {
+				m.selected = m.active
+			}
+			step := max(1, inv.Count)
+			if inv.Action == keymap.ActUp {
+				step = -step
+			}
+			m.selected = min(len(m.doc.Lines)-1, max(0, m.selected+step))
+			m.ensure()
+			m.wrap.ensureCue(&m.doc, m.selected)
+			m.top = max(0, m.wrap.first[m.selected]-m.body()/3)
+			m.follow, m.scrolled = false, true
+			m.rev++
+			return comp.Outcome{Handled: true}
+		}
+	case keymap.ActOpen:
+		if m.state == StateSynced && !m.follow && m.scrolled && env.Caps.Has(caps.Seek) {
+			pos := time.Duration(m.doc.Lines[m.selected].StartMS) * time.Millisecond
+			m.follow, m.scrolled = true, false
+			m.rev++
+			return comp.Outcome{Handled: true, Effect: comp.Effect{Intent: intent.Transport{Op: intent.OpSeek, Pos: pos}}}
+		}
 	case keymap.ActRefresh:
 		return comp.Outcome{Handled: true, Effect: comp.Effect{Intent: intent.RefreshLyrics{}}}
 	case keymap.ActCurrent, keymap.ActFollowOn:
@@ -289,6 +318,13 @@ func (m *Model) Act(env *comp.Env, inv keymap.Invocation) comp.Outcome {
 	top := max(0, min(v.Top, total-body))
 	if top != m.top || m.follow {
 		m.top, m.follow, m.scrolled = top, false, true
+		if m.state == StateSynced && total > 0 {
+			i := min(total-1, top+body/3)
+			for i+1 < total && m.wrap.lines[i].cue < 0 {
+				i++
+			}
+			m.selected = max(0, m.wrap.lines[i].cue)
+		}
 		m.rev++
 	}
 	return comp.Outcome{Handled: true}
@@ -312,6 +348,9 @@ func (m *Model) layerFooter(env *comp.Env, width int) string {
 	role := theme.TextMuted
 	if m.layerNotice != 0 {
 		label = env.Text.T(m.layerNotice)
+		if m.layerNotice == i18n.ContentLyricNoTranslation && m.doc.RequestedLanguage != "" {
+			label += " · " + m.doc.RequestedLanguage
+		}
 	} else {
 		role = theme.KeyHint
 		var full, short []string
@@ -459,6 +498,10 @@ func (m *Model) lyricRows(env *comp.Env, box comp.Box, out []string, body int) {
 	if m.rowsKey != k {
 		m.rows, m.act, m.rowsKey = m.rows[:0], m.act[:0], k
 	}
+	highlighted := m.active
+	if !m.follow && m.scrolled {
+		highlighted = m.selected
+	}
 	blank := pane.Blank(box.W)
 	for r := 0; r < body; r++ {
 		i := top + r
@@ -475,7 +518,7 @@ func (m *Model) lyricRows(env *comp.Env, box comp.Box, out []string, body int) {
 			out[r] = blank
 			continue
 		}
-		out[r] = m.cached(env, box.W, i, m.state == StateSynced && m.wrap.lines[i].cue == m.active && m.active >= 0)
+		out[r] = m.cached(env, box.W, i, m.state == StateSynced && m.wrap.lines[i].cue == highlighted && highlighted >= 0)
 	}
 }
 

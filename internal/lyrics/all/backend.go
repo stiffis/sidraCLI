@@ -33,7 +33,13 @@ func (p backendProvider) Applicable(q lyrics.Query) bool {
 }
 
 func (p backendProvider) Lyrics(ctx context.Context, q lyrics.Query) (music.Lyrics, error) {
-	doc, err := p.src.Lyrics(ctx, q.Track)
+	var doc music.Lyrics
+	var err error
+	if src, ok := p.src.(backend.LocalizedLyricsSource); ok {
+		doc, err = src.LyricsIn(ctx, q.Track, q.Language)
+	} else {
+		doc, err = p.src.Lyrics(ctx, q.Track)
+	}
 	if err != nil {
 		return music.Lyrics{}, err
 	}

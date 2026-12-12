@@ -131,7 +131,7 @@ func (m *Model) sectionFields(s secID) []Field {
 		for i := range out {
 			out[i] = Field{Path: config.PathLyricsProviders, Kind: rowProvider, Help: i18n.SettingsHelpLyrics, Option: "lyricsproviders"}
 		}
-		return out
+		return append(out, f(config.PathLyricsLanguage, i18n.SettingsLyricLanguage, i18n.SettingsHelpLyricLanguage, "lyricslanguage"))
 	case secLayout:
 		out := append([]Field(nil), Registry()[secLayout]...)
 		for range m.eff.Layout.Sections {

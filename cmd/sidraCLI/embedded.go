@@ -15,6 +15,7 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/stiffis/sidraCLI/internal/backend/mpris"
 	"github.com/stiffis/sidraCLI/internal/backend/sidra"
 )
 
@@ -42,6 +43,7 @@ func SidraRun(id C.uintptr_t) C.int {
 	if os.Getenv("SIDRACLI_ENGINE_CHECK") == "1" {
 		return C.int(checkPlayer(bridge))
 	}
+	bridge.Publish = mpris.Publish
 	return C.int(run(bridge))
 }
 

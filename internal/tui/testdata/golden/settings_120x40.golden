@@ -21,6 +21,7 @@
      [90m1  Cider .................. [0m ✓                 [90m                                                                    [0m[7;90m[0m
      [90m2  LRCLIB ................. [0m ✓                 [90m sends artist and title to lrclib.net                               [0m[7;90m[0m
      [90m3  lyrics.ovh ............. [0m ✓                 [90m sends artist and title to api.lyrics.ovh                           [0m[7;90m[0m
+     [90mTranslation language ...... [0m es                [90m                                                                    [0m[7;90m[0m
  [1m▾ Polling                                                                                                              [0m
      [90mProfile ................... [0m normal            [90m                                                                    [0m[7;90m[0m
      [90mWhen unfocused ............ [0m saver             [90m                                                                    [0m[7;90m[0m
@@ -36,7 +37,6 @@
      [90m   playlists .............. [0m ✓                 [90m                                                                    [0m[7;90m[0m
  [1m▾ Keys                                                                                                                 [0m
      [90mKey timeout (ms) .......... [0m 1000              [90m                                                                    [0m[7;90m[0m
-     [90mWhich-key popup ........... [0m on                [90m                                                                    [0m[7;90m[0m
 [90m                                                                                                                        [0m
 [90m h/l change  i edit  Enter apply  dd reset  za fold  q close                                                            [0m
 === frame 2: walk to Cider connection ===
@@ -62,6 +62,7 @@
      [90m1  Cider .................. [0m ✓                 [90m                                                                    [0m[7;90m[0m
      [90m2  LRCLIB ................. [0m ✓                 [90m sends artist and title to lrclib.net                               [0m[7;90m[0m
      [90m3  lyrics.ovh ............. [0m ✓                 [90m sends artist and title to api.lyrics.ovh                           [0m[7;90m[0m
+     [90mTranslation language ...... [0m es                [90m                                                                    [0m[7;90m[0m
  [1m▾ Polling                                                                                                              [0m
      [90mProfile ................... [0m normal            [90m                                                                    [0m[7;90m[0m
      [90mWhen unfocused ............ [0m saver             [90m                                                                    [0m[7;90m[0m
@@ -77,7 +78,6 @@
      [90m   playlists .............. [0m ✓                 [90m                                                                    [0m[7;90m[0m
  [1m▾ Keys                                                                                                                 [0m
      [90mKey timeout (ms) .......... [0m 1000              [90m                                                                    [0m[7;90m[0m
-     [90mWhich-key popup ........... [0m on                [90m                                                                    [0m[7;90m[0m
 [90m                                                                                                                        [0m
 [90m h/l change  i edit  Enter apply  dd reset  za fold  q close                                                            [0m
 === frame 3: editor open on the CA file ===
@@ -103,6 +103,7 @@
      [90m1  Cider .................. [0m ✓                 [90m                                                                    [0m[7;90m[0m
      [90m2  LRCLIB ................. [0m ✓                 [90m sends artist and title to lrclib.net                               [0m[7;90m[0m
      [90m3  lyrics.ovh ............. [0m ✓                 [90m sends artist and title to api.lyrics.ovh                           [0m[7;90m[0m
+     [90mTranslation language ...... [0m es                [90m                                                                    [0m[7;90m[0m
  [1m▾ Polling                                                                                                              [0m
      [90mProfile ................... [0m normal            [90m                                                                    [0m[7;90m[0m
      [90mWhen unfocused ............ [0m saver             [90m                                                                    [0m[7;90m[0m
@@ -118,6 +119,5 @@
      [90m   playlists .............. [0m ✓                 [90m                                                                    [0m[7;90m[0m
  [1m▾ Keys                                                                                                                 [0m
      [90mKey timeout (ms) .......... [0m 1000              [90m                                                                    [0m[7;90m[0m
-     [90mWhich-key popup ........... [0m on                [90m                                                                    [0m[7;90m[0m
 [90m backend.cider.caFile · Enter apply  Esc keep draft  C-u clear                                                          [0m
 [90m h/l change  i edit  Enter apply  dd reset  za fold  q close                                                            [0m

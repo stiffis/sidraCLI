@@ -186,7 +186,7 @@ func (a *App) editAction(actor comp.Actor, ctx keymap.Context, inv keymap.Invoca
 	case keymap.ActUndo, keymap.ActRedo:
 		a.undoRedo(inv.Action == keymap.ActRedo, inv.N())
 		return true
-	case keymap.ActExchangeDown, keymap.ActExchangeUp:
+	case keymap.ActExchangeDown, keymap.ActExchangeUp, keymap.ActMoveNext:
 		st.last = inv
 		return false
 	case keymap.ActOpen:

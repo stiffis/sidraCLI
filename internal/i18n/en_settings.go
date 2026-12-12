@@ -18,6 +18,8 @@ func enSettings() []Entry {
 		SettingsLabelArtwork & areaMask:       {Other: "Artwork"},
 		SettingsLabelCacheMB & areaMask:       {Other: "Artwork cache (MB)", Short: "Cache MB"},
 		SettingsLabelRedetect & areaMask:      {Other: "Re-detect background", Short: "Re-detect"},
+		SettingsLyricLanguage & areaMask:      {Other: "Translation language"},
+		SettingsHelpLyricLanguage & areaMask:  {Other: "Enter a language tag such as en, es or pt-BR."},
 		SettingsLabelLanguage & areaMask:      {Other: "Language"},
 		SettingsLabelBackend & areaMask:       {Other: "Backend"},
 		SettingsLabelProfile & areaMask:       {Other: "Profile"},

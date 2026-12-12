@@ -891,7 +891,30 @@
        * @type {SidraHook}
        * @see {SidraHook} in src/types/hook.d.ts
        */
+      // Each native read gets a snapshot. Edits between pages cannot shift the rows.
+      let queueRead = null;
+      let queueReadID = 0;
       window.__sidra = {
+        queuePage(offset, token) {
+          if (!Number.isSafeInteger(offset) || offset < 0) throw Error("missing");
+          if (offset === 0) {
+            const items = queueItems().slice();
+            if (new Set(items).size !== items.length || items.some(i => !i || typeof i !== "object")) throw Error("busy");
+            queueRead = {items, current: occurrenceId(mk.nowPlayingItem), token: `d${injectedDocumentGeneration}_i${instanceId}_r${++queueReadID}`};
+          } else if (!queueRead || token !== queueRead.token || offset >= queueRead.items.length) {
+            throw Error("busy");
+          }
+          const snapshot = queueRead;
+          const rows = snapshot.items.slice(offset, offset + 50).map(i => serialiseItem(i, occurrenceId(i)));
+          const next = offset + rows.length < snapshot.items.length ? offset + rows.length : 0;
+          if (!next) queueRead = null;
+          return {items:rows, current:snapshot.current, token:snapshot.token, next};
+        },
+        isStopped: () => stopped,
+        catalogSong(id) {
+          const entry = queueItems().find(i => occurrenceId(i) === id);
+          return entry?.attributes?.playParams?.catalogId || entry?.id;
+        },
         goTo,
         setQueueAndPlay: (descriptor) => runQueueCommand(async (valid) => {
           await mk.setQueue(descriptor);

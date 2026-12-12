@@ -196,3 +196,41 @@ func (p *player) Section(ctx context.Context, section music.Section, token music
 	}
 	return out, err
 }
+
+func (p *player) Pages() []music.BrowsePage { return []music.BrowsePage{music.BrowseHome} }
+
+func (p *player) Browse(ctx context.Context, page music.BrowsePage) (music.Page, error) {
+	out := music.Page{Kind: page}
+	if page != music.BrowseHome {
+		return out, backend.ErrUnsupported
+	}
+	var shelves []struct {
+		Title, Kind string
+		Items       []resource
+	}
+	if err := p.bridge.call(ctx, "discover", nil, &shelves); err != nil {
+		return out, err
+	}
+	for _, row := range shelves {
+		sh := music.Shelf{ID: row.Kind, Title: text.Clean(row.Title, text.MaxName)}
+		for _, item := range row.Items {
+			track := item.asTrack()
+			if track.Ref.Kind != music.KindUnknown {
+				sh.Items = append(sh.Items, asItem(track))
+			}
+		}
+		if len(sh.Items) > 0 {
+			out.Shelves = append(out.Shelves, sh)
+		}
+	}
+	return out, nil
+}
+
+func (p *player) Suggest(ctx context.Context, term string) ([]string, error) {
+	var items []string
+	err := p.bridge.call(ctx, "suggest", map[string]string{"term": text.Clean(term, 256)}, &items)
+	for i, item := range items {
+		items[i] = text.Clean(item, 128)
+	}
+	return items, err
+}

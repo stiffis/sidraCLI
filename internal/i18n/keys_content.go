@@ -91,6 +91,18 @@ const (
 	ContentLyricPronunciation
 	ContentLyricNoTranslation
 	ContentLyricNoPronunciation
+	ContentCharts
+	ContentRecommendations
+	ContentSongActions
+	ContentFavorite
+	ContentSaveLibrary
+	ContentAddPlaylist
+	ContentNewPlaylist
+	ContentPlaylistName
+	ContentSongSaved
+	ContentSaveError
+	ContentChooseSong
+	ContentMoveNext
 )
 
 func contentNames() []string {
@@ -182,6 +194,18 @@ func contentNames() []string {
 		ContentLyricsNoSong & areaMask:               "content.lyrics.no_song",
 		ContentLyricTranslation & areaMask:           "content.lyrics.translation",
 		ContentLyricPronunciation & areaMask:         "content.lyrics.pronunciation",
+		ContentCharts & areaMask:                     "content.charts",
+		ContentRecommendations & areaMask:            "content.recommendations",
+		ContentMoveNext & areaMask:                   "content.queue.move_next",
+		ContentSongActions & areaMask:                "content.song_actions",
+		ContentFavorite & areaMask:                   "content.favorite",
+		ContentSaveLibrary & areaMask:                "content.save_library",
+		ContentAddPlaylist & areaMask:                "content.add_playlist",
+		ContentNewPlaylist & areaMask:                "content.new_playlist",
+		ContentPlaylistName & areaMask:               "content.playlist_name",
+		ContentSongSaved & areaMask:                  "content.song_saved",
+		ContentSaveError & areaMask:                  "content.save_error",
+		ContentChooseSong & areaMask:                 "content.choose_song",
 		ContentLyricNoTranslation & areaMask:         "content.lyrics.no_translation",
 		ContentLyricNoPronunciation & areaMask:       "content.lyrics.no_pronunciation",
 		ContentShelfTopSongs & areaMask:              "content.shelf.top_songs",

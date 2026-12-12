@@ -5,6 +5,7 @@ import (
 	"net/netip"
 	"net/url"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -91,9 +92,16 @@ func parseBool(raw string) (bool, bool) {
 	return false, false
 }
 
+var lyricLocale = regexp.MustCompile(`(?i)^[a-z]{2,3}(-[a-z0-9]{2,8})*$`)
+
 func validString(p Path, raw string, s *Settings) (string, error) {
 	v := strings.TrimSpace(raw)
 	switch p {
+	case PathLyricsLanguage:
+		if len(v) > 35 || !lyricLocale.MatchString(v) {
+			return "", fieldErr(p, "use a language tag such as es, en or pt-BR")
+		}
+		return v, nil
 	case PathCiderAPIBase:
 		insecure := s != nil && s.Backend.Cider.AllowInsecureRemote
 		return ValidBase(v, insecure)
@@ -394,6 +402,8 @@ func Format(s *Settings, p Path) string {
 		return formatOverrides(s.Theme.Overrides)
 	case PathLanguage:
 		return s.Language
+	case PathLyricsLanguage:
+		return s.LyricsLanguage
 	case PathArtworkMode:
 		return enumName(p, uint8(s.Artwork.Mode))
 	case PathArtworkCacheMaxMB:
@@ -470,6 +480,8 @@ func set(s *Settings, p Path, v string) {
 		s.Theme.Overrides = overrides(v)
 	case PathLanguage:
 		s.Language = v
+	case PathLyricsLanguage:
+		s.LyricsLanguage = v
 	case PathArtworkMode:
 		s.Artwork.Mode = ArtworkMode(enumIndex(p, v))
 	case PathArtworkCacheMaxMB:

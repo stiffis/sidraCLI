@@ -510,3 +510,11 @@ func rule(env *comp.Env, w int, label string) string {
 var _ comp.Subscriber = (*Model)(nil)
 var _ comp.Actor = (*Model)(nil)
 var _ comp.Resizer = (*Model)(nil)
+
+func (m *Model) SelectedSong() music.Track {
+	r, ok := m.cur()
+	if !ok || r.header || r.sec != SecSongs {
+		return music.Track{}
+	}
+	return r.song
+}

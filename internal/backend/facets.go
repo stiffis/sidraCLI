@@ -10,24 +10,25 @@ import (
 )
 
 type Facets struct {
-	Player   Player
-	Volume   Volume
-	Seeker   Seeker
-	Modes    Modes
-	Autoplay Autoplayer
-	Starter  Starter
-	Enqueuer Enqueuer
-	Queue    QueueReader
-	QueueEd  QueueEditor
-	Library  Library
-	Sections LibraryBrowser
-	Catalog  Catalog
-	Browse   Browser
-	History  History
-	Lyrics   LyricsSource
-	Artwork  ArtworkSource
-	Rater    Rater
-	Watch    Watcher
+	Player      Player
+	Volume      Volume
+	Seeker      Seeker
+	Modes       Modes
+	Autoplay    Autoplayer
+	Starter     Starter
+	Enqueuer    Enqueuer
+	Queue       QueueReader
+	QueueEd     QueueEditor
+	Library     Library
+	Sections    LibraryBrowser
+	Catalog     Catalog
+	Browse      Browser
+	History     History
+	Lyrics      LyricsSource
+	Artwork     ArtworkSource
+	SongLibrary SongLibrary
+	Rater       Rater
+	Watch       Watcher
 }
 
 func (f Facets) Caps() caps.Set {
@@ -54,6 +55,7 @@ func (f Facets) Caps() caps.Set {
 	add(f.Lyrics != nil, caps.Lyrics)
 	add(f.Artwork != nil, caps.ArtworkBytes)
 	add(f.Rater != nil, caps.Rating)
+	add(f.SongLibrary != nil, caps.ManageLibrary)
 	add(f.Watch != nil, caps.Watch)
 	return s
 }
@@ -118,6 +120,14 @@ type DetailPager interface {
 	DetailPage(context.Context, music.ItemRef, music.PageToken) (music.Detail, error)
 }
 
+type SongLibrary interface {
+	SaveSong(ctx context.Context, ref music.ItemRef, action, playlistID, name string) error
+}
+
+type SearchSuggester interface {
+	Suggest(context.Context, string) ([]string, error)
+}
+
 type Library interface {
 	Playlists(ctx context.Context) ([]music.Playlist, error)
 	Tracks(ctx context.Context, container music.ItemRef, page music.PageToken) (music.TrackPage, error)
@@ -146,6 +156,10 @@ type LyricsSource interface {
 	Lyrics(ctx context.Context, t music.Track) (music.Lyrics, error)
 }
 
+type LocalizedLyricsSource interface {
+	LyricsIn(context.Context, music.Track, string) (music.Lyrics, error)
+}
+
 type ArtworkSource interface {
 	Artwork(ctx context.Context, ref music.ArtworkRef, px int) (io.ReadCloser, error)
 }
@@ -160,6 +174,7 @@ type Watcher interface {
 }
 
 func WithReadOnly(f Facets) Facets {
+	f.SongLibrary = nil
 	f.Volume, f.Seeker, f.Modes, f.Autoplay = nil, nil, nil, nil
 	f.Starter, f.Enqueuer, f.QueueEd, f.Rater = nil, nil, nil, nil
 	return f

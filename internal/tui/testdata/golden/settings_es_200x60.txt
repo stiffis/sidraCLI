@@ -21,6 +21,7 @@
      1  Cider ..................  ✓                                                                                                                                                                     
      2  LRCLIB .................  ✓                  envía artista y título a lrclib.net                                                                                                                
      3  lyrics.ovh .............  ✓                  envía artista y título a api.lyrics.ovh                                                                                                            
+     Idioma de traducción ......  es                                                                                                                                                                    
  ▾ Sondeo                                                                                                                                                                                               
      Perfil ....................  normal                                                                                                                                                                
      Sin foco ..................  saver                                                                                                                                                                 
@@ -45,7 +46,6 @@
      Resaltar coincidencias ....  sí                                                                                                                                                                    
      Búsqueda incremental ......  sí                                                                                                                                                                    
  ▸ Diagnóstico                                                                                                                                                                                          
-                                                                                                                                                                                                        
                                                                                                                                                                                                         
                                                                                                                                                                                                         
                                                                                                                                                                                                         
@@ -82,6 +82,7 @@
      1  Cider ..................  ✓                                                                                                                                                                     
      2  LRCLIB .................  ✓                  envía artista y título a lrclib.net                                                                                                                
      3  lyrics.ovh .............  ✓                  envía artista y título a api.lyrics.ovh                                                                                                            
+     Idioma de traducción ......  es                                                                                                                                                                    
  ▾ Sondeo                                                                                                                                                                                               
      Perfil ....................  normal                                                                                                                                                                
      Sin foco ..................  saver                                                                                                                                                                 
@@ -106,7 +107,6 @@
      Resaltar coincidencias ....  sí                                                                                                                                                                    
      Búsqueda incremental ......  sí                                                                                                                                                                    
  ▸ Diagnóstico                                                                                                                                                                                          
-                                                                                                                                                                                                        
                                                                                                                                                                                                         
                                                                                                                                                                                                         
                                                                                                                                                                                                         
@@ -143,6 +143,7 @@
      1  Cider ..................  ✓                                                                                                                                                                     
      2  LRCLIB .................  ✓                  envía artista y título a lrclib.net                                                                                                                
      3  lyrics.ovh .............  ✓                  envía artista y título a api.lyrics.ovh                                                                                                            
+     Idioma de traducción ......  es                                                                                                                                                                    
  ▾ Sondeo                                                                                                                                                                                               
      Perfil ....................  normal                                                                                                                                                                
      Sin foco ..................  saver                                                                                                                                                                 
@@ -167,7 +168,6 @@
      Resaltar coincidencias ....  sí                                                                                                                                                                    
      Búsqueda incremental ......  sí                                                                                                                                                                    
  ▸ Diagnóstico                                                                                                                                                                                          
-                                                                                                                                                                                                        
                                                                                                                                                                                                         
                                                                                                                                                                                                         
                                                                                                                                                                                                         

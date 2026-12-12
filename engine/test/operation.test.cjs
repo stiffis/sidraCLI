@@ -165,3 +165,72 @@ test('lyrics resolve library ids, request localized TTML and fall back to line t
   mk.isAuthorized = false
   await assert.rejects(call('725'), /auth/)
 })
+
+test('queue pages retain every occurrence across concurrent edits and play distant entries', async () => {
+  global.window = fixture(undefined,{longQueue:true})
+  const call = (op,args) => operate({op,args})
+  await call('start',{kind:'song',id:'725',index:0})
+  const first = await call('queuePage',{offset:0})
+  assert.equal(first.next,50)
+  await call('enqueue',{next:true,items:[{kind:'song',id:'333'}]})
+  const second = await call('queuePage',{offset:first.next,token:first.token})
+  const third = await call('queuePage',{offset:second.next,token:second.token})
+  const rows = [...first.items,...second.items,...third.items]
+  assert.equal(third.next,0)
+  assert.equal(rows.length,107)
+  assert.equal(new Set(rows.map(r=>r.id)).size,rows.length)
+  assert.equal(rows.at(-1).title,'Distant Waltz')
+  assert.equal(rows.at(-1).catalogId,'9104')
+  await assert.rejects(call('queuePage',{offset:50,token:first.token}),/busy/)
+  await call('goTo',rows.at(-1).id)
+  assert.equal((await call('status')).track.id,rows.at(-1).id)
+})
+
+test('song actions resolve library and queue identities and submit Apple Music request bodies', async () => {
+  const events=[]
+  global.window=fixture((...args)=>events.push(args))
+  const call=(op,args)=>operate({op,args})
+  await call('start',{kind:'song',id:'725',index:0})
+  const id=(await call('status')).track.id
+  const save=(action,id,params={})=>call('saveSong',{action,id,...params})
+  await save('favorite',id)
+  await save('library','i.local')
+  await save('playlist','725',{playlist:'p.second'})
+  await save('create','725',{name:'  Favorites  '})
+  const writes=events.filter(([op])=>op==='write').map(([,value])=>value)
+  const tracks={data:[{id:'725',type:'songs'}]}
+  assert.deepEqual(writes.map(w=>w.route),['/v1/me/favorites','/v1/me/library','/v1/me/library/playlists/p.second/tracks','/v1/me/library/playlists'])
+  assert.deepEqual(writes[0].query,{'ids[songs]':'725'})
+  assert.deepEqual(writes[1].query,{'ids[songs]':'725'})
+  assert.deepEqual(writes[2].body,tracks)
+  assert.deepEqual(writes[3].body,{attributes:{name:'Favorites'},relationships:{tracks}})
+  await assert.rejects(save('create','725',{name:' '}),/missing/)
+  await assert.rejects(save('playlist','725',{playlist:'../'}),/missing/)
+  window.__sidraHookedMk.isAuthorized=false
+  await assert.rejects(save('favorite',id),/auth/)
+  assert.equal(events.filter(([op])=>op==='write').length,4)
+})
+
+test('discovery keeps regional charts when personal recommendations are unavailable', async () => {
+  global.window=fixture()
+  const call=(op,args)=>operate({op,args})
+  assert.deepEqual((await call('discover')).map(s=>s.kind),['recommendations','charts'])
+  const mk=window.__sidraHookedMk
+  const read=mk.api.music
+  mk.api.music=(route,...args)=>route.includes('/me/')?Promise.reject({status:403}):read(route,...args)
+  assert.deepEqual((await call('discover')).map(s=>s.title),['Regional hits'])
+  assert.deepEqual(await call('suggest',{term:'dan'}),['Terminal Waltz Test Ensemble','Dance Classics'])
+})
+
+test('desktop absolute seeks ignore a stale track and relative seeks use the current media time',async()=>{
+  global.window=fixture()
+  const call=(op,args)=>operate({op,args})
+  await call('start',{kind:'song',id:'725',index:0})
+  const track=(await call('status')).track.id
+  const desktop=(command,value,track)=>call('desktop',{command,value,track})
+  await desktop('setPosition',7000000,'stale')
+  assert.equal((await call('status')).positionMS,0)
+  assert.deepEqual(await desktop('setPosition',7000000,track),{track,position:7000000})
+  await desktop('seek',-2000000)
+  assert.equal((await call('status')).positionMS,5000)
+})

@@ -2,6 +2,7 @@ package app
 
 import (
 	"context"
+	"strings"
 	"time"
 
 	tea "github.com/charmbracelet/bubbletea"
@@ -46,43 +47,46 @@ const (
 )
 
 type App struct {
-	deps     Deps
-	env      comp.Env
-	size     layout.Size
-	lay      layout.Layout
-	lopts    layout.Options
-	mode     keymap.Mode
-	prompt   promptKind
-	focus    focusState
-	keys     *keymap.Resolver
-	input    *lineinput.Model
-	router   *Router
-	undo     *Undo
-	comps    [regionSlots]comp.Component
-	memo     [layout.RegionCount]memo.Lines
-	right    intent.RightMode
-	rightIn  intent.RightMode
-	subs     [event.KindCount]uint16
-	svcSubs  [event.KindCount][]svc.ID
-	svcs     [svc.Count]svc.Service
-	queue    []event.Event
-	pumping  bool
-	cmds     []tea.Cmd
-	frame    *memo.Frame
-	clock    frameClock
-	ctx      context.Context
-	cancel   context.CancelFunc
-	play     *playback.Service
-	lib      *library.Engine
-	cat      *catalog.Engine
-	lyr      *lyricsvc.Engine
-	art      *artsvc.Engine
-	set      *settingsvc.Engine
-	per      *persistsvc.Engine
-	unfocus  bool
-	loaded   bool
-	quitting bool
-	closed   bool
+	deps       Deps
+	env        comp.Env
+	size       layout.Size
+	lay        layout.Layout
+	lopts      layout.Options
+	mode       keymap.Mode
+	prompt     promptKind
+	focus      focusState
+	suggest    catalogHints
+	songMenu   *songMenu
+	savingSong bool
+	keys       *keymap.Resolver
+	input      *lineinput.Model
+	router     *Router
+	undo       *Undo
+	comps      [regionSlots]comp.Component
+	memo       [layout.RegionCount]memo.Lines
+	right      intent.RightMode
+	rightIn    intent.RightMode
+	subs       [event.KindCount]uint16
+	svcSubs    [event.KindCount][]svc.ID
+	svcs       [svc.Count]svc.Service
+	queue      []event.Event
+	pumping    bool
+	cmds       []tea.Cmd
+	frame      *memo.Frame
+	clock      frameClock
+	ctx        context.Context
+	cancel     context.CancelFunc
+	play       *playback.Service
+	lib        *library.Engine
+	cat        *catalog.Engine
+	lyr        *lyricsvc.Engine
+	art        *artsvc.Engine
+	set        *settingsvc.Engine
+	per        *persistsvc.Engine
+	unfocus    bool
+	loaded     bool
+	quitting   bool
+	closed     bool
 }
 
 type Model struct{ a *App }
@@ -176,6 +180,22 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			a.deps.Probe.HasBG, a.deps.Probe.HasFG, a.deps.Probe.PaletteMask = false, false, 0
 			a.applyAreas(config.AreaSet(config.AreaTheme), a.deps.Config)
 		}
+	case hintsMsg:
+		if a.prompt == promptSearch && msg.generation == a.suggest.generation && msg.query == a.input.Value() {
+			a.suggest.items = msg.items
+			a.suggest.hint = strings.Join(msg.items, " · ")
+			a.promptChanged()
+		}
+	case songSavedMsg:
+		a.savingSong = false
+		if msg.owner == a.deps.Backend {
+			if msg.err != nil {
+				a.notice(event.SevError, i18n.ContentSaveError, msg.err.Error())
+			} else {
+				a.notice(event.SevInfo, i18n.ContentSongSaved)
+				a.refreshSongLibrary(msg)
+			}
+		}
 	case frameMsg:
 		a.onFrame(time.Time(msg))
 	case bootMsg:
@@ -235,6 +255,8 @@ func (a *App) root(ev event.Event) {
 	case event.ConfirmRequested:
 		a.requestConfirmation(e)
 	case event.BackendSwapped:
+		a.closeSongMenu()
+		a.suggest.reset()
 		a.deps.Backend = e.B
 	case event.CapsChanged:
 		a.setCaps(e.Caps)

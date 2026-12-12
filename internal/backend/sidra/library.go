@@ -53,3 +53,10 @@ func (p *player) Tracks(ctx context.Context, ref music.ItemRef, token music.Page
 	}
 	return p.trackPage(ctx, "playlistTracks", map[string]any{"id": ref.ID}, token)
 }
+
+func (p *player) SaveSong(ctx context.Context, ref music.ItemRef, action, playlistID, name string) error {
+	if ref.Kind != music.KindSong || !p.CanPlay(ref) {
+		return backend.ErrUnsupported
+	}
+	return p.bridge.call(ctx, "saveSong", map[string]string{"id": ref.ID, "action": action, "playlist": playlistID, "name": name}, nil)
+}

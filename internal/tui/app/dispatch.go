@@ -127,7 +127,10 @@ func (a *App) announceRoute() {
 
 func (a *App) load(rt intent.Route) {
 	switch rt.Page {
-	case intent.PageHome, intent.PageRecentlyPlayed:
+	case intent.PageHome:
+		a.pump(a.cat.Browse(music.BrowseHome))
+		a.pump(a.lib.LoadRecentlyPlayed())
+	case intent.PageRecentlyPlayed:
 		a.pump(a.lib.LoadRecentlyPlayed())
 	case intent.PageNew:
 		a.pump(a.cat.Browse(music.BrowseNew))
@@ -188,6 +191,9 @@ func (a *App) refresh() {
 	if rt.Page == intent.PagePlaylist && rt.Ref.Origin == music.OriginLibrary {
 		a.pump(a.lib.Reload(rt.Ref))
 	} else if rt.Page != intent.PageSettings {
+		if rt.Page == intent.PageHome {
+			a.cat.DropBrowse()
+		}
 		a.load(rt)
 	}
 }

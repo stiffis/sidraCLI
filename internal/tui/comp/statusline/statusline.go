@@ -32,6 +32,7 @@ type Message struct {
 }
 
 type Prompt struct {
+	Hint   string
 	Active bool
 	Prefix string
 	Line   *lineinput.Model
@@ -372,7 +373,11 @@ func (m *Model) prompt(env *comp.Env, r *text.Row, w int) {
 	aw := min(max(text.Width(at), 1), w)
 	r.Paint(env.Theme, theme.Selection, at, aw)
 	w -= aw
-	r.Paint(env.Theme, theme.Text, after, w)
+	if p.Hint != "" && after == "" {
+		r.Paint(env.Theme, theme.TextMuted, "  Tab · "+p.Hint, w)
+	} else {
+		r.Paint(env.Theme, theme.Text, after, w)
+	}
 }
 
 var (

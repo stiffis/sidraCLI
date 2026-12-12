@@ -21,6 +21,7 @@
      [90m1  Cider .................. [0m ✓                 [90m                                                                                                                                                    [0m[7;90m[0m
      [90m2  LRCLIB ................. [0m ✓                 [90m sends artist and title to lrclib.net                                                                                                               [0m[7;90m[0m
      [90m3  lyrics.ovh ............. [0m ✓                 [90m sends artist and title to api.lyrics.ovh                                                                                                           [0m[7;90m[0m
+     [90mTranslation language ...... [0m es                [90m                                                                                                                                                    [0m[7;90m[0m
  [1m▾ Polling                                                                                                                                                                                              [0m
      [90mProfile ................... [0m normal            [90m                                                                                                                                                    [0m[7;90m[0m
      [90mWhen unfocused ............ [0m saver             [90m                                                                                                                                                    [0m[7;90m[0m
@@ -45,7 +46,6 @@
      [90mHighlight matches ......... [0m on                [90m                                                                                                                                                    [0m[7;90m[0m
      [90mIncremental search ........ [0m on                [90m                                                                                                                                                    [0m[7;90m[0m
  [1m▸ Diagnostics                                                                                                                                                                                          [0m
-                                                                                                                                                                                                        
                                                                                                                                                                                                         
                                                                                                                                                                                                         
                                                                                                                                                                                                         
@@ -82,6 +82,7 @@
      [90m1  Cider .................. [0m ✓                 [90m                                                                                                                                                    [0m[7;90m[0m
      [90m2  LRCLIB ................. [0m ✓                 [90m sends artist and title to lrclib.net                                                                                                               [0m[7;90m[0m
      [90m3  lyrics.ovh ............. [0m ✓                 [90m sends artist and title to api.lyrics.ovh                                                                                                           [0m[7;90m[0m
+     [90mTranslation language ...... [0m es                [90m                                                                                                                                                    [0m[7;90m[0m
  [1m▾ Polling                                                                                                                                                                                              [0m
      [90mProfile ................... [0m normal            [90m                                                                                                                                                    [0m[7;90m[0m
      [90mWhen unfocused ............ [0m saver             [90m                                                                                                                                                    [0m[7;90m[0m
@@ -106,7 +107,6 @@
      [90mHighlight matches ......... [0m on                [90m                                                                                                                                                    [0m[7;90m[0m
      [90mIncremental search ........ [0m on                [90m                                                                                                                                                    [0m[7;90m[0m
  [1m▸ Diagnostics                                                                                                                                                                                          [0m
-                                                                                                                                                                                                        
                                                                                                                                                                                                         
                                                                                                                                                                                                         
                                                                                                                                                                                                         
@@ -143,6 +143,7 @@
      [90m1  Cider .................. [0m ✓                 [90m                                                                                                                                                    [0m[7;90m[0m
      [90m2  LRCLIB ................. [0m ✓                 [90m sends artist and title to lrclib.net                                                                                                               [0m[7;90m[0m
      [90m3  lyrics.ovh ............. [0m ✓                 [90m sends artist and title to api.lyrics.ovh                                                                                                           [0m[7;90m[0m
+     [90mTranslation language ...... [0m es                [90m                                                                                                                                                    [0m[7;90m[0m
  [1m▾ Polling                                                                                                                                                                                              [0m
      [90mProfile ................... [0m normal            [90m                                                                                                                                                    [0m[7;90m[0m
      [90mWhen unfocused ............ [0m saver             [90m                                                                                                                                                    [0m[7;90m[0m
@@ -167,7 +168,6 @@
      [90mHighlight matches ......... [0m on                [90m                                                                                                                                                    [0m[7;90m[0m
      [90mIncremental search ........ [0m on                [90m                                                                                                                                                    [0m[7;90m[0m
  [1m▸ Diagnostics                                                                                                                                                                                          [0m
-                                                                                                                                                                                                        
                                                                                                                                                                                                         
                                                                                                                                                                                                         
                                                                                                                                                                                                         

@@ -240,6 +240,21 @@ func (e *Engine) Open(ref music.ItemRef) svc.Out {
 	return svc.Out{Cmd: e.fetch(keyContainer, ref, "", false)}
 }
 
+// PlaylistChanged refreshes a new playlist's sidebar entry or invalidates the
+// track pages of an edited playlist, including requests started before the edit.
+func (e *Engine) PlaylistChanged(ref music.ItemRef) svc.Out {
+	if ref.IsZero() {
+		e.tr.Invalidate(keyPlaylists)
+		return e.LoadPlaylists()
+	}
+	e.lru = slices.DeleteFunc(e.lru, func(en entry) bool { return en.ref == ref })
+	if e.open != ref {
+		return svc.Out{}
+	}
+	e.tr.Invalidate(keyContainer)
+	return e.Reload(ref)
+}
+
 func (e *Engine) Reload(ref music.ItemRef) svc.Out {
 	ref.ID = strings.TrimSpace(ref.ID)
 	if e.lib == nil || ref.ID == "" || (e.open == ref && e.tr.InFlight(keyContainer)) {

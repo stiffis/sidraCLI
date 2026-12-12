@@ -21,6 +21,7 @@
      1  Cider ..................  ✓                                                                                                                                                                     
      2  LRCLIB .................  ✓                  sends artist and title to lrclib.net                                                                                                               
      3  lyrics.ovh .............  ✓                  sends artist and title to api.lyrics.ovh                                                                                                           
+     Translation language ......  es                                                                                                                                                                    
  ▾ Polling                                                                                                                                                                                              
      Profile ...................  normal                                                                                                                                                                
      When unfocused ............  saver                                                                                                                                                                 
@@ -45,7 +46,6 @@
      Highlight matches .........  on                                                                                                                                                                    
      Incremental search ........  on                                                                                                                                                                    
  ▸ Diagnostics                                                                                                                                                                                          
-                                                                                                                                                                                                        
                                                                                                                                                                                                         
                                                                                                                                                                                                         
                                                                                                                                                                                                         
@@ -82,6 +82,7 @@
      1  Cider ..................  ✓                                                                                                                                                                     
      2  LRCLIB .................  ✓                  sends artist and title to lrclib.net                                                                                                               
      3  lyrics.ovh .............  ✓                  sends artist and title to api.lyrics.ovh                                                                                                           
+     Translation language ......  es                                                                                                                                                                    
  ▾ Polling                                                                                                                                                                                              
      Profile ...................  normal                                                                                                                                                                
      When unfocused ............  saver                                                                                                                                                                 
@@ -106,7 +107,6 @@
      Highlight matches .........  on                                                                                                                                                                    
      Incremental search ........  on                                                                                                                                                                    
  ▸ Diagnostics                                                                                                                                                                                          
-                                                                                                                                                                                                        
                                                                                                                                                                                                         
                                                                                                                                                                                                         
                                                                                                                                                                                                         
@@ -143,6 +143,7 @@
      1  Cider ..................  ✓                                                                                                                                                                     
      2  LRCLIB .................  ✓                  sends artist and title to lrclib.net                                                                                                               
      3  lyrics.ovh .............  ✓                  sends artist and title to api.lyrics.ovh                                                                                                           
+     Translation language ......  es                                                                                                                                                                    
  ▾ Polling                                                                                                                                                                                              
      Profile ...................  normal                                                                                                                                                                
      When unfocused ............  saver                                                                                                                                                                 
@@ -167,7 +168,6 @@
      Highlight matches .........  on                                                                                                                                                                    
      Incremental search ........  on                                                                                                                                                                    
  ▸ Diagnostics                                                                                                                                                                                          
-                                                                                                                                                                                                        
                                                                                                                                                                                                         
                                                                                                                                                                                                         
                                                                                                                                                                                                         

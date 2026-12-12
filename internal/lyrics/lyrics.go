@@ -15,6 +15,7 @@ import (
 )
 
 type Query struct {
+	Language string
 	Track    music.Track
 	Duration time.Duration
 }
@@ -45,6 +46,7 @@ type Descriptor struct {
 }
 
 type ChainConfig struct {
+	Language     string
 	Order        []string
 	Disabled     map[string]bool
 	CacheEntries int

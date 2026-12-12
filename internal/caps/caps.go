@@ -26,13 +26,14 @@ const (
 	Watch
 	Quality
 	Rating
+	ManageLibrary
 )
 
-func names() [21]string {
-	return [21]string{
+func names() [22]string {
+	return [22]string{
 		"seek", "volume", "shuffle", "repeat", "autoplay", "play", "enqueue", "queue", "queue-history", "queue-edit",
 		"library", "library-sections", "catalog", "browse", "recently-played", "editorial-playlists", "lyrics",
-		"artwork-bytes", "watch", "quality", "rating",
+		"artwork-bytes", "watch", "quality", "rating", "manage-library",
 	}
 }
 

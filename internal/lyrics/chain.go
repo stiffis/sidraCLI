@@ -112,6 +112,7 @@ func (c *Chain) Lyrics(ctx context.Context, q Query) (music.Lyrics, []string, er
 		c.mu.Unlock()
 		return music.Lyrics{}, nil, music.ErrNoLyrics
 	}
+	q.Language = c.cfg.Language
 	slots := c.slots
 	timeout := c.cfg.Timeout
 	halfOpen := c.cfg.HalfOpen
@@ -156,6 +157,7 @@ func (c *Chain) Lyrics(ctx context.Context, q Query) (music.Lyrics, []string, er
 			continue
 		}
 		s.breaker.hit()
+		doc.RequestedLanguage = q.Language
 		if len(doc.Lines) > 0 && (!doc.Untimed || doc.TranslationLanguage != "" || doc.PronunciationLanguage != "") {
 			cache.put(key, doc)
 			c.mu.Unlock()

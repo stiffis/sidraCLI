@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/stiffis/sidraCLI/internal/backend"
+	"github.com/stiffis/sidraCLI/internal/music"
 )
 
 type response struct {
@@ -18,6 +19,8 @@ type response struct {
 
 // Bridge correlates calls from concurrent TUI services with replies on the JS event loop.
 type Bridge struct {
+	// Publish connects the embedded player to desktop media controls when available.
+	Publish func(func(context.Context, string, any, any) error, music.Status) (func(music.Status), func())
 	mu      sync.Mutex
 	next    uint64
 	send    func([]byte) bool

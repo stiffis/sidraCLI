@@ -6,6 +6,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/stiffis/sidraCLI/internal/caps"
 	"github.com/stiffis/sidraCLI/internal/clock"
 	"github.com/stiffis/sidraCLI/internal/event"
 	"github.com/stiffis/sidraCLI/internal/intent"
@@ -295,4 +296,36 @@ func TestLyricLayersToggleIndependentlyAndFollowTheOriginal(t *testing.T) {
 	if !strings.Contains(render(), "Pronunciation unavailable") {
 		t.Fatalf("missing pronunciation notice: %s", render())
 	}
+}
+
+func TestSelectWrappedVerseBeforeFirstCueAndSeekWithLayers(t *testing.T) {
+	env := comptest.Env()
+	m := New(env)
+	m.Resize(env, comp.Box{W: 16, H: 7})
+	m.Handle(env, playing(env, 0))
+	d := music.Lyrics{TranslationLanguage: "es", PronunciationLanguage: "ja-Latn", Lines: []music.LyricLine{
+		{StartMS: 1200, Text: "A long original verse that wraps", Translation: "Un verso bastante largo", Pronunciation: "Ichi"},
+		{StartMS: 2400, Text: "Two", Translation: "Dos", Pronunciation: "Ni"},
+	}}
+	m.Handle(env, ready(d))
+	press := func(action keymap.Action) comp.Outcome { return m.Act(env, keymap.Invocation{Action: action}) }
+	press(keymap.ActLyricTranslation)
+	press(keymap.ActLyricPronunciation)
+	check := func(want time.Duration) {
+		t.Helper()
+		move, ok := press(keymap.ActOpen).Intent.(intent.Transport)
+		if !ok || move.Op != intent.OpSeek || move.Pos != want {
+			t.Fatalf("verse seek = %+v, want %s", move, want)
+		}
+	}
+	press(keymap.ActDown)
+	check(1200 * time.Millisecond)
+	press(keymap.ActDown)
+	press(keymap.ActDown)
+	env.Caps &^= caps.Seek
+	if move := press(keymap.ActOpen).Intent; move != nil {
+		t.Fatalf("unexpected seek without capability: %+v", move)
+	}
+	env.Caps |= caps.Seek
+	check(2400 * time.Millisecond)
 }

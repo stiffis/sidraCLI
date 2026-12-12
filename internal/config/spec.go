@@ -76,6 +76,7 @@ func Specs() []Spec {
 		PathMPDAddress:               {Kind: KindString, Area: AreaBackend},
 		PathMPDMusicDir:              {Kind: KindString, Area: AreaBackend},
 		PathMPRISPlayer:              {Kind: KindString, Area: AreaBackend},
+		PathLyricsLanguage:           {Kind: KindString, Area: AreaLyrics, Env: "SIDRACLI_LYRICS_LANGUAGE"},
 		PathLyricsProviders:          {Kind: KindList, IDs: LyricsIDs(), ItemKey: "enabled", Area: AreaLyrics},
 		PathPollingProfile:           {Kind: KindEnum, Values: []string{"normal", "saver"}, Env: "SIDRACLI_POLLING", Area: AreaPolling},
 		PathPollingUnfocused:         {Kind: KindEnum, Values: []string{"saver", "same"}, Area: AreaPolling},

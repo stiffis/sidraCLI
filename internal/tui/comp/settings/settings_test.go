@@ -341,3 +341,20 @@ func TestEnvLockedRowsDoNotOpenTheEditor(t *testing.T) {
 		t.Fatal("editor opened on the token row")
 	}
 }
+
+func TestTranslationLanguageEditorAcceptsARegionalTag(t *testing.T) {
+	env := comptest.Env()
+	m := New(env)
+	m.Handle(env, event.ConfigChanged{Eff: config.Defaults()})
+	row := find(m, config.PathLyricsLanguage, rowField)
+	if row < 0 {
+		t.Fatal("missing translation language in Settings")
+	}
+	m.move(row)
+	act(m, env, keymap.ActEdit, 0)
+	m.EditKey(env, key("pt-BR"))
+	got := patchOf(t, m.EditKey(env, key("<CR>")))
+	if got.Path != config.PathLyricsLanguage || got.Value != "pt-BR" {
+		t.Fatalf("unexpected setting: %+v", got)
+	}
+}

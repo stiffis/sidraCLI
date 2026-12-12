@@ -10,7 +10,7 @@ module.exports = async function operate({op, args}) {
   const artwork = url => trim(url, 2048).replace('{w}', '512').replace('{h}', '512')
   function song(item, id) {
     const a = item.attributes || item
-    const catalogId = [a.playParams?.catalogId, item.playParams?.catalogId, item.id].find(v => /^\d{1,24}$/.test(v))
+    const catalogId = [a.playParams?.catalogId, item.playParams?.catalogId, item.trackId, item.id].find(v => /^\d{1,24}$/.test(v))
     return {id: trim(String(id), 128), catalogId: catalogId ? String(catalogId) : '', title: trim(a.name), artist: trim(a.artistName || a.curatorName),
       album: trim(a.albumName), durationMS: Math.round(a.durationInMillis || 0),
       artwork: artwork(a.artwork?.url || a.artworkUrl)}
@@ -70,7 +70,7 @@ module.exports = async function operate({op, args}) {
       const playing = typeof mk.playbackState === 'number' && typeof playingState === 'number'
         ? mk.playbackState === playingState : Boolean(mk.isPlaying)
       return {track: item ? song(item, queue.currentOccurrenceId || item.id) : null,
-        playing, rate: Number.isFinite(mk.playbackRate) ? mk.playbackRate : 1,
+        playing, stopped: controls.isStopped(), rate: Number.isFinite(mk.playbackRate) ? mk.playbackRate : 1,
         positionMS: Math.round((mk.currentPlaybackTime || 0) * 1000),
         volume: Math.round(mk.volume * 100), repeat: mk.repeatMode || 0, shuffle: Boolean(mk.shuffleMode)}
     }
@@ -111,6 +111,68 @@ module.exports = async function operate({op, args}) {
       // Bound the encoded native reply, including JSON escaping of the XML.
       if (new TextEncoder().encode(JSON.stringify(xml)).length > 1000000) throw Error('unsupported')
       return {ttml:xml, language}
+    }
+    case 'saveSong': {
+      const root = apiRoot(true)
+      let id = args.id
+      if (/^d\d+_i\d+_o\d+$/.test(id)) id = controls.catalogSong(id)
+      if (/^i\.[a-z0-9-]+$/i.test(id)) {
+        id = (await get(root + '/songs/' + id + '/catalog', {})).data?.[0]?.id
+      }
+      if (!/^\d{1,24}$/.test(id)) throw Error('missing')
+      const track = {id:String(id),type:'songs'}
+      let route, params = {}, body
+      switch (args.action) {
+        case 'favorite':
+        case 'library':
+          route = args.action === 'favorite' ? '/v1/me/favorites' : root
+          params = {'ids[songs]':id}
+          break
+        case 'playlist':
+          if (!/^p\.[a-z0-9-]{1,126}$/i.test(args.playlist)) throw Error('missing')
+          route = root + '/playlists/' + args.playlist + '/tracks'
+          body = {data:[track]}
+          break
+        case 'create':
+          if (typeof args.name !== 'string' || !args.name.trim() || args.name.length > 256) throw Error('missing')
+          route = root + '/playlists'
+          body = {attributes:{name:args.name.trim()},relationships:{tracks:{data:[track]}}}
+          break
+        default: throw Error('unsupported')
+      }
+      const fetchOptions = {method:'POST'}
+      if (body) fetchOptions.body = JSON.stringify(body)
+      await mk.api.music(route,params,{paramsInURL:true,fetchOptions})
+      return null
+    }
+    case 'discover': {
+      const root = apiRoot(false)
+      const [charts, personal] = await Promise.allSettled([
+        get(root + '/charts',{types:'songs',limit:15}),
+        mk.isAuthorized ? get('/v1/me/recommendations',{include:'contents',limit:5}) : Promise.resolve({data:[]})
+      ])
+      const shelves = []
+      for (const rec of personal.value?.data || []) {
+        const items = (rec.relationships?.contents?.data || []).filter(x => collections.includes(x.type)).slice(0,15)
+        if (items.length) shelves.push({title:trim(rec.attributes?.title?.stringForDisplay || rec.attributes?.title),kind:'recommendations',items:items.map(resource)})
+      }
+      for (const chart of charts.value?.results?.songs || []) {
+        if (chart.data?.length) shelves.push({title:trim(chart.name),kind:'charts',items:chart.data.slice(0,15).map(resource)})
+      }
+      if (!shelves.length && charts.status === 'rejected') throw charts.reason
+      return shelves
+    }
+    case 'suggest': {
+      const data = await get(apiRoot(false)+'/search/suggestions',{term:args.term,kinds:'topResults,terms',types:'songs,artists',limit:6})
+      const suggestions = (data.results?.suggestions || []).map(s => {
+        const a=s.content?.attributes
+        return trim(a ? [a.name,a.artistName].filter(Boolean).join(' ') : s.searchTerm,128)
+      }).filter(Boolean)
+      return [...new Set(suggestions)].slice(0,6)
+    }
+    case 'queuePage': {
+      const page = controls.queuePage(args.offset,args.token)
+      return {...page, items:page.items.map(i => song(i,i.occurrenceId))}
     }
     case 'queue':
       return {current: queue.currentOccurrenceId, items: queue.items.map(i => song(i, i.occurrenceId))}
@@ -173,7 +235,6 @@ module.exports = async function operate({op, args}) {
       await controls.replayEdit(args.token, args.redo)
       return null
     case 'goTo':
-      if (!queue.items.some(i => i.occurrenceId === args)) throw Error('missing')
       await controls.goTo(args)
       return null
     case 'adjustVolume':
@@ -185,6 +246,36 @@ module.exports = async function operate({op, args}) {
     case 'repeat': controls.setRepeat(((mk.repeatMode || 0) + 1) % 3); return null
     case 'shuffle': controls.setShuffle(mk.shuffleMode ? 0 : 1); return null
     case 'seek': await controls.seek(args); return null
+    case 'desktop': {
+      switch (args.command) {
+        case 'play': case 'pause': case 'next': case 'previous': case 'playPause':
+          await controls[args.command]()
+          break
+        case 'stop':
+          await controls.stop(1)
+          break
+        case 'seek': case 'setPosition': {
+          const relative = args.command === 'seek'
+          const current = queue.currentOccurrenceId || mk.nowPlayingItem?.id
+          if (!current || (!relative && args.track !== String(current))) return null
+          const secs = (relative ? mk.currentPlaybackTime || 0 : 0) + args.value / 1000000
+          const end = mk.nowPlayingItem?.attributes?.durationInMillis / 1000
+          if (end > 0 && secs > end) {
+            if (relative) await controls.next()
+            return null
+          }
+          if (!relative && secs < 0) return null
+          const target = Math.max(0, secs)
+          await controls.seek(target)
+          return {track: String(current), position: Math.round(target * 1000000)}
+        }
+        case 'volume': controls.setVolume(args.value); break
+        case 'loop': controls.setRepeat(args.value); break
+        case 'shuffle': controls.setShuffle(args.value ? 1 : 0); break
+        default: throw Error('unsupported')
+      }
+      return null
+    }
     case 'playPause':
     case 'next':
     case 'previous': await controls[op](); return null

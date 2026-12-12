@@ -136,14 +136,15 @@ type KeySettings struct {
 }
 
 type Settings struct {
-	Theme    ThemeSettings
-	Language string
-	Artwork  ArtworkSettings
-	Backend  BackendSettings
-	Lyrics   []Toggle
-	Polling  PollingSettings
-	Layout   LayoutSettings
-	Keys     KeySettings
+	Theme          ThemeSettings
+	Language       string
+	Artwork        ArtworkSettings
+	Backend        BackendSettings
+	LyricsLanguage string
+	Lyrics         []Toggle
+	Polling        PollingSettings
+	Layout         LayoutSettings
+	Keys           KeySettings
 }
 
 type Source uint8

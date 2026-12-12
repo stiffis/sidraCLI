@@ -1,7 +1,9 @@
 package upnext
 
 import (
+	"github.com/stiffis/sidraCLI/internal/ui/layout"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/stiffis/sidraCLI/internal/caps"
@@ -49,6 +51,7 @@ type Model struct {
 	connected bool
 	ever      bool
 	ring      []played
+	history   []music.Track
 	views     [2]listview.View
 	keys      [2]string
 	moved     [2]bool
@@ -74,7 +77,7 @@ func (m *Model) Context() keymap.Context {
 }
 
 func (m *Model) Kinds() []event.Kind {
-	return []event.Kind{event.KindQueueChanged, event.KindPlaybackChanged, event.KindTrackChanged, event.KindCapsChanged, event.KindConnectionChanged, event.KindArtReady}
+	return []event.Kind{event.KindListSearch, event.KindQueueChanged, event.KindPlaybackChanged, event.KindTrackChanged, event.KindCapsChanged, event.KindConnectionChanged, event.KindArtReady}
 }
 
 func RowsPerItem(w, h int) int {
@@ -92,19 +95,24 @@ func (m *Model) items(t Tab) []music.Track {
 	if t == TabQueue {
 		return m.queue.Upcoming()
 	}
+	return m.history
+}
+
+// The history is in reverse playback order. Build it when the source changes
+// so moving the cursor through a long queue does not copy every track.
+func (m *Model) updateHistory() {
+	clear(m.history)
+	m.history = m.history[:0]
 	if m.caps.Has(caps.QueueHistory) && m.hasQueue {
-		h := m.queue.History()
-		out := make([]music.Track, len(h))
-		for i := range h {
-			out[len(h)-1-i] = h[i]
+		played := m.queue.History()
+		for i := len(played) - 1; i >= 0; i-- {
+			m.history = append(m.history, played[i])
 		}
-		return out
+		return
 	}
-	out := make([]music.Track, len(m.ring))
-	for i := range m.ring {
-		out[len(m.ring)-1-i] = m.ring[i].track
+	for i := len(m.ring) - 1; i >= 0; i-- {
+		m.history = append(m.history, m.ring[i].track)
 	}
-	return out
 }
 
 func (m *Model) playedAt(ref music.ItemRef) (time.Time, bool) {
@@ -134,11 +142,33 @@ func (m *Model) Resize(env *comp.Env, box comp.Box) {
 
 func (m *Model) Handle(env *comp.Env, ev event.Event) comp.Effect {
 	switch e := ev.(type) {
+	case event.ListSearch:
+		if e.Pane != uint8(layout.RegRight) || e.Pattern == "" {
+			return comp.Effect{}
+		}
+		items := m.items(m.tab)
+		v := &m.views[m.tab]
+		pattern := strings.ToLower(e.Pattern)
+		step := 1
+		if e.Backward {
+			step = -1
+		}
+		for n := 1; n <= len(items); n++ {
+			i := (v.Cursor + step*n + len(items)) % len(items)
+			if strings.Contains(strings.ToLower(items[i].Title+" "+items[i].Artist), pattern) {
+				v.GoTo(i)
+				m.moved[m.tab] = true
+				m.keep(m.tab)
+				m.rev++
+				return m.wantArt(env)
+			}
+		}
 	case event.QueueChanged:
 		if m.hasQueue && e.Queue.Hash == m.queue.Hash && e.Queue.Hash != 0 && len(e.Queue.Items) == len(m.queue.Items) {
 			return comp.Effect{}
 		}
 		m.queue, m.hasQueue = e.Queue, true
+		m.updateHistory()
 		m.relink()
 		m.rev++
 		return m.wantArt(env)
@@ -167,6 +197,7 @@ func (m *Model) Handle(env *comp.Env, ev event.Event) comp.Effect {
 	case event.CapsChanged:
 		if e.Caps != m.caps {
 			m.caps = e.Caps
+			m.updateHistory()
 			m.relink()
 			m.rev++
 		}
@@ -201,7 +232,10 @@ func (m *Model) remember(env *comp.Env) {
 		m.ring = m.ring[:HistoryCap-1]
 	}
 	m.ring = append(m.ring, played{track: t, at: env.Clock.Now()})
-	m.relinkTab(TabHistory)
+	if !m.caps.Has(caps.QueueHistory) || !m.hasQueue {
+		m.updateHistory()
+		m.relinkTab(TabHistory)
+	}
 }
 
 func (m *Model) relink() {
@@ -282,7 +316,7 @@ func (m *Model) Act(env *comp.Env, inv keymap.Invocation) comp.Outcome {
 		}
 		n := min(inv.N(), len(items)-c)
 		return comp.Outcome{Handled: true, Effect: comp.Effect{Intent: intent.QueueEdit{Op: intent.OpQueueRemove, From: m.queueIndex(c), N: n}}}
-	case keymap.ActExchangeDown, keymap.ActExchangeUp:
+	case keymap.ActExchangeDown, keymap.ActExchangeUp, keymap.ActMoveNext:
 		return m.exchange(inv)
 	case keymap.ActPlayNext, keymap.ActPlayLater:
 		c := v.Cursor
@@ -501,13 +535,15 @@ func (m *Model) exchange(inv keymap.Invocation) comp.Outcome {
 	to := c + inv.N()
 	if inv.Action == keymap.ActExchangeUp {
 		to = c - inv.N()
+	} else if inv.Action == keymap.ActMoveNext {
+		to = 0
 	}
 	to = max(0, min(to, len(items)-1))
 	if to == c {
 		return comp.Outcome{Handled: true}
 	}
-	v.GoTo(to)
-	m.keep(m.tab)
+	// Keep the cursor on the source until the backend confirms the new order.
+	m.keys[m.tab], m.moved[m.tab] = items[c].Ref.ID, true
 	m.rev++
 	return comp.Outcome{Handled: true, Effect: comp.Effect{Intent: intent.QueueEdit{Op: intent.OpQueueMove, From: m.queueIndex(c), To: m.queueIndex(to)}}}
 }

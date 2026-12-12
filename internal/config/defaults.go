@@ -27,8 +27,9 @@ func DefaultSettings() Settings {
 				Storefront:  "auto",
 			},
 		},
-		Lyrics:  DefaultLyrics(),
-		Polling: PollingSettings{Profile: ProfileNormal, Unfocused: UnfocusedSaver},
+		Lyrics:         DefaultLyrics(),
+		LyricsLanguage: "es",
+		Polling:        PollingSettings{Profile: ProfileNormal, Unfocused: UnfocusedSaver},
 		Layout: LayoutSettings{
 			SidebarWidth: Width{Auto: true},
 			RightWidth:   Width{Auto: true},

@@ -17,16 +17,17 @@ func TestSetHasAndMissing(t *testing.T) {
 
 func TestSetString(t *testing.T) {
 	for s, want := range map[Set]string{
-		0:                     "none",
-		Seek:                  "seek",
-		Volume | Rating:       "volume|rating",
-		Queue | QueueHistory:  "queue|queue-history",
-		Rating << 1:           "unknown",
-		Rating<<1 | Lyrics:    "lyrics|unknown",
-		EditorialPlaylists:    "editorial-playlists",
-		ArtworkBytes | Watch:  "artwork-bytes|watch",
-		LibrarySections:       "library-sections",
-		RecentlyPlayed | Play: "play|recently-played",
+		0:                         "none",
+		Seek:                      "seek",
+		Volume | Rating:           "volume|rating",
+		Queue | QueueHistory:      "queue|queue-history",
+		ManageLibrary:             "manage-library",
+		ManageLibrary << 1:        "unknown",
+		ManageLibrary<<1 | Lyrics: "lyrics|unknown",
+		EditorialPlaylists:        "editorial-playlists",
+		ArtworkBytes | Watch:      "artwork-bytes|watch",
+		LibrarySections:           "library-sections",
+		RecentlyPlayed | Play:     "play|recently-played",
 	} {
 		if got := s.String(); got != want {
 			t.Errorf("%d.String() = %q, want %q", uint32(s), got, want)

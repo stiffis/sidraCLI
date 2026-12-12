@@ -14,6 +14,7 @@ var settingsEnv = [][2]string{
 	{"LC_MESSAGES", ""},
 	{"LANG", ""},
 	{"LANGUAGE", ""},
+	{"SIDRACLI_LYRICS_LANGUAGE", ""},
 	{"COLORTERM", ""},
 }
 

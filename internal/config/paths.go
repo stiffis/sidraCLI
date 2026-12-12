@@ -43,6 +43,7 @@ const (
 	PathKeysWrapScan
 	PathKeysHLSearch
 	PathKeysIncSearch
+	PathLyricsLanguage
 	PathCount
 )
 
@@ -84,6 +85,8 @@ func (p Path) String() string {
 		return "backend.mpd.musicDir"
 	case PathMPRISPlayer:
 		return "backend.mpris.player"
+	case PathLyricsLanguage:
+		return "lyrics.language"
 	case PathLyricsProviders:
 		return "lyrics.providers"
 	case PathPollingProfile:

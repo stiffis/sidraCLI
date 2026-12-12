@@ -124,6 +124,10 @@ func (a *App) onKey(msg tea.KeyMsg) tea.Cmd {
 	a.syncKeyOptions(st)
 	a.applyInputLayout()
 	a.followVisibility()
+	if a.songMenu != nil && a.songMenu.name != nil {
+		a.editPlaylistName(msg)
+		return nil
+	}
 	if a.prompt != promptNone {
 		a.onPromptKey(msg)
 		return nil
@@ -139,7 +143,11 @@ func (a *App) onKey(msg tea.KeyMsg) tea.Cmd {
 		return nil
 	}
 	for i := 0; i < n; i++ {
-		a.feed(buf[i])
+		if a.songMenu != nil {
+			a.songMenuKey(buf[i])
+		} else {
+			a.feed(buf[i])
+		}
 		if a.prompt != promptNone || a.quitting || st.confirming {
 			break
 		}
@@ -258,6 +266,8 @@ func (a *App) global(inv keymap.Invocation) bool {
 		a.cmds = append(a.cmds, tea.Suspend)
 	case keymap.ActCmdline:
 		a.openPrompt(promptCommand)
+	case keymap.ActSongActions:
+		a.openSongMenu()
 	case keymap.ActCatalogSearch:
 		a.openPrompt(promptSearch)
 	case keymap.ActSearchForward, keymap.ActSearchBackward:
@@ -537,6 +547,8 @@ func (a *App) openPrompt(p promptKind) {
 	o := lineinput.Options{History: st.hist[p], CancelOnEmptyBS: p != promptSearch}
 	if p == promptCommand {
 		o.Source = st.cmds
+	} else if p == promptSearch {
+		o.Source = &a.suggest
 	}
 	a.input.Reset("", o)
 	a.promptChanged()
@@ -555,6 +567,9 @@ func (a *App) promptChanged() {
 }
 
 func (a *App) closePrompt() {
+	if a.prompt == promptSearch {
+		a.suggest.reset()
+	}
 	a.prompt = promptNone
 	a.setMode(a.baseMode())
 	a.promptChanged()
@@ -589,6 +604,9 @@ func (a *App) onPromptKey(msg tea.KeyMsg) {
 		a.promptChanged()
 	default:
 		if a.input.Rev() != rev {
+			if a.prompt == promptSearch {
+				a.updateSuggestions()
+			}
 			a.promptChanged()
 		}
 	}

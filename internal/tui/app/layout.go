@@ -101,6 +101,9 @@ func (a *App) syncChrome() {
 			prefix = "/"
 		}
 		in.Prompt = statusline.Prompt{Active: true, Prefix: prefix, Line: a.input, Rev: a.input.Rev()}
+		if a.prompt == promptSearch {
+			in.Prompt.Hint = a.suggest.hint
+		}
 	}
 	if a.keys.Pending() {
 		in.Showcmd = a.keys.Showcmd()

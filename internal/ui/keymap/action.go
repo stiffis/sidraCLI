@@ -141,6 +141,7 @@ const (
 	ActFollowOff
 	ActLyricTranslation
 	ActLyricPronunciation
+	ActSongActions
 )
 
 const (
@@ -152,6 +153,7 @@ const (
 	ActPutBefore
 	ActExchangeDown
 	ActExchangeUp
+	ActMoveNext
 	ActDot
 	ActUndo
 	ActRedo

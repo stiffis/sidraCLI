@@ -98,6 +98,8 @@ const (
 	SettingsHints
 	SettingsBadgeDraft
 	SettingsLabelEditing
+	SettingsLyricLanguage
+	SettingsHelpLyricLanguage
 )
 
 func settingsNames() []string {
@@ -118,6 +120,8 @@ func settingsNames() []string {
 		SettingsLabelArtwork & areaMask:       "settings.label.artwork",
 		SettingsLabelCacheMB & areaMask:       "settings.label.cache_mb",
 		SettingsLabelRedetect & areaMask:      "settings.label.redetect",
+		SettingsLyricLanguage & areaMask:      "settings.lyrics.language",
+		SettingsHelpLyricLanguage & areaMask:  "settings.lyrics.language_help",
 		SettingsLabelLanguage & areaMask:      "settings.label.language",
 		SettingsLabelBackend & areaMask:       "settings.label.backend",
 		SettingsLabelProfile & areaMask:       "settings.label.profile",
