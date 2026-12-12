@@ -1,6 +1,30 @@
-/build/
+# Local build and packaging directories
+build/
+/bin/
+/dist/
+/out/
+
+# The root sidraCLI file is the tracked shell launcher.
+/cmd/sidraCLI/sidraCLI
+/sidraCLI-linux-*
+/sidracli-linux-*
 *.test
-/coverage.out
+*.out
+*.exe
+*.bin
+*.AppImage
+
+# Native Go, C and Node-API build products
+*.o
+*.a
+*.so
+*.so.*
+*.node
+*.node.tmp
+*.dll
+*.dylib
+
+# Local environment
 .env
 .env.*
 !.env.example

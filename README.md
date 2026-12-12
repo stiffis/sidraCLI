@@ -83,6 +83,8 @@ La TUI de Go se compila como una biblioteca nativa y se carga en el proceso prin
 
 Necesitas Go 1.25 o posterior, un compilador de C, las cabeceras de Node-API, GNU Make, curl, unzip, sha256sum y flock. `make build` descarga Electron de CastLabs para Linux x86_64 o arm64, verifica el SHA-256 de esa arquitectura y construye el módulo nativo en `build/`. Si las cabeceras están en otro lugar, usa `make NODE_INCLUDE=/ruta/a/node build`. Para ejecutar el reproductor necesitas las bibliotecas de escritorio de Electron, conexión a Internet y una sesión gráfica.
 
+El archivo `./sidraCLI` es el script de arranque que Git conserva en el repositorio. Para compilar la aplicación completa usa `make build`. Si solo quieres comprobar la compilación del ejecutable de Go, usa `go build -o build/sidraCLI ./cmd/sidraCLI` para evitar sobrescribir el script. Git ignora `build/`, `bin/`, `dist/`, `out/` y los módulos nativos compilados.
+
 ```sh
 make test
 ```
