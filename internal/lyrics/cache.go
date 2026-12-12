@@ -29,6 +29,9 @@ func newCache(max int, ttl time.Duration) *cache {
 }
 
 func cacheKey(q Query) string {
+	if q.Track.CatalogID != "" {
+		return "catalog-song\x00" + q.Track.CatalogID
+	}
 	if id := strings.TrimSpace(q.Track.Ref.ID); id != "" {
 		return "id\x00" + strconv.Itoa(int(q.Track.Ref.Kind)) + "\x00" + strconv.Itoa(int(q.Track.Ref.Origin)) + "\x00" + id
 	}

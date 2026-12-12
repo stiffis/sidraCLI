@@ -139,6 +139,8 @@ const (
 	ActToggleFollow
 	ActFollowOn
 	ActFollowOff
+	ActLyricTranslation
+	ActLyricPronunciation
 )
 
 const (

@@ -87,6 +87,10 @@ func esContent() []Entry {
 		ContentLyricsAsking & areaMask:               {Other: "consultando {1}"},
 		ContentLyricsOff & areaMask:                  {Other: "La letra está desactivada"},
 		ContentLyricsNoSong & areaMask:               {Other: "No se reproduce nada"},
+		ContentLyricTranslation & areaMask:           {Other: "Traducción"},
+		ContentLyricPronunciation & areaMask:         {Other: "Pronunciación"},
+		ContentLyricNoTranslation & areaMask:         {Other: "Traducción no disponible"},
+		ContentLyricNoPronunciation & areaMask:       {Other: "Pronunciación no disponible"},
 		ContentShelfTopSongs & areaMask:              {Other: "Canciones top"},
 	}
 }

@@ -87,6 +87,10 @@ func enContent() []Entry {
 		ContentLyricsAsking & areaMask:               {Other: "asking {1}"},
 		ContentLyricsOff & areaMask:                  {Other: "Lyrics are off"},
 		ContentLyricsNoSong & areaMask:               {Other: "No Song Playing"},
+		ContentLyricTranslation & areaMask:           {Other: "Translation"},
+		ContentLyricPronunciation & areaMask:         {Other: "Pronunciation"},
+		ContentLyricNoTranslation & areaMask:         {Other: "Translation unavailable"},
+		ContentLyricNoPronunciation & areaMask:       {Other: "Pronunciation unavailable"},
 		ContentShelfTopSongs & areaMask:              {Other: "Top Songs"},
 	}
 }

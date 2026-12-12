@@ -10,14 +10,19 @@ import (
 )
 
 type LyricLine struct {
-	StartMS int64
-	Text    string
+	Translation   string
+	Pronunciation string
+	StartMS       int64
+	Text          string
 }
 
 type Lyrics struct {
-	Text   string
-	Source string
-	Lines  []LyricLine
+	TranslationLanguage   string
+	PronunciationLanguage string
+	Untimed               bool
+	Text                  string
+	Source                string
+	Lines                 []LyricLine
 }
 
 var lyricOffset = regexp.MustCompile(`(?i)\[offset:([+-]?\d+)\]`)
@@ -179,10 +184,16 @@ func readStamp(s string) (int64, int) {
 }
 
 func (d Lyrics) ActiveLine(positionMS int64) int {
+	if d.Untimed {
+		return -1
+	}
 	return sort.Search(len(d.Lines), func(i int) bool { return d.Lines[i].StartMS > positionMS }) - 1
 }
 
 func (d Lyrics) NextChange(pos time.Duration) (time.Duration, bool) {
+	if d.Untimed {
+		return 0, false
+	}
 	ms := pos.Milliseconds()
 	i := sort.Search(len(d.Lines), func(i int) bool { return d.Lines[i].StartMS > ms })
 	if i == len(d.Lines) {

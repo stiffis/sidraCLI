@@ -50,6 +50,10 @@ app.whenReady().then(async () => {
 
   async function dispatch(message) {
     const request = JSON.parse(message)
+    if (request.op === 'lyrics') {
+      const language = process.env.SIDRACLI_LYRICS_LANGUAGE || 'es'
+      request.args.language = /^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/i.test(language) ? language : 'es'
+    }
     const call = '(' + operate.toString() + ')(' + JSON.stringify(request) + ')'
     // Return plain error codes from the frame. Electron can redact thrown exceptions.
     const script = call + `.then(value => ({value}), e => {

@@ -202,3 +202,44 @@ func BenchmarkLyricsKaraokeFrame(b *testing.B) {
 		})
 	}
 }
+
+func TestLyricLayersToggleIndependentlyAndFollowTheOriginal(t *testing.T) {
+	env := comptest.Env()
+	box := comp.Box{W: 52, H: 15}
+	m := New(env)
+	m.Handle(env, playing(env, 0))
+	d := music.Lyrics{
+		Source: "Apple Music", TranslationLanguage: "es-MX", PronunciationLanguage: "ja-Latn",
+		Lines: []music.LyricLine{{Text: "Original", Translation: "Traducción", Pronunciation: "Hikari"}, {StartMS: 1000, Text: "Next"}},
+	}
+	m.Handle(env, ready(d))
+	render := func() string { return panetest.Plain(m.View(env, box)) }
+	press := func(a keymap.Action) { m.Act(env, keymap.Invocation{Action: a}) }
+	check := func(translated, pronounced bool) {
+		t.Helper()
+		screen := render()
+		if !strings.Contains(screen, "Original") || strings.Contains(screen, "Traducción") != translated || strings.Contains(screen, "Hikari") != pronounced {
+			t.Fatalf("translated=%v, pronounced=%v: %s", translated, pronounced, screen)
+		}
+	}
+	check(false, false)
+	press(keymap.ActLyricTranslation)
+	check(true, false)
+	press(keymap.ActLyricPronunciation)
+	check(true, true)
+	if m.Active() != 0 || !m.Following() {
+		t.Fatal("the layers changed the active original verse")
+	}
+	press(keymap.ActLyricTranslation)
+	check(false, true)
+	m.Handle(env, ready(music.Lyrics{Text: "Original"}))
+	press(keymap.ActLyricTranslation)
+	check(false, false)
+	if !strings.Contains(render(), "Translation unavailable") {
+		t.Fatalf("missing translation notice: %s", render())
+	}
+	press(keymap.ActLyricPronunciation)
+	if !strings.Contains(render(), "Pronunciation unavailable") {
+		t.Fatalf("missing pronunciation notice: %s", render())
+	}
+}

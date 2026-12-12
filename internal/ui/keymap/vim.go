@@ -164,6 +164,8 @@ func vimRows() []row {
 		{"yom", ActToggleMute, n, i18n.InputHelpMute, all, nm, caps.Volume},
 		{"[om", ActMuteOn, n, i18n.InputHelpMute, all, nm, caps.Volume},
 		{"]om", ActMuteOff, n, i18n.InputHelpMute, all, nm, caps.Volume},
+		{"t", ActLyricTranslation, n, i18n.ContentLyricTranslation, CtxSet(1 << CtxLyrics), nm, 0},
+		{"p", ActLyricPronunciation, n, i18n.ContentLyricPronunciation, CtxSet(1 << CtxLyrics), nm, 0},
 		{"yof", ActToggleFollow, n, i18n.InputHelpFollow, all, nm, 0},
 		{"[of", ActFollowOn, n, i18n.InputHelpFollow, all, nm, 0},
 		{"]of", ActFollowOff, n, i18n.InputHelpFollow, all, nm, 0},

@@ -423,6 +423,8 @@ Generated from the default Vim bindings. Context-specific entries apply while th
 
 | Keys | Action |
 | --- | --- |
+| `t` | show or hide the translation |
+| `p` | show or hide the pronunciation |
 | `j` | down / up (5j: five) |
 | `k` | down / up (5j: five) |
 | `<C-n>` | down / up (5j: five) |

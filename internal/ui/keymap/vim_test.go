@@ -110,6 +110,8 @@ func appendixA() []vimCase {
 		{"gc", Y, nm, ActCurrent, 0},
 		{"gs", L, nm, ActSettings, 0},
 		{"gl", L, nm, ActLyrics, 0},
+		{"t", Y, nm, ActLyricTranslation, 0},
+		{"p", Y, nm, ActLyricPronunciation, 0},
 		{"gq", T, nm, ActUpNext, 0},
 		{"gt", Q, nm, ActTabNext, 0},
 		{"2gt", Q, nm, ActTabNext, 2},

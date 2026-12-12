@@ -28,6 +28,8 @@ Con `--login`, la ventana de Apple Music se abre junto a la TUI. Inicia sesión 
 | `gl`, `gs`, `g?` | Abrir letras, ajustes o ayuda. |
 | `Ctrl+c` | Salir de la aplicación y cerrar el motor de audio. |
 
+Para ver la letra de la canción que suena, pulsa `g` y luego `l`. Si el foco está en otro panel, pulsa `Ctrl+w` y luego `l`. Dentro de Letras, `t` muestra u oculta la traducción y `p` la pronunciación en alfabeto latino. Puedes activar ambas a la vez. Se muestran debajo del verso original cuando Apple Music las ofrece para esa canción. La traducción se pide en español por defecto. Para pedir otro idioma, inicia el programa con `SIDRACLI_LYRICS_LANGUAGE=en ./sidraCLI`.
+
 Tus playlists de Apple Music aparecen en la barra lateral. Pulsa `Ctrl+w` y luego `h` para enfocar ese panel desde la página principal. Selecciona una lista con `j` o `k` y pulsa Intro para ver sus canciones. Pulsa `R` para actualizar la biblioteca después de iniciar sesión o guardar una lista en otro dispositivo.
 
 En Biblioteca puedes abrir Canciones, Álbumes, Artistas y Añadido recientemente. Las listas largas cargan la página siguiente al acercarte al final. Al abrir un artista verás sus álbumes. Reproducir desde el encabezado del artista inicia su primer álbum disponible. El adaptador también incluye posición, volumen, repetición, aleatorio e historial reciente. Las páginas editoriales quedan pendientes. Los ajustes permiten elegir también los adaptadores heredados para Cider, MPD o MPRIS. Más atajos en la [referencia de teclado](docs/keybindings.md).

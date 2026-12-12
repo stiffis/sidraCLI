@@ -37,26 +37,30 @@ type rowKey struct {
 }
 
 type Model struct {
-	rev      uint64
-	state    State
-	track    music.ItemRef
-	doc      music.Lyrics
-	docRev   uint64
-	tried    []string
-	asking   string
-	follow   bool
-	top      int
-	active   int
-	status   music.Status
-	h, w     int
-	enabled  bool
-	wrap     wrapCache
-	rows     []string
-	act      []string
-	rowsKey  rowKey
-	header   string
-	headKey  [4]uint64
-	scrolled bool
+	rev                        uint64
+	state                      State
+	track                      music.ItemRef
+	doc                        music.Lyrics
+	docRev                     uint64
+	tried                      []string
+	asking                     string
+	follow                     bool
+	top                        int
+	active                     int
+	status                     music.Status
+	h, w                       int
+	enabled                    bool
+	wrap                       wrapCache
+	rows                       []string
+	act                        []string
+	rowsKey                    rowKey
+	header                     string
+	headKey                    [4]uint64
+	scrolled                   bool
+	translation, pronunciation bool
+	layerNotice                i18n.Key
+	footer                     string
+	footKey                    [3]uint64
 }
 
 func New(env *comp.Env) *Model {
@@ -111,12 +115,13 @@ func (m *Model) Handle(env *comp.Env, ev event.Event) comp.Effect {
 		m.track = e.Track
 		m.tried = append(m.tried[:0:0], e.Tried...)
 		m.doc = e.Doc
+		m.layerNotice = 0
 		m.docRev++
 		m.top, m.follow, m.scrolled = 0, true, false
 		switch {
 		case !m.enabled:
 			m.state = StateOff
-		case e.Err == nil && len(e.Doc.Lines) > 0:
+		case e.Err == nil && len(e.Doc.Lines) > 0 && !e.Doc.Untimed:
 			m.state = StateSynced
 		case e.Err == nil && strings.TrimSpace(e.Doc.Text) != "":
 			m.state = StatePlain
@@ -151,6 +156,7 @@ func (m *Model) onPlayback(env *comp.Env, e event.PlaybackChanged) {
 		}
 		if ref != m.track {
 			m.track = ref
+			m.layerNotice = 0
 			m.doc, m.tried, m.asking = music.Lyrics{}, nil, ""
 			m.docRev++
 			m.top, m.follow, m.scrolled = 0, true, false
@@ -208,6 +214,27 @@ func (m *Model) Tick(env *comp.Env, now time.Time) {
 
 func (m *Model) Act(env *comp.Env, inv keymap.Invocation) comp.Outcome {
 	switch inv.Action {
+	case keymap.ActLyricTranslation, keymap.ActLyricPronunciation:
+		if m.state != StateSynced && m.state != StatePlain {
+			return comp.Outcome{Handled: true}
+		}
+		m.layerNotice = 0
+		if inv.Action == keymap.ActLyricTranslation {
+			if m.doc.TranslationLanguage != "" {
+				m.translation = !m.translation
+			} else {
+				m.layerNotice = i18n.ContentLyricNoTranslation
+			}
+		} else {
+			if m.doc.PronunciationLanguage != "" {
+				m.pronunciation = !m.pronunciation
+			} else {
+				m.layerNotice = i18n.ContentLyricNoPronunciation
+			}
+		}
+		m.docRev++
+		m.rev++
+		return comp.Outcome{Handled: true}
 	case keymap.ActRefresh:
 		return comp.Outcome{Handled: true, Effect: comp.Effect{Intent: intent.RefreshLyrics{}}}
 	case keymap.ActCurrent, keymap.ActFollowOn:
@@ -270,11 +297,56 @@ func (m *Model) Act(env *comp.Env, inv keymap.Invocation) comp.Outcome {
 	return comp.Outcome{Handled: true}
 }
 
-func (m *Model) body() int { return max(0, m.h-1) }
+func (m *Model) body() int {
+	if m.h >= 3 && (m.state == StateSynced || m.state == StatePlain) &&
+		(m.layerNotice != 0 || m.doc.TranslationLanguage != "" || m.doc.PronunciationLanguage != "") {
+		return m.h - 2
+	}
+	return max(0, m.h-1)
+}
+
+func (m *Model) layerFooter(env *comp.Env, width int) string {
+	key := [3]uint64{env.Rev, m.docRev, uint64(width)}
+	if key == m.footKey && m.footer != "" {
+		return m.footer
+	}
+	m.footKey = key
+	var label string
+	role := theme.TextMuted
+	if m.layerNotice != 0 {
+		label = env.Text.T(m.layerNotice)
+	} else {
+		role = theme.KeyHint
+		var full, short []string
+		add := func(action keymap.Action, name i18n.Key, lang string, on bool) {
+			if lang == "" {
+				return
+			}
+			mark := "○"
+			if on {
+				mark = "●"
+			}
+			long := pane.Hint(env, keymap.CtxLyrics, action, mark+" "+env.Text.T(name)+" "+lang)
+			if long != "" {
+				full = append(full, long)
+				short = append(short, pane.Hint(env, keymap.CtxLyrics, action, mark+" "+lang))
+			}
+		}
+		add(keymap.ActLyricTranslation, i18n.ContentLyricTranslation, m.doc.TranslationLanguage, m.translation)
+		add(keymap.ActLyricPronunciation, i18n.ContentLyricPronunciation, m.doc.PronunciationLanguage, m.pronunciation)
+		label = strings.Join(full, "  ")
+		if text.Width(label) > width-2 {
+			label = strings.Join(short, "  ")
+		}
+	}
+	m.footer = pane.LeftRight(env, width, label, role, "", theme.TextMuted)
+	return m.footer
+}
 
 func (m *Model) ensure() {
 	if !m.wrap.valid(m.docRev, wrapWidth(m.w)) {
 		m.wrap.reset(m.docRev, wrapWidth(m.w), &m.doc)
+		m.wrap.translation, m.wrap.pronunciation = m.translation, m.pronunciation
 	}
 }
 
@@ -308,13 +380,16 @@ func (m *Model) View(env *comp.Env, box comp.Box) []string {
 	m.ensure()
 	out := make([]string, box.H)
 	out[0] = m.headerLine(env, box)
-	body := box.H - 1
+	body := m.body()
+	if body < box.H-1 {
+		out[box.H-1] = m.layerFooter(env, box.W)
+	}
 	if body <= 0 {
 		return out
 	}
 	switch m.state {
 	case StateSynced, StatePlain:
-		m.lyricRows(env, box, out[1:], body)
+		m.lyricRows(env, box, out[1:body+1], body)
 		return out
 	}
 	copy(out[1:], pane.Center(env, box.W, body, m.message(env)))

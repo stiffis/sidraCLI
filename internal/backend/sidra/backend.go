@@ -39,21 +39,22 @@ func (p *player) Info() backend.Info {
 }
 func (p *player) Close() error { return nil }
 func (p *player) Facets() backend.Facets {
-	return backend.Facets{Player: p, Volume: p, Seeker: p, Modes: p, Starter: p, Queue: p, Catalog: p, History: p, Library: p, Sections: p, Enqueuer: p, QueueEd: p}
+	return backend.Facets{Player: p, Volume: p, Seeker: p, Modes: p, Starter: p, Queue: p, Catalog: p, History: p, Library: p, Sections: p, Enqueuer: p, QueueEd: p, Lyrics: p}
 }
 func (p *player) Caps() caps.Set {
 	return p.Facets().Caps() &^ (caps.Quality | caps.EditorialPlaylists)
 }
 
 type song struct {
-	ID, Title, Artist, Album, Artwork string
-	DurationMS                        int64
+	ID, CatalogID, Title, Artist, Album, Artwork string
+	DurationMS                                   int64
 }
 
 func (s song) track(origin music.Origin) music.Track {
 	return music.Track{
-		Ref:   music.ItemRef{Kind: music.KindSong, Origin: origin, ID: text.Clean(s.ID, 128)},
-		Title: text.Clean(s.Title, text.MaxName), Artist: text.Clean(s.Artist, text.MaxName),
+		CatalogID: text.Clean(s.CatalogID, 24),
+		Ref:       music.ItemRef{Kind: music.KindSong, Origin: origin, ID: text.Clean(s.ID, 128)},
+		Title:     text.Clean(s.Title, text.MaxName), Artist: text.Clean(s.Artist, text.MaxName),
 		Album: text.Clean(s.Album, text.MaxName), Duration: milliseconds(s.DurationMS),
 		Art:      music.ArtworkRef{URL: text.Clean(s.Artwork, 2048), Backend: "sidra", Origin: music.ArtUntrusted},
 		Playable: true,

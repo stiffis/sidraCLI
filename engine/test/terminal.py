@@ -16,7 +16,7 @@ import time
 def exercise(root):
     config = root / "sidraCLI"
     config.mkdir(mode=0o700)
-    providers = [{"id": name, "enabled": False} for name in ("backend", "lrclib", "lyricsovh")]
+    providers = [{"id": name, "enabled": name == "backend"} for name in ("backend", "lrclib", "lyricsovh")]
     (config / "config.json").write_text(json.dumps({"version": 1, "lyrics": {"providers": providers}}))
     (config / "config.json").chmod(0o600)
     log = root / "calls"
@@ -97,6 +97,14 @@ def exercise(root):
         until(lambda: logged("remove"), "remove the highlighted queue occurrence")
         key(b"u")
         until(lambda: logged("splice"), "undo the queue removal")
+        key(b"g")
+        key(b"l")
+        until(lambda: "銀の朝".encode() in screen, "original Apple Music lyrics")
+        assert b"Amanecer de plata" not in screen and b"Gin no asa" not in screen
+        key(b"t")
+        until(lambda: b"Amanecer de plata" in screen, "translated verse")
+        key(b"p")
+        until(lambda: b"Gin no asa" in screen, "pronunciation")
         key(b"\x03")
         deadline = time.monotonic() + 8
         while time.monotonic() < deadline:
@@ -118,4 +126,4 @@ def exercise(root):
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as tmp:
         exercise(Path(tmp))
-    print("Terminal OK · playlists, tracks, refresh, search, play, enqueue, pause, album details, library sections, queue removal and undo, quit")
+    print("Terminal OK · playlists, tracks, refresh, search, play, enqueue, pause, album details, library sections, queue removal and undo, original lyrics, translation, pronunciation, quit")

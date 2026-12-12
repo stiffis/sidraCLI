@@ -39,10 +39,15 @@ func (p backendProvider) Lyrics(ctx context.Context, q lyrics.Query) (music.Lyri
 	}
 	doc.Text = lyrics.CleanText(doc.Text)
 	doc.Source = text.Clean(doc.Source, text.MaxLabel)
+	doc.TranslationLanguage = text.Clean(doc.TranslationLanguage, 35)
+	doc.PronunciationLanguage = text.Clean(doc.PronunciationLanguage, 35)
 	if len(doc.Lines) > 0 {
 		lines := make([]music.LyricLine, len(doc.Lines))
 		for i, l := range doc.Lines {
-			lines[i] = music.LyricLine{StartMS: l.StartMS, Text: lyrics.CleanText(l.Text)}
+			l.Text = lyrics.CleanText(l.Text)
+			l.Translation = lyrics.CleanText(l.Translation)
+			l.Pronunciation = lyrics.CleanText(l.Pronunciation)
+			lines[i] = l
 		}
 		doc.Lines = lines
 	}

@@ -10,7 +10,8 @@ module.exports = async function operate({op, args}) {
   const artwork = url => trim(url, 2048).replace('{w}', '512').replace('{h}', '512')
   function song(item, id) {
     const a = item.attributes || item
-    return {id: trim(String(id), 128), title: trim(a.name), artist: trim(a.artistName || a.curatorName),
+    const catalogId = [a.playParams?.catalogId, item.playParams?.catalogId, item.id].find(v => /^\d{1,24}$/.test(v))
+    return {id: trim(String(id), 128), catalogId: catalogId ? String(catalogId) : '', title: trim(a.name), artist: trim(a.artistName || a.curatorName),
       album: trim(a.albumName), durationMS: Math.round(a.durationInMillis || 0),
       artwork: artwork(a.artwork?.url || a.artworkUrl)}
   }
@@ -68,6 +69,44 @@ module.exports = async function operate({op, args}) {
       return {track: item ? song(item, queue.currentOccurrenceId || item.id) : null,
         playing: Boolean(mk.isPlaying), positionMS: Math.round((mk.currentPlaybackTime || 0) * 1000),
         volume: Math.round(mk.volume * 100), repeat: mk.repeatMode || 0, shuffle: Boolean(mk.shuffleMode)}
+    }
+    case 'lyrics': {
+      const libraryRoot = apiRoot(true)
+      let id = args.id
+      // Local queue occurrences can be replaced while an async request is pending.
+      if (id === queue.currentOccurrenceId && mk.nowPlayingItem) {
+        const item = mk.nowPlayingItem
+        id = item.attributes?.playParams?.catalogId || item.playParams?.catalogId || item.id
+      }
+      if (/^i\.[a-z0-9-]{1,126}$/i.test(id)) {
+        const catalog = await get(libraryRoot + '/songs/' + id + '/catalog', {})
+        id = catalog.data?.[0]?.id
+      }
+      if (!/^\d{1,24}$/.test(id)) throw Error('missing')
+      const language = args.language || 'es'
+      const params = {'l[lyrics]': language, 'l[script]': 'en-Latn', extend: 'ttmlLocalizations'}
+      let xml = ''
+      for (const relation of ['syllable-lyrics', 'lyrics']) {
+        let page
+        try {
+          page = await get(apiRoot(false) + '/songs/' + id + '/' + relation, params)
+        } catch (e) {
+          if (e.message === 'missing') continue
+          if (xml) break
+          throw e
+        }
+        const a = page.data?.[0]?.attributes
+        if (typeof a?.ttmlLocalizations === 'string' && a.ttmlLocalizations.length) {
+          xml = a.ttmlLocalizations
+          break
+        }
+        // A song with plain syllable lyrics can still have localized line lyrics.
+        if (!xml && typeof a?.ttml === 'string') xml = a.ttml
+      }
+      if (!xml) throw Error('missing')
+      // Bound the encoded native reply, including JSON escaping of the XML.
+      if (new TextEncoder().encode(JSON.stringify(xml)).length > 1000000) throw Error('unsupported')
+      return {ttml:xml, language}
     }
     case 'queue':
       return {current: queue.currentOccurrenceId, items: queue.items.map(i => song(i, i.occurrenceId))}

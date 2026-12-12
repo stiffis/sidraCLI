@@ -25,6 +25,15 @@ module.exports = function fixture(record = () => {}) {
       if(route==='/v1/me/library/playlists/p.first/tracks'){
         record('tracks',query.offset); return {data:{data:[local]}}
       }
+      if(route==='/v1/catalog/pe/songs/725/syllable-lyrics'){
+        const ttmlLocalizations = `<tt xmlns:i="http://music.apple.com/lyric-ttml-internal">
+          <head><metadata>
+            <translation xml:lang="es"><text for="L1">Amanecer de plata</text></translation>
+            <transliteration xml:lang="ja-Latn"><text for="L1">Gin no asa</text></transliteration>
+          </metadata></head>
+          <body><div><p begin="0s" i:key="L1">銀の朝</p></div></body></tt>`
+        return {data:{data:[{attributes:{ttmlLocalizations}}]}}
+      }
       if(route==='/v1/me/recent/played/tracks') return {data:{data:[track]}}
       if(route==='/v1/catalog/pe/search'){
         record('search',{route,...query})

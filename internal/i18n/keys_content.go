@@ -87,6 +87,10 @@ const (
 	ContentShelfTopSongs
 	ContentPlaylistsSignIn
 	ContentPlaylistsRetry
+	ContentLyricTranslation
+	ContentLyricPronunciation
+	ContentLyricNoTranslation
+	ContentLyricNoPronunciation
 )
 
 func contentNames() []string {
@@ -176,6 +180,10 @@ func contentNames() []string {
 		ContentLyricsAsking & areaMask:               "content.lyrics.asking",
 		ContentLyricsOff & areaMask:                  "content.lyrics.off",
 		ContentLyricsNoSong & areaMask:               "content.lyrics.no_song",
+		ContentLyricTranslation & areaMask:           "content.lyrics.translation",
+		ContentLyricPronunciation & areaMask:         "content.lyrics.pronunciation",
+		ContentLyricNoTranslation & areaMask:         "content.lyrics.no_translation",
+		ContentLyricNoPronunciation & areaMask:       "content.lyrics.no_pronunciation",
 		ContentShelfTopSongs & areaMask:              "content.shelf.top_songs",
 	}
 }

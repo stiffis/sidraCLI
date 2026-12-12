@@ -156,7 +156,7 @@ func (c *Chain) Lyrics(ctx context.Context, q Query) (music.Lyrics, []string, er
 			continue
 		}
 		s.breaker.hit()
-		if len(doc.Lines) > 0 {
+		if len(doc.Lines) > 0 && (!doc.Untimed || doc.TranslationLanguage != "" || doc.PronunciationLanguage != "") {
 			cache.put(key, doc)
 			c.mu.Unlock()
 			return doc, tried, nil

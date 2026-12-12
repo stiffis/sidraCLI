@@ -19,16 +19,17 @@ type wline struct {
 }
 
 type wrapCache struct {
-	rev    uint64
-	w      int
-	ok     bool
-	lines  []wline
-	first  []int
-	next   int
-	off    int
-	n      int
-	builds int
-	cues   int
+	translation, pronunciation bool
+	rev                        uint64
+	w                          int
+	ok                         bool
+	lines                      []wline
+	first                      []int
+	next                       int
+	off                        int
+	n                          int
+	builds                     int
+	cues                       int
 }
 
 func (c *wrapCache) reset(rev uint64, w int, d *music.Lyrics) {
@@ -65,7 +66,7 @@ func (c *wrapCache) wrapNext(d *music.Lyrics) bool {
 		wrapText(line, c.w, func(s string) { c.lines = append(c.lines, wline{cue: i, text: s}) })
 		return true
 	}
-	if i > 0 && d.Lines[i].StartMS-d.Lines[i-1].StartMS >= gapMS {
+	if !d.Untimed && i > 0 && d.Lines[i].StartMS-d.Lines[i-1].StartMS >= gapMS {
 		c.lines = append(c.lines, wline{cue: noCue})
 	}
 	c.first = append(c.first, len(c.lines))
@@ -76,6 +77,13 @@ func (c *wrapCache) wrapNext(d *music.Lyrics) bool {
 	}
 	for _, part := range strings.Split(body, "\n") {
 		wrapText(part, c.w, func(s string) { c.lines = append(c.lines, wline{cue: i, text: s}) })
+	}
+	emit := func(s string) { c.lines = append(c.lines, wline{cue: i, text: s}) }
+	if c.pronunciation && d.Lines[i].Pronunciation != "" {
+		wrapText(d.Lines[i].Pronunciation, c.w, emit)
+	}
+	if c.translation && d.Lines[i].Translation != "" {
+		wrapText(d.Lines[i].Translation, c.w, emit)
 	}
 	return true
 }

@@ -121,3 +121,30 @@ test('multi-selection keeps duplicate occurrences in their original order', asyn
   assert.deepEqual(q.items.slice(1,5).map(item=>item.id),ids)
   assert.notEqual(q.items[1],q.items[3])
 })
+
+test('lyrics resolve library ids, request localized TTML and fall back to line timing', async () => {
+  global.window = fixture()
+  const mk = window.__sidraHookedMk
+  const call = id => operate({op:'lyrics', args:{id, language:'es-MX'}})
+  const routes = []
+  mk.api.music = async (route, query) => {
+    routes.push(route)
+    if (route.endsWith('/catalog')) return {data:{data:[{id:'725'}]}}
+    assert.deepEqual(query, {'l[lyrics]':'es-MX','l[script]':'en-Latn',extend:'ttmlLocalizations'})
+    if (route.endsWith('/syllable-lyrics')) throw {status:404}
+    return {data:{data:[{attributes:{ttml:'original',ttmlLocalizations:'localized'}}]}}
+  }
+  assert.deepEqual(await call('i.local'), {ttml:'localized',language:'es-MX'})
+  assert.deepEqual(routes, ['/v1/me/library/songs/i.local/catalog','/v1/catalog/pe/songs/725/syllable-lyrics','/v1/catalog/pe/songs/725/lyrics'])
+  await assert.rejects(call('d1_i9_o9'), /missing/)
+  assert.equal(routes.length, 3)
+  mk.api.music = async route => ({data:{data:[{attributes:route.endsWith('/syllable-lyrics')
+    ? {ttml:'original'} : {ttmlLocalizations:'localized lines'}}]}})
+  assert.equal((await call('725')).ttml,'localized lines')
+  mk.api.music = async () => ({data:{data:[{attributes:{ttml:'original'}}]}})
+  assert.equal((await call('725')).ttml,'original')
+  mk.api.music = async () => ({data:{data:[]}})
+  await assert.rejects(call('725'), /missing/)
+  mk.isAuthorized = false
+  await assert.rejects(call('725'), /auth/)
+})
