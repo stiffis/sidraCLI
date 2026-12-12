@@ -6,7 +6,7 @@
 | --- | --- |
 | TUI y aplicación integrada | La TUI procede de lazycider de stiffis, revisión `d647be2fbd14a3f408dbbce8a2a7080e2d79e559`. El proyecto integrado se distribuye bajo GNU GPL versión 3. [lazycider](https://github.com/stiffis/lazycider) · [GNU GPL v3](../LICENSE). |
 | Controlador de MusicKit | `engine/upstream/musicKitHook.js` adapta el archivo `assets/musicKitHook.js` de Sidra 1.3.3, proyecto de Martin Wimpress y sus colaboradores. Las adaptaciones de diciembre de 2026 incluyen la cola paginada y el control por aparición de canción. Al redistribuir una copia de este archivo, incluye el texto o el enlace de su licencia Blue Oak 1.0.0. [Revisión de Sidra](https://github.com/wimpysworld/sidra/tree/1ac2692ec35e086b2e705915e9eac5d0d596478c) · [Licencia incluida](../engine/upstream/LICENSE). |
-| Dependencias de Go | Go descarga las versiones fijadas en `go.mod` y comprueba los módulos con `go.sum`. En la compilación nativa revisada para Linux x86_64, los textos principales de licencia de los 17 módulos externos son MIT, BSD de dos cláusulas o BSD de tres cláusulas. `golang.org/x/sys` incluye además un archivo `PATENTS`. [Módulos del proyecto](../go.mod). |
+| Dependencias de Go | Go descarga las versiones fijadas en `go.mod` y comprueba los módulos con `go.sum`. La compilación nativa revisada para Linux x86_64 usa 19 módulos externos. Sus licencias principales son MIT para 17 módulos, BSD de dos cláusulas para `github.com/godbus/dbus/v5` y BSD de tres cláusulas para `golang.org/x/sys`. Este último incluye además un archivo `PATENTS`. [Módulos del proyecto](../go.mod). |
 
 ## Apple Music y las letras
 
