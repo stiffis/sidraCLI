@@ -1,52 +1,52 @@
 === frame 1: playlists loaded ===
  ⇄   ◀◀   ▐ ❚❚ ▌   ▶▶   ↻                                                                                                                               vol ━━━━━━━━━━────── 65     Lyrics   ▐ Up Next ▌
 ──────────────────────────────┬━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┬──────────────────────────────────────────────
- ⌕ Search                  g/ │ ‹ ›  Home                                                                                                                │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
- ▾ Apple Music                │ Pinned Items                                                                                                             │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-▎  Home                       │ :pin pins a page                                                                                                         │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
- ▾ Pins                       │                                                                                                                          │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   :pin pins a page           │                                                                                                                          │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
- ▾ Playlists               30 │                                                                                                                          │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-▌  Favoritos ★                │                                                                                                                          │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   深夜の散歩                 │                                                                                                                          │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   東京ナイトドライブ         │                                                                                                                          │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   서울 시티팝                │                                                                                                                          │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   Café con leche             │                                                                                                                          │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   Ñandú cumbia               │                                                                                                                          │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   Ελληνικό καλοκαίρι         │                                                                                                                          │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   Русский рок                │                                                                                                                          │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   中文流行 精选              │                                                                                                                          │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   Lo-fi para estudiar        │                                                                                                                          │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   Huayno de Huancayo         │                                                                                                                          │──────────────────────────────────────────────
-   Música criolla             │                                                                                                                          │ «Queue 11»  History                        ∞ 
-   City pop 80s               │                                                                                                                          │▌     사랑하기 때문에                         
-   🌙 Noche tranquila         │                                                                                                                          │▌     Junko Ohashi                       3:39 
-   Rock en español            │                                                                                                                          │ ◆    Ride on Time                            
-   Jazz ・ ジャズ             │                                                                                                                          │      Tomoko Aran                        4:32 
-   Synthwave ▲                │                                                                                                                          │ ◆    La flor de la canela                    
-   Bossa nova                 │                                                                                                                          │      Earth, Wind & Fire                 5:25 
-   Clásicos de los 70         │                                                                                                                          │ ◆    Sweet Memories                          
-   Anime OST アニメ           │                                                                                                                          │      Taeko Ohnuki                       3:18 
-   K-pop 케이팝               │                                                                                                                          │ ◆    September                               
-   Indie peruano              │                                                                                                                          │      Los Shapis                         4:11 
-   Chicha psicodélica         │                                                                                                                          │ ◆    青い珊瑚礁                              
-   Ｖａｐｏｒｗａｖｅ 全角    │                                                                                                                          │      Antônio Carlos Jobim               5:04 
-   Música para programar      │                                                                                                                          │ ◆    Água de beber                           
-   Baladas                    │                                                                                                                          │      유재하                             2:57 
-   Salsa brava                │                                                                                                                          │ ◆    Plastic Love                            
-   Ambient 環境音楽           │                                                                                                                          │      Mariya Takeuchi                    3:50 
-   A very long playlist name… │                                                                                                                          │ ◆    夜に駆ける                              
-   Último                     │                                                                                                                          │      Miki Matsubara                     4:43 
+ ⌕ Search                  g/ │ ‹ ›  Home                                                                                                                │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+ ▾ Apple Music                │ Pinned Items                                                                                                             │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+▎  Home                       │ :pin pins a page                                                                                                         │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+ ▾ Pins                       │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   :pin pins a page           │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+ ▾ Playlists               30 │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+▌  Favoritos ★                │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   深夜の散歩                 │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   東京ナイトドライブ         │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   서울 시티팝                │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Café con leche             │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Ñandú cumbia               │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Ελληνικό καλοκαίρι         │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Русский рок                │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   中文流行 精选              │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Lo-fi para estudiar        │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Huayno de Huancayo         │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Música criolla             │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   City pop 80s               │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   🌙 Noche tranquila         │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Rock en español            │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Jazz ・ ジャズ             │                                                                                                                          │──────────────────────────────────────────────
+   Synthwave ▲                │                                                                                                                          │ «Queue 11»  History                        ∞ 
+   Bossa nova                 │                                                                                                                          │▌     사랑하기 때문에                         
+   Clásicos de los 70         │                                                                                                                          │▌     Junko Ohashi                       3:39 
+   Anime OST アニメ           │                                                                                                                          │ ◆    Ride on Time                            
+   K-pop 케이팝               │                                                                                                                          │      Tomoko Aran                        4:32 
+   Indie peruano              │                                                                                                                          │ ◆    La flor de la canela                    
+   Chicha psicodélica         │                                                                                                                          │      Earth, Wind & Fire                 5:25 
+   Ｖａｐｏｒｗａｖｅ 全角    │                                                                                                                          │ ◆    Sweet Memories                          
+   Música para programar      │                                                                                                                          │      Taeko Ohnuki                       3:18 
+   Baladas                    │                                                                                                                          │ ◆    September                               
+   Salsa brava                │                                                                                                                          │      Los Shapis                         4:11 
+   Ambient 環境音楽           │                                                                                                                          │ ◆    青い珊瑚礁                              
+   A very long playlist name… │                                                                                                                          │      Antônio Carlos Jobim               5:04 
+   Último                     │                                                                                                                          │ ◆    Água de beber                           
+                              │                                                                                                                          │      유재하                             2:57 
+                              │                                                                                                                          │ ◆    Plastic Love                            
+                              │                                                                                                                          │      Mariya Takeuchi                    3:50 
+                              │                                                                                                                          │ ◆    夜に駆ける                              
+                              │                                                                                                                          │      Miki Matsubara                     4:43 
                               │                                                                                                                          │ ◆    El cóndor pasa                          
                               │                                                                                                                          │      Tatsuro Yamashita                  2:36 
                               │                                                                                                                          │ ◆    Fly-Day Chinatown                       
                               │                                                                                                                          │      YOASOBI                            3:29 
                               │                                                                                                                          │ ∞ then similar songs                         
-                              │                                                                                                                          │                                              
-                              │                                                                                                                          │                                              
-                              │                                                                                                                          │                                              
-                              │                                                                                                                          │                                              
-                              │                                                                                                                          │                                              
                               │                                                                                                                          │                                              
                               │                                                                                                                          │                                              
                               │                                                                                                                          │                                              

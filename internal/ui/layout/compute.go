@@ -115,7 +115,7 @@ func Compute(s Size, o Options) Layout {
 	if showRight {
 		top := 0
 		if o.CoverMode != CoverOff && o.Artwork && o.HasSong && body >= coverMinBody && rw >= coverMinRight {
-			l.CoverRows = min(int(math.RoundToEven(float64(body)*0.30)), (rw-2)/2)
+			l.CoverRows = min(int(math.RoundToEven(float64(body)*3/8)), (rw-2)/2)
 			l.CoverCols = 2 * l.CoverRows
 			top = l.CoverRows + 1
 			l.Rects[RegCover] = Rect{rx, bodyY, rw, l.CoverRows}

@@ -11,23 +11,23 @@
    深夜の散歩          │                                                                 │                              
    東京ナイトドライブ  │                                                                 │                              
    서울 시티팝         │                                                                 │                              
-   Café con leche      │                                                                 │──────────────────────────────
-   Ñandú cumbia        │                                                                 │ «Queue 0»  History         ∞ 
+   Café con leche      │                                                                 │                              
+   Ñandú cumbia        │                                                                 │                              
    Ελληνικό καλοκαίρι  │                                                                 │                              
-   Русский рок         │                                                                 │                              
-   中文流行 精选       │                                                                 │                              
+   Русский рок         │                                                                 │──────────────────────────────
+   中文流行 精选       │                                                                 │ «Queue 0»  History         ∞ 
    Lo-fi para estudiar │                                                                 │                              
    Huayno de Huancayo  │                                                                 │                              
    Música criolla      │                                                                 │                              
    City pop 80s        │                                                                 │                              
    🌙 Noche tranquila  │                                                                 │                              
    Rock en español     │                                                                 │                              
-   Jazz ・ ジャズ      │                                                                 │        Nothing queued        
+   Jazz ・ ジャズ      │                                                                 │                              
    Synthwave ▲         │                                                                 │                              
-   Bossa nova          │                                                                 │     ∞ Autoplay continues     
-   Clásicos de los 70  │                                                                 │      with similar songs      
-   Anime OST アニメ    │                                                                 │                              
-   K-pop 케이팝        │                                                                 │                              
+   Bossa nova          │                                                                 │        Nothing queued        
+   Clásicos de los 70  │                                                                 │                              
+   Anime OST アニメ    │                                                                 │     ∞ Autoplay continues     
+   K-pop 케이팝        │                                                                 │      with similar songs      
    Indie peruano       │                                                                 │                              
    Chicha psicodélica  │                                                                 │                              
    Ｖａｐｏｒｗａｖｅ… │                                                                 │                              
@@ -52,23 +52,23 @@
    深夜の散歩          │                                                                 │                              
    東京ナイトドライブ  │                                                                 │                              
    서울 시티팝         │                                                                 │                              
-   Café con leche      │                                                                 │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   Ñandú cumbia        │                                                                 │ «Queue 0»  History         ∞ 
+   Café con leche      │                                                                 │                              
+   Ñandú cumbia        │                                                                 │                              
    Ελληνικό καλοκαίρι  │                                                                 │                              
-   Русский рок         │                                                                 │                              
-   中文流行 精选       │                                                                 │                              
+   Русский рок         │                                                                 │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   中文流行 精选       │                                                                 │ «Queue 0»  History         ∞ 
    Lo-fi para estudiar │                                                                 │                              
    Huayno de Huancayo  │                                                                 │                              
    Música criolla      │                                                                 │                              
    City pop 80s        │                                                                 │                              
    🌙 Noche tranquila  │                                                                 │                              
    Rock en español     │                                                                 │                              
-   Jazz ・ ジャズ      │                                                                 │        Nothing queued        
+   Jazz ・ ジャズ      │                                                                 │                              
    Synthwave ▲         │                                                                 │                              
-   Bossa nova          │                                                                 │     ∞ Autoplay continues     
-   Clásicos de los 70  │                                                                 │      with similar songs      
-   Anime OST アニメ    │                                                                 │                              
-   K-pop 케이팝        │                                                                 │                              
+   Bossa nova          │                                                                 │        Nothing queued        
+   Clásicos de los 70  │                                                                 │                              
+   Anime OST アニメ    │                                                                 │     ∞ Autoplay continues     
+   K-pop 케이팝        │                                                                 │      with similar songs      
    Indie peruano       │                                                                 │                              
    Chicha psicodélica  │                                                                 │                              
    Ｖａｐｏｒｗａｖｅ… │                                                                 │                              

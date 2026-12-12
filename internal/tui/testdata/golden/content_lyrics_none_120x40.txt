@@ -11,23 +11,23 @@
    深夜の散歩          │                                                                 │                              
    東京ナイトドライブ  │                                                                 │                              
    서울 시티팝         │                                                                 │                              
-   Café con leche      │                                                                 │──────────────────────────────
-   Ñandú cumbia        │                                                                 │ Lyrics                       
+   Café con leche      │                                                                 │                              
+   Ñandú cumbia        │                                                                 │                              
    Ελληνικό καλοκαίρι  │                                                                 │                              
-   Русский рок         │                                                                 │                              
-   中文流行 精选       │                                                                 │                              
+   Русский рок         │                                                                 │──────────────────────────────
+   中文流行 精选       │                                                                 │ Lyrics                       
    Lo-fi para estudiar │                                                                 │                              
    Huayno de Huancayo  │                                                                 │                              
    Música criolla      │                                                                 │                              
    City pop 80s        │                                                                 │                              
    🌙 Noche tranquila  │                                                                 │                              
    Rock en español     │                                                                 │                              
-   Jazz ・ ジャズ      │                                                                 │       No lyrics found        
+   Jazz ・ ジャズ      │                                                                 │                              
    Synthwave ▲         │                                                                 │                              
-   Bossa nova          │                                                                 │ tried backend, lrclib, lyri… 
-   Clásicos de los 70  │                                                                 │           R retry            
-   Anime OST アニメ    │                                                                 │                              
-   K-pop 케이팝        │                                                                 │                              
+   Bossa nova          │                                                                 │       No lyrics found        
+   Clásicos de los 70  │                                                                 │                              
+   Anime OST アニメ    │                                                                 │ tried backend, lrclib, lyri… 
+   K-pop 케이팝        │                                                                 │           R retry            
    Indie peruano       │                                                                 │                              
    Chicha psicodélica  │                                                                 │                              
    Ｖａｐｏｒｗａｖｅ… │                                                                 │                              
@@ -52,23 +52,23 @@
    深夜の散歩          │                                                                 │                              
    東京ナイトドライブ  │                                                                 │                              
    서울 시티팝         │                                                                 │                              
-   Café con leche      │                                                                 │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   Ñandú cumbia        │                                                                 │ Lyrics                       
+   Café con leche      │                                                                 │                              
+   Ñandú cumbia        │                                                                 │                              
    Ελληνικό καλοκαίρι  │                                                                 │                              
-   Русский рок         │                                                                 │                              
-   中文流行 精选       │                                                                 │                              
+   Русский рок         │                                                                 │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   中文流行 精选       │                                                                 │ Lyrics                       
    Lo-fi para estudiar │                                                                 │                              
    Huayno de Huancayo  │                                                                 │                              
    Música criolla      │                                                                 │                              
    City pop 80s        │                                                                 │                              
    🌙 Noche tranquila  │                                                                 │                              
    Rock en español     │                                                                 │                              
-   Jazz ・ ジャズ      │                                                                 │       No lyrics found        
+   Jazz ・ ジャズ      │                                                                 │                              
    Synthwave ▲         │                                                                 │                              
-   Bossa nova          │                                                                 │ tried backend, lrclib, lyri… 
-   Clásicos de los 70  │                                                                 │           R retry            
-   Anime OST アニメ    │                                                                 │                              
-   K-pop 케이팝        │                                                                 │                              
+   Bossa nova          │                                                                 │       No lyrics found        
+   Clásicos de los 70  │                                                                 │                              
+   Anime OST アニメ    │                                                                 │ tried backend, lrclib, lyri… 
+   K-pop 케이팝        │                                                                 │           R retry            
    Indie peruano       │                                                                 │                              
    Chicha psicodélica  │                                                                 │                              
    Ｖａｐｏｒｗａｖｅ… │                                                                 │                              

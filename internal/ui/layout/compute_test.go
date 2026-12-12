@@ -29,10 +29,10 @@ func uiTable() []tableRow {
 		{80, 24, false, SideShown, 20, 59, RightClosed, 0, 21, false, 0, 0},
 		{100, 30, true, SideShown, 20, 52, RightShown, 26, 25, true, 0, 0},
 		{100, 30, false, SideShown, 20, 79, RightClosed, 0, 25, true, 0, 0},
-		{120, 40, true, SideShown, 23, 65, RightShown, 30, 35, true, 20, 10},
+		{120, 40, true, SideShown, 23, 65, RightShown, 30, 35, true, 26, 13},
 		{120, 40, false, SideShown, 23, 96, RightClosed, 0, 35, true, 0, 0},
-		{160, 48, true, SideShown, 30, 88, RightShown, 40, 43, true, 26, 13},
-		{200, 60, true, SideShown, 30, 122, RightShown, 46, 55, true, 32, 16},
+		{160, 48, true, SideShown, 30, 88, RightShown, 40, 43, true, 32, 16},
+		{200, 60, true, SideShown, 30, 122, RightShown, 46, 55, true, 42, 21},
 		{200, 60, false, SideShown, 30, 169, RightClosed, 0, 55, true, 0, 0},
 	}
 }
@@ -210,7 +210,7 @@ func TestComputeCoverIsFollowedByARule(t *testing.T) {
 	o := opts(true)
 	l := Compute(Size{120, 40}, o)
 	cv, rt := l.Rects[RegCover], l.Rects[RegRight]
-	if cv.H != 10 || rt.Y != cv.Y+cv.H+1 || rt.Y+rt.H != cv.Y+35 {
+	if cv.H != 13 || rt.Y != cv.Y+cv.H+1 || rt.Y+rt.H != cv.Y+35 {
 		t.Fatalf("cover %+v right %+v", cv, rt)
 	}
 	row := l.Rows[cv.Y+cv.H]

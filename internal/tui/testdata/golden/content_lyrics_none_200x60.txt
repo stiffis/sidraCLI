@@ -17,13 +17,13 @@
    Русский рок                │                                                                                                                          │                                              
    中文流行 精选              │                                                                                                                          │                                              
    Lo-fi para estudiar        │                                                                                                                          │                                              
-   Huayno de Huancayo         │                                                                                                                          │──────────────────────────────────────────────
-   Música criolla             │                                                                                                                          │ Lyrics                                       
+   Huayno de Huancayo         │                                                                                                                          │                                              
+   Música criolla             │                                                                                                                          │                                              
    City pop 80s               │                                                                                                                          │                                              
    🌙 Noche tranquila         │                                                                                                                          │                                              
    Rock en español            │                                                                                                                          │                                              
-   Jazz ・ ジャズ             │                                                                                                                          │                                              
-   Synthwave ▲                │                                                                                                                          │                                              
+   Jazz ・ ジャズ             │                                                                                                                          │──────────────────────────────────────────────
+   Synthwave ▲                │                                                                                                                          │ Lyrics                                       
    Bossa nova                 │                                                                                                                          │                                              
    Clásicos de los 70         │                                                                                                                          │                                              
    Anime OST アニメ           │                                                                                                                          │                                              
@@ -35,13 +35,13 @@
    Baladas                    │                                                                                                                          │                                              
    Salsa brava                │                                                                                                                          │                                              
    Ambient 環境音楽           │                                                                                                                          │                                              
-   A very long playlist name… │                                                                                                                          │               No lyrics found                
+   A very long playlist name… │                                                                                                                          │                                              
    Último                     │                                                                                                                          │                                              
+                              │                                                                                                                          │                                              
+                              │                                                                                                                          │               No lyrics found                
+                              │                                                                                                                          │                                              
                               │                                                                                                                          │       tried backend, lrclib, lyricsovh       
                               │                                                                                                                          │                   R retry                    
-                              │                                                                                                                          │                                              
-                              │                                                                                                                          │                                              
-                              │                                                                                                                          │                                              
                               │                                                                                                                          │                                              
                               │                                                                                                                          │                                              
                               │                                                                                                                          │                                              
@@ -78,13 +78,13 @@
    Русский рок                │                                                                                                                          │                                              
    中文流行 精选              │                                                                                                                          │                                              
    Lo-fi para estudiar        │                                                                                                                          │                                              
-   Huayno de Huancayo         │                                                                                                                          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   Música criolla             │                                                                                                                          │ Lyrics                                       
+   Huayno de Huancayo         │                                                                                                                          │                                              
+   Música criolla             │                                                                                                                          │                                              
    City pop 80s               │                                                                                                                          │                                              
    🌙 Noche tranquila         │                                                                                                                          │                                              
    Rock en español            │                                                                                                                          │                                              
-   Jazz ・ ジャズ             │                                                                                                                          │                                              
-   Synthwave ▲                │                                                                                                                          │                                              
+   Jazz ・ ジャズ             │                                                                                                                          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   Synthwave ▲                │                                                                                                                          │ Lyrics                                       
    Bossa nova                 │                                                                                                                          │                                              
    Clásicos de los 70         │                                                                                                                          │                                              
    Anime OST アニメ           │                                                                                                                          │                                              
@@ -96,13 +96,13 @@
    Baladas                    │                                                                                                                          │                                              
    Salsa brava                │                                                                                                                          │                                              
    Ambient 環境音楽           │                                                                                                                          │                                              
-   A very long playlist name… │                                                                                                                          │               No lyrics found                
+   A very long playlist name… │                                                                                                                          │                                              
    Último                     │                                                                                                                          │                                              
+                              │                                                                                                                          │                                              
+                              │                                                                                                                          │               No lyrics found                
+                              │                                                                                                                          │                                              
                               │                                                                                                                          │       tried backend, lrclib, lyricsovh       
                               │                                                                                                                          │                   R retry                    
-                              │                                                                                                                          │                                              
-                              │                                                                                                                          │                                              
-                              │                                                                                                                          │                                              
                               │                                                                                                                          │                                              
                               │                                                                                                                          │                                              
                               │                                                                                                                          │                                              

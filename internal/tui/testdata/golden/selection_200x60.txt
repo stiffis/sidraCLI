@@ -1,52 +1,52 @@
 === frame 1: j j j ===
  ⇄   ◀◀   ▐ ❚❚ ▌   ▶▶   ↻                                                                                                                               vol ━━━━━━━━━━────── 65     Lyrics   ▐ Up Next ▌
 ──────────────────────────────┬━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┬──────────────────────────────────────────────
- ⌕ Search                  g/ │ ‹ ›  Playlist                                                                                                            │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
- ▾ Apple Music                │                                                                                                                          │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   Home                       │                                                                                                                          │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
- ▾ Pins                       │                      PLAYLIST                                                                                            │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   :pin pins a page           │                      Favoritos ★                                                                                         │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
- ▾ Playlists               30 │                      64 songs · 4 h 19 min                                                                               │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-▌  Favoritos ★              ♪ │                                                                                                                          │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   深夜の散歩                 │                      ( ▶ Play )   l play · a next · A later                                                              │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   東京ナイトドライブ         │                                                                                                                          │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   서울 시티팝                │                                                                                                                          │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   Café con leche             │                                                                                                                          │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   Ñandú cumbia               │  #  Title                                                 Artist                       Album                        Time │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   Ελληνικό καλοκαίρι         │  1  Midnight Pretenders                                   Daniel Alomía Robles         Lo mejor de Chabuca          4:00 │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   Русский рок                │  2  Telephone Number                                      Consuelo Velázquez           Boleros eternos              4:53 │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   中文流行 精选              │  ▶  Un año de amor                                        Seiko Matsuda                Magical                      4:23 │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   Lo-fi para estudiar        │  4  사랑하기 때문에                                       Junko Ohashi                 I Am                         3:39 │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   Huayno de Huancayo         │  5  Ride on Time                                          Tomoko Aran                  Chicha de oro                4:32 │──────────────────────────────────────────────
-   Música criolla             │  6  La flor de la canela                                  Earth, Wind & Fire           사랑하기 때문에              5:25 │ «Queue 11»  History                        ∞ 
-   City pop 80s               │  7  Sweet Memories                                        Taeko Ohnuki                 Pocket Park                  3:18 │▌     사랑하기 때문에                         
-   🌙 Noche tranquila         │  8  September                                             Los Shapis                   THE BOOK                     4:11 │▌     Junko Ohashi                       3:39 
-   Rock en español            │  9  青い珊瑚礁                                            Antônio Carlos Jobim         Lo mejor de Chabuca          5:04 │ ◆    Ride on Time                            
-   Jazz ・ ジャズ             │ 10  Água de beber                                         유재하                       Boleros eternos              2:57 │      Tomoko Aran                        4:32 
-   Synthwave ▲                │ 11  Plastic Love                                          Mariya Takeuchi              Magical                      3:50 │ ◆    La flor de la canela                    
-   Bossa nova                 │ 12  夜に駆ける                                            Miki Matsubara               I Am                         4:43 │      Earth, Wind & Fire                 5:25 
-   Clásicos de los 70         │ 13  El cóndor pasa                                        Tatsuro Yamashita            Chicha de oro                2:36 │ ◆    Sweet Memories                          
-   Anime OST アニメ           │ 14  Fly-Day Chinatown                                     YOASOBI                      사랑하기 때문에              3:29 │      Taeko Ohnuki                       3:18 
-   K-pop 케이팝               │ 15  4:00 A.M.                                             Electric Light Orchestra     Pocket Park                  4:22 │ ◆    September                               
-   Indie peruano              │ 16  Septiembre en el valle del Mantaro, una canción muy…  Chabuca Granda               THE BOOK                     5:15 │      Los Shapis                         4:11 
-   Chicha psicodélica         │ 17  Песня о тревожной молодости                           Daniel Alomía Robles         Lo mejor de Chabuca          3:08 │ ◆    青い珊瑚礁                              
-   Ｖａｐｏｒｗａｖｅ 全角    │ 18  真夜中のドア〜Stay With Me                            Consuelo Velázquez           Boleros eternos              4:01 │      Antônio Carlos Jobim               5:04 
-   Música para programar      │ 19  Mr. Blue Sky                                          Seiko Matsuda                Magical                      4:54 │ ◆    Água de beber                           
-   Baladas                    │ 20  Bésame mucho                                          Junko Ohashi                 I Am                         2:47 │      유재하                             2:57 
-   Salsa brava                │ 21  Midnight Pretenders                                   Tomoko Aran                  Chicha de oro                3:40 │ ◆    Plastic Love                            
-   Ambient 環境音楽           │ 22  Telephone Number                                      Earth, Wind & Fire           사랑하기 때문에              4:33 │      Mariya Takeuchi                    3:50 
-   A very long playlist name… │ 23  Un año de amor                                        Taeko Ohnuki                 Pocket Park                  5:26 │ ◆    夜に駆ける                              
-   Último                     │ 24  사랑하기 때문에                                       Los Shapis                   THE BOOK                     3:19 │      Miki Matsubara                     4:43 
-                              │ 25  Ride on Time                                          Antônio Carlos Jobim         Lo mejor de Chabuca          4:12 │ ◆    El cóndor pasa                          
-                              │ 26  La flor de la canela                                  유재하                       Boleros eternos              5:05 │      Tatsuro Yamashita                  2:36 
-                              │ 27  Sweet Memories                                        Mariya Takeuchi              Magical                      2:58 │ ◆    Fly-Day Chinatown                       
-                              │ 28  September                                             Miki Matsubara               I Am                         3:51 │      YOASOBI                            3:29 
-                              │ 29  青い珊瑚礁                                            Tatsuro Yamashita            Chicha de oro                4:44 │ ∞ then similar songs                         
-                              │ 30  Água de beber                                         YOASOBI                      사랑하기 때문에              2:37 │                                              
-                              │ 31  Plastic Love                                          Electric Light Orchestra     Pocket Park                  3:30 │                                              
-                              │ 32  夜に駆ける                                            Chabuca Granda               THE BOOK                     4:23 │                                              
-                              │ 33  El cóndor pasa                                        Daniel Alomía Robles         Lo mejor de Chabuca          5:16 │                                              
-                              │ 34  Fly-Day Chinatown                                     Consuelo Velázquez           Boleros eternos              3:09 │                                              
+ ⌕ Search                  g/ │ ‹ ›  Playlist                                                                                                            │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+ ▾ Apple Music                │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Home                       │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+ ▾ Pins                       │                      PLAYLIST                                                                                            │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   :pin pins a page           │                      Favoritos ★                                                                                         │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+ ▾ Playlists               30 │                      64 songs · 4 h 19 min                                                                               │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+▌  Favoritos ★              ♪ │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   深夜の散歩                 │                      ( ▶ Play )   l play · a next · A later                                                              │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   東京ナイトドライブ         │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   서울 시티팝                │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Café con leche             │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Ñandú cumbia               │  #  Title                                                 Artist                       Album                        Time │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Ελληνικό καλοκαίρι         │  1  Midnight Pretenders                                   Daniel Alomía Robles         Lo mejor de Chabuca          4:00 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Русский рок                │  2  Telephone Number                                      Consuelo Velázquez           Boleros eternos              4:53 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   中文流行 精选              │  ▶  Un año de amor                                        Seiko Matsuda                Magical                      4:23 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Lo-fi para estudiar        │  4  사랑하기 때문에                                       Junko Ohashi                 I Am                         3:39 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Huayno de Huancayo         │  5  Ride on Time                                          Tomoko Aran                  Chicha de oro                4:32 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Música criolla             │  6  La flor de la canela                                  Earth, Wind & Fire           사랑하기 때문에              5:25 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   City pop 80s               │  7  Sweet Memories                                        Taeko Ohnuki                 Pocket Park                  3:18 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   🌙 Noche tranquila         │  8  September                                             Los Shapis                   THE BOOK                     4:11 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Rock en español            │  9  青い珊瑚礁                                            Antônio Carlos Jobim         Lo mejor de Chabuca          5:04 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Jazz ・ ジャズ             │ 10  Água de beber                                         유재하                       Boleros eternos              2:57 │──────────────────────────────────────────────
+   Synthwave ▲                │ 11  Plastic Love                                          Mariya Takeuchi              Magical                      3:50 │ «Queue 11»  History                        ∞ 
+   Bossa nova                 │ 12  夜に駆ける                                            Miki Matsubara               I Am                         4:43 │▌     사랑하기 때문에                         
+   Clásicos de los 70         │ 13  El cóndor pasa                                        Tatsuro Yamashita            Chicha de oro                2:36 │▌     Junko Ohashi                       3:39 
+   Anime OST アニメ           │ 14  Fly-Day Chinatown                                     YOASOBI                      사랑하기 때문에              3:29 │ ◆    Ride on Time                            
+   K-pop 케이팝               │ 15  4:00 A.M.                                             Electric Light Orchestra     Pocket Park                  4:22 │      Tomoko Aran                        4:32 
+   Indie peruano              │ 16  Septiembre en el valle del Mantaro, una canción muy…  Chabuca Granda               THE BOOK                     5:15 │ ◆    La flor de la canela                    
+   Chicha psicodélica         │ 17  Песня о тревожной молодости                           Daniel Alomía Robles         Lo mejor de Chabuca          3:08 │      Earth, Wind & Fire                 5:25 
+   Ｖａｐｏｒｗａｖｅ 全角    │ 18  真夜中のドア〜Stay With Me                            Consuelo Velázquez           Boleros eternos              4:01 │ ◆    Sweet Memories                          
+   Música para programar      │ 19  Mr. Blue Sky                                          Seiko Matsuda                Magical                      4:54 │      Taeko Ohnuki                       3:18 
+   Baladas                    │ 20  Bésame mucho                                          Junko Ohashi                 I Am                         2:47 │ ◆    September                               
+   Salsa brava                │ 21  Midnight Pretenders                                   Tomoko Aran                  Chicha de oro                3:40 │      Los Shapis                         4:11 
+   Ambient 環境音楽           │ 22  Telephone Number                                      Earth, Wind & Fire           사랑하기 때문에              4:33 │ ◆    青い珊瑚礁                              
+   A very long playlist name… │ 23  Un año de amor                                        Taeko Ohnuki                 Pocket Park                  5:26 │      Antônio Carlos Jobim               5:04 
+   Último                     │ 24  사랑하기 때문에                                       Los Shapis                   THE BOOK                     3:19 │ ◆    Água de beber                           
+                              │ 25  Ride on Time                                          Antônio Carlos Jobim         Lo mejor de Chabuca          4:12 │      유재하                             2:57 
+                              │ 26  La flor de la canela                                  유재하                       Boleros eternos              5:05 │ ◆    Plastic Love                            
+                              │ 27  Sweet Memories                                        Mariya Takeuchi              Magical                      2:58 │      Mariya Takeuchi                    3:50 
+                              │ 28  September                                             Miki Matsubara               I Am                         3:51 │ ◆    夜に駆ける                              
+                              │ 29  青い珊瑚礁                                            Tatsuro Yamashita            Chicha de oro                4:44 │      Miki Matsubara                     4:43 
+                              │ 30  Água de beber                                         YOASOBI                      사랑하기 때문에              2:37 │ ◆    El cóndor pasa                          
+                              │ 31  Plastic Love                                          Electric Light Orchestra     Pocket Park                  3:30 │      Tatsuro Yamashita                  2:36 
+                              │ 32  夜に駆ける                                            Chabuca Granda               THE BOOK                     4:23 │ ◆    Fly-Day Chinatown                       
+                              │ 33  El cóndor pasa                                        Daniel Alomía Robles         Lo mejor de Chabuca          5:16 │      YOASOBI                            3:29 
+                              │ 34  Fly-Day Chinatown                                     Consuelo Velázquez           Boleros eternos              3:09 │ ∞ then similar songs                         
                               │ 35  4:00 A.M.                                             Seiko Matsuda                Magical                      4:02 │                                              
                               │ 36  Septiembre en el valle del Mantaro, una canción muy…  Junko Ohashi                 I Am                         4:55 │                                              
                               │ 37  Песня о тревожной молодости                           Tomoko Aran                  Chicha de oro                2:48 │                                              
@@ -62,52 +62,52 @@
 === frame 2: G ===
  ⇄   ◀◀   ▐ ❚❚ ▌   ▶▶   ↻                                                                                                                               vol ━━━━━━━━━━────── 65     Lyrics   ▐ Up Next ▌
 ──────────────────────────────┬━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┬──────────────────────────────────────────────
- ⌕ Search                  g/ │ ‹ ›  Playlist                                                                                                            │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
- ▾ Apple Music                │                                                                                                                          │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   Home                       │                                                                                                                          │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
- ▾ Pins                       │                      PLAYLIST                                                                                            │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   :pin pins a page           │                      Favoritos ★                                                                                         │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
- ▾ Playlists               30 │                      64 songs · 4 h 19 min                                                                               │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-▌  Favoritos ★              ♪ │                                                                                                                          │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   深夜の散歩                 │                      ( ▶ Play )   l play · a next · A later                                                              │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   東京ナイトドライブ         │                                                                                                                          │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   서울 시티팝                │                                                                                                                          │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   Café con leche             │                                                                                                                          │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   Ñandú cumbia               │  #  Title                                                 Artist                       Album                        Time │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   Ελληνικό καλοκαίρι         │ 22  Telephone Number                                      Earth, Wind & Fire           사랑하기 때문에              4:33 │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   Русский рок                │ 23  Un año de amor                                        Taeko Ohnuki                 Pocket Park                  5:26 │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   中文流行 精选              │ 24  사랑하기 때문에                                       Los Shapis                   THE BOOK                     3:19 │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   Lo-fi para estudiar        │ 25  Ride on Time                                          Antônio Carlos Jobim         Lo mejor de Chabuca          4:12 │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   Huayno de Huancayo         │ 26  La flor de la canela                                  유재하                       Boleros eternos              5:05 │──────────────────────────────────────────────
-   Música criolla             │ 27  Sweet Memories                                        Mariya Takeuchi              Magical                      2:58 │ «Queue 11»  History                        ∞ 
-   City pop 80s               │ 28  September                                             Miki Matsubara               I Am                         3:51 │▌     사랑하기 때문에                         
-   🌙 Noche tranquila         │ 29  青い珊瑚礁                                            Tatsuro Yamashita            Chicha de oro                4:44 │▌     Junko Ohashi                       3:39 
-   Rock en español            │ 30  Água de beber                                         YOASOBI                      사랑하기 때문에              2:37 │ ◆    Ride on Time                            
-   Jazz ・ ジャズ             │ 31  Plastic Love                                          Electric Light Orchestra     Pocket Park                  3:30 │      Tomoko Aran                        4:32 
-   Synthwave ▲                │ 32  夜に駆ける                                            Chabuca Granda               THE BOOK                     4:23 │ ◆    La flor de la canela                    
-   Bossa nova                 │ 33  El cóndor pasa                                        Daniel Alomía Robles         Lo mejor de Chabuca          5:16 │      Earth, Wind & Fire                 5:25 
-   Clásicos de los 70         │ 34  Fly-Day Chinatown                                     Consuelo Velázquez           Boleros eternos              3:09 │ ◆    Sweet Memories                          
-   Anime OST アニメ           │ 35  4:00 A.M.                                             Seiko Matsuda                Magical                      4:02 │      Taeko Ohnuki                       3:18 
-   K-pop 케이팝               │ 36  Septiembre en el valle del Mantaro, una canción muy…  Junko Ohashi                 I Am                         4:55 │ ◆    September                               
-   Indie peruano              │ 37  Песня о тревожной молодости                           Tomoko Aran                  Chicha de oro                2:48 │      Los Shapis                         4:11 
-   Chicha psicodélica         │ 38  真夜中のドア〜Stay With Me                            Earth, Wind & Fire           사랑하기 때문에              3:41 │ ◆    青い珊瑚礁                              
-   Ｖａｐｏｒｗａｖｅ 全角    │ 39  Mr. Blue Sky                                          Taeko Ohnuki                 Pocket Park                  4:34 │      Antônio Carlos Jobim               5:04 
-   Música para programar      │ 40  Bésame mucho                                          Los Shapis                   THE BOOK                     5:27 │ ◆    Água de beber                           
-   Baladas                    │ 41  Midnight Pretenders                                   Antônio Carlos Jobim         Lo mejor de Chabuca          3:20 │      유재하                             2:57 
-   Salsa brava                │ 42  Telephone Number                                      유재하                       Boleros eternos              4:13 │ ◆    Plastic Love                            
-   Ambient 環境音楽           │ 43  Un año de amor                                        Mariya Takeuchi              Magical                      5:06 │      Mariya Takeuchi                    3:50 
-   A very long playlist name… │ 44  사랑하기 때문에                                       Miki Matsubara               I Am                         2:59 │ ◆    夜に駆ける                              
-   Último                     │ 45  Ride on Time                                          Tatsuro Yamashita            Chicha de oro                3:52 │      Miki Matsubara                     4:43 
-                              │ 46  La flor de la canela                                  YOASOBI                      사랑하기 때문에              4:45 │ ◆    El cóndor pasa                          
-                              │ 47  Sweet Memories                                        Electric Light Orchestra     Pocket Park                  2:38 │      Tatsuro Yamashita                  2:36 
-                              │ 48  September                                             Chabuca Granda               THE BOOK                     3:31 │ ◆    Fly-Day Chinatown                       
-                              │ 49  青い珊瑚礁                                            Daniel Alomía Robles         Lo mejor de Chabuca          4:24 │      YOASOBI                            3:29 
-                              │ 50  Água de beber                                         Consuelo Velázquez           Boleros eternos              5:17 │ ∞ then similar songs                         
-                              │ 51  Plastic Love                                          Seiko Matsuda                Magical                      3:10 │                                              
-                              │ 52  夜に駆ける                                            Junko Ohashi                 I Am                         4:03 │                                              
-                              │ 53  El cóndor pasa                                        Tomoko Aran                  Chicha de oro                4:56 │                                              
-                              │ 54  Fly-Day Chinatown                                     Earth, Wind & Fire           사랑하기 때문에              2:49 │                                              
-                              │ 55  4:00 A.M.                                             Taeko Ohnuki                 Pocket Park                  3:42 │                                              
+ ⌕ Search                  g/ │ ‹ ›  Playlist                                                                                                            │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+ ▾ Apple Music                │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Home                       │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+ ▾ Pins                       │                      PLAYLIST                                                                                            │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   :pin pins a page           │                      Favoritos ★                                                                                         │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+ ▾ Playlists               30 │                      64 songs · 4 h 19 min                                                                               │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+▌  Favoritos ★              ♪ │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   深夜の散歩                 │                      ( ▶ Play )   l play · a next · A later                                                              │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   東京ナイトドライブ         │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   서울 시티팝                │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Café con leche             │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Ñandú cumbia               │  #  Title                                                 Artist                       Album                        Time │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Ελληνικό καλοκαίρι         │ 22  Telephone Number                                      Earth, Wind & Fire           사랑하기 때문에              4:33 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Русский рок                │ 23  Un año de amor                                        Taeko Ohnuki                 Pocket Park                  5:26 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   中文流行 精选              │ 24  사랑하기 때문에                                       Los Shapis                   THE BOOK                     3:19 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Lo-fi para estudiar        │ 25  Ride on Time                                          Antônio Carlos Jobim         Lo mejor de Chabuca          4:12 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Huayno de Huancayo         │ 26  La flor de la canela                                  유재하                       Boleros eternos              5:05 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Música criolla             │ 27  Sweet Memories                                        Mariya Takeuchi              Magical                      2:58 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   City pop 80s               │ 28  September                                             Miki Matsubara               I Am                         3:51 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   🌙 Noche tranquila         │ 29  青い珊瑚礁                                            Tatsuro Yamashita            Chicha de oro                4:44 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Rock en español            │ 30  Água de beber                                         YOASOBI                      사랑하기 때문에              2:37 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Jazz ・ ジャズ             │ 31  Plastic Love                                          Electric Light Orchestra     Pocket Park                  3:30 │──────────────────────────────────────────────
+   Synthwave ▲                │ 32  夜に駆ける                                            Chabuca Granda               THE BOOK                     4:23 │ «Queue 11»  History                        ∞ 
+   Bossa nova                 │ 33  El cóndor pasa                                        Daniel Alomía Robles         Lo mejor de Chabuca          5:16 │▌     사랑하기 때문에                         
+   Clásicos de los 70         │ 34  Fly-Day Chinatown                                     Consuelo Velázquez           Boleros eternos              3:09 │▌     Junko Ohashi                       3:39 
+   Anime OST アニメ           │ 35  4:00 A.M.                                             Seiko Matsuda                Magical                      4:02 │ ◆    Ride on Time                            
+   K-pop 케이팝               │ 36  Septiembre en el valle del Mantaro, una canción muy…  Junko Ohashi                 I Am                         4:55 │      Tomoko Aran                        4:32 
+   Indie peruano              │ 37  Песня о тревожной молодости                           Tomoko Aran                  Chicha de oro                2:48 │ ◆    La flor de la canela                    
+   Chicha psicodélica         │ 38  真夜中のドア〜Stay With Me                            Earth, Wind & Fire           사랑하기 때문에              3:41 │      Earth, Wind & Fire                 5:25 
+   Ｖａｐｏｒｗａｖｅ 全角    │ 39  Mr. Blue Sky                                          Taeko Ohnuki                 Pocket Park                  4:34 │ ◆    Sweet Memories                          
+   Música para programar      │ 40  Bésame mucho                                          Los Shapis                   THE BOOK                     5:27 │      Taeko Ohnuki                       3:18 
+   Baladas                    │ 41  Midnight Pretenders                                   Antônio Carlos Jobim         Lo mejor de Chabuca          3:20 │ ◆    September                               
+   Salsa brava                │ 42  Telephone Number                                      유재하                       Boleros eternos              4:13 │      Los Shapis                         4:11 
+   Ambient 環境音楽           │ 43  Un año de amor                                        Mariya Takeuchi              Magical                      5:06 │ ◆    青い珊瑚礁                              
+   A very long playlist name… │ 44  사랑하기 때문에                                       Miki Matsubara               I Am                         2:59 │      Antônio Carlos Jobim               5:04 
+   Último                     │ 45  Ride on Time                                          Tatsuro Yamashita            Chicha de oro                3:52 │ ◆    Água de beber                           
+                              │ 46  La flor de la canela                                  YOASOBI                      사랑하기 때문에              4:45 │      유재하                             2:57 
+                              │ 47  Sweet Memories                                        Electric Light Orchestra     Pocket Park                  2:38 │ ◆    Plastic Love                            
+                              │ 48  September                                             Chabuca Granda               THE BOOK                     3:31 │      Mariya Takeuchi                    3:50 
+                              │ 49  青い珊瑚礁                                            Daniel Alomía Robles         Lo mejor de Chabuca          4:24 │ ◆    夜に駆ける                              
+                              │ 50  Água de beber                                         Consuelo Velázquez           Boleros eternos              5:17 │      Miki Matsubara                     4:43 
+                              │ 51  Plastic Love                                          Seiko Matsuda                Magical                      3:10 │ ◆    El cóndor pasa                          
+                              │ 52  夜に駆ける                                            Junko Ohashi                 I Am                         4:03 │      Tatsuro Yamashita                  2:36 
+                              │ 53  El cóndor pasa                                        Tomoko Aran                  Chicha de oro                4:56 │ ◆    Fly-Day Chinatown                       
+                              │ 54  Fly-Day Chinatown                                     Earth, Wind & Fire           사랑하기 때문에              2:49 │      YOASOBI                            3:29 
+                              │ 55  4:00 A.M.                                             Taeko Ohnuki                 Pocket Park                  3:42 │ ∞ then similar songs                         
                               │ 56  Septiembre en el valle del Mantaro, una canción muy…  Los Shapis                   THE BOOK                     4:35 │                                              
                               │ 57  Песня о тревожной молодости                           Antônio Carlos Jobim         Lo mejor de Chabuca          5:28 │                                              
                               │ 58  真夜中のドア〜Stay With Me                            유재하                       Boleros eternos              3:21 │                                              
@@ -123,52 +123,52 @@
 === frame 3: gg ===
  ⇄   ◀◀   ▐ ❚❚ ▌   ▶▶   ↻                                                                                                                               vol ━━━━━━━━━━────── 65     Lyrics   ▐ Up Next ▌
 ──────────────────────────────┬━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┬──────────────────────────────────────────────
- ⌕ Search                  g/ │ ‹ ›  Playlist                                                                                                            │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
- ▾ Apple Music                │                                                                                                                          │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   Home                       │                                                                                                                          │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
- ▾ Pins                       │                      PLAYLIST                                                                                            │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   :pin pins a page           │                      Favoritos ★                                                                                         │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
- ▾ Playlists               30 │                      64 songs · 4 h 19 min                                                                               │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-▌  Favoritos ★              ♪ │                                                                                                                          │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   深夜の散歩                 │                      ▐ ▶ Play ▌   l play · a next · A later                                                              │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   東京ナイトドライブ         │                                                                                                                          │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   서울 시티팝                │                                                                                                                          │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   Café con leche             │                                                                                                                          │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   Ñandú cumbia               │  #  Title                                                 Artist                       Album                        Time │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   Ελληνικό καλοκαίρι         │  1  Midnight Pretenders                                   Daniel Alomía Robles         Lo mejor de Chabuca          4:00 │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   Русский рок                │  2  Telephone Number                                      Consuelo Velázquez           Boleros eternos              4:53 │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   中文流行 精选              │  ▶  Un año de amor                                        Seiko Matsuda                Magical                      4:23 │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   Lo-fi para estudiar        │  4  사랑하기 때문에                                       Junko Ohashi                 I Am                         3:39 │       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀       
-   Huayno de Huancayo         │  5  Ride on Time                                          Tomoko Aran                  Chicha de oro                4:32 │──────────────────────────────────────────────
-   Música criolla             │  6  La flor de la canela                                  Earth, Wind & Fire           사랑하기 때문에              5:25 │ «Queue 11»  History                        ∞ 
-   City pop 80s               │  7  Sweet Memories                                        Taeko Ohnuki                 Pocket Park                  3:18 │▌     사랑하기 때문에                         
-   🌙 Noche tranquila         │  8  September                                             Los Shapis                   THE BOOK                     4:11 │▌     Junko Ohashi                       3:39 
-   Rock en español            │  9  青い珊瑚礁                                            Antônio Carlos Jobim         Lo mejor de Chabuca          5:04 │ ◆    Ride on Time                            
-   Jazz ・ ジャズ             │ 10  Água de beber                                         유재하                       Boleros eternos              2:57 │      Tomoko Aran                        4:32 
-   Synthwave ▲                │ 11  Plastic Love                                          Mariya Takeuchi              Magical                      3:50 │ ◆    La flor de la canela                    
-   Bossa nova                 │ 12  夜に駆ける                                            Miki Matsubara               I Am                         4:43 │      Earth, Wind & Fire                 5:25 
-   Clásicos de los 70         │ 13  El cóndor pasa                                        Tatsuro Yamashita            Chicha de oro                2:36 │ ◆    Sweet Memories                          
-   Anime OST アニメ           │ 14  Fly-Day Chinatown                                     YOASOBI                      사랑하기 때문에              3:29 │      Taeko Ohnuki                       3:18 
-   K-pop 케이팝               │ 15  4:00 A.M.                                             Electric Light Orchestra     Pocket Park                  4:22 │ ◆    September                               
-   Indie peruano              │ 16  Septiembre en el valle del Mantaro, una canción muy…  Chabuca Granda               THE BOOK                     5:15 │      Los Shapis                         4:11 
-   Chicha psicodélica         │ 17  Песня о тревожной молодости                           Daniel Alomía Robles         Lo mejor de Chabuca          3:08 │ ◆    青い珊瑚礁                              
-   Ｖａｐｏｒｗａｖｅ 全角    │ 18  真夜中のドア〜Stay With Me                            Consuelo Velázquez           Boleros eternos              4:01 │      Antônio Carlos Jobim               5:04 
-   Música para programar      │ 19  Mr. Blue Sky                                          Seiko Matsuda                Magical                      4:54 │ ◆    Água de beber                           
-   Baladas                    │ 20  Bésame mucho                                          Junko Ohashi                 I Am                         2:47 │      유재하                             2:57 
-   Salsa brava                │ 21  Midnight Pretenders                                   Tomoko Aran                  Chicha de oro                3:40 │ ◆    Plastic Love                            
-   Ambient 環境音楽           │ 22  Telephone Number                                      Earth, Wind & Fire           사랑하기 때문에              4:33 │      Mariya Takeuchi                    3:50 
-   A very long playlist name… │ 23  Un año de amor                                        Taeko Ohnuki                 Pocket Park                  5:26 │ ◆    夜に駆ける                              
-   Último                     │ 24  사랑하기 때문에                                       Los Shapis                   THE BOOK                     3:19 │      Miki Matsubara                     4:43 
-                              │ 25  Ride on Time                                          Antônio Carlos Jobim         Lo mejor de Chabuca          4:12 │ ◆    El cóndor pasa                          
-                              │ 26  La flor de la canela                                  유재하                       Boleros eternos              5:05 │      Tatsuro Yamashita                  2:36 
-                              │ 27  Sweet Memories                                        Mariya Takeuchi              Magical                      2:58 │ ◆    Fly-Day Chinatown                       
-                              │ 28  September                                             Miki Matsubara               I Am                         3:51 │      YOASOBI                            3:29 
-                              │ 29  青い珊瑚礁                                            Tatsuro Yamashita            Chicha de oro                4:44 │ ∞ then similar songs                         
-                              │ 30  Água de beber                                         YOASOBI                      사랑하기 때문에              2:37 │                                              
-                              │ 31  Plastic Love                                          Electric Light Orchestra     Pocket Park                  3:30 │                                              
-                              │ 32  夜に駆ける                                            Chabuca Granda               THE BOOK                     4:23 │                                              
-                              │ 33  El cóndor pasa                                        Daniel Alomía Robles         Lo mejor de Chabuca          5:16 │                                              
-                              │ 34  Fly-Day Chinatown                                     Consuelo Velázquez           Boleros eternos              3:09 │                                              
+ ⌕ Search                  g/ │ ‹ ›  Playlist                                                                                                            │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+ ▾ Apple Music                │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Home                       │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+ ▾ Pins                       │                      PLAYLIST                                                                                            │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   :pin pins a page           │                      Favoritos ★                                                                                         │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+ ▾ Playlists               30 │                      64 songs · 4 h 19 min                                                                               │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+▌  Favoritos ★              ♪ │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   深夜の散歩                 │                      ▐ ▶ Play ▌   l play · a next · A later                                                              │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   東京ナイトドライブ         │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   서울 시티팝                │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Café con leche             │                                                                                                                          │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Ñandú cumbia               │  #  Title                                                 Artist                       Album                        Time │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Ελληνικό καλοκαίρι         │  1  Midnight Pretenders                                   Daniel Alomía Robles         Lo mejor de Chabuca          4:00 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Русский рок                │  2  Telephone Number                                      Consuelo Velázquez           Boleros eternos              4:53 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   中文流行 精选              │  ▶  Un año de amor                                        Seiko Matsuda                Magical                      4:23 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Lo-fi para estudiar        │  4  사랑하기 때문에                                       Junko Ohashi                 I Am                         3:39 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Huayno de Huancayo         │  5  Ride on Time                                          Tomoko Aran                  Chicha de oro                4:32 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Música criolla             │  6  La flor de la canela                                  Earth, Wind & Fire           사랑하기 때문에              5:25 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   City pop 80s               │  7  Sweet Memories                                        Taeko Ohnuki                 Pocket Park                  3:18 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   🌙 Noche tranquila         │  8  September                                             Los Shapis                   THE BOOK                     4:11 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Rock en español            │  9  青い珊瑚礁                                            Antônio Carlos Jobim         Lo mejor de Chabuca          5:04 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Jazz ・ ジャズ             │ 10  Água de beber                                         유재하                       Boleros eternos              2:57 │──────────────────────────────────────────────
+   Synthwave ▲                │ 11  Plastic Love                                          Mariya Takeuchi              Magical                      3:50 │ «Queue 11»  History                        ∞ 
+   Bossa nova                 │ 12  夜に駆ける                                            Miki Matsubara               I Am                         4:43 │▌     사랑하기 때문에                         
+   Clásicos de los 70         │ 13  El cóndor pasa                                        Tatsuro Yamashita            Chicha de oro                2:36 │▌     Junko Ohashi                       3:39 
+   Anime OST アニメ           │ 14  Fly-Day Chinatown                                     YOASOBI                      사랑하기 때문에              3:29 │ ◆    Ride on Time                            
+   K-pop 케이팝               │ 15  4:00 A.M.                                             Electric Light Orchestra     Pocket Park                  4:22 │      Tomoko Aran                        4:32 
+   Indie peruano              │ 16  Septiembre en el valle del Mantaro, una canción muy…  Chabuca Granda               THE BOOK                     5:15 │ ◆    La flor de la canela                    
+   Chicha psicodélica         │ 17  Песня о тревожной молодости                           Daniel Alomía Robles         Lo mejor de Chabuca          3:08 │      Earth, Wind & Fire                 5:25 
+   Ｖａｐｏｒｗａｖｅ 全角    │ 18  真夜中のドア〜Stay With Me                            Consuelo Velázquez           Boleros eternos              4:01 │ ◆    Sweet Memories                          
+   Música para programar      │ 19  Mr. Blue Sky                                          Seiko Matsuda                Magical                      4:54 │      Taeko Ohnuki                       3:18 
+   Baladas                    │ 20  Bésame mucho                                          Junko Ohashi                 I Am                         2:47 │ ◆    September                               
+   Salsa brava                │ 21  Midnight Pretenders                                   Tomoko Aran                  Chicha de oro                3:40 │      Los Shapis                         4:11 
+   Ambient 環境音楽           │ 22  Telephone Number                                      Earth, Wind & Fire           사랑하기 때문에              4:33 │ ◆    青い珊瑚礁                              
+   A very long playlist name… │ 23  Un año de amor                                        Taeko Ohnuki                 Pocket Park                  5:26 │      Antônio Carlos Jobim               5:04 
+   Último                     │ 24  사랑하기 때문에                                       Los Shapis                   THE BOOK                     3:19 │ ◆    Água de beber                           
+                              │ 25  Ride on Time                                          Antônio Carlos Jobim         Lo mejor de Chabuca          4:12 │      유재하                             2:57 
+                              │ 26  La flor de la canela                                  유재하                       Boleros eternos              5:05 │ ◆    Plastic Love                            
+                              │ 27  Sweet Memories                                        Mariya Takeuchi              Magical                      2:58 │      Mariya Takeuchi                    3:50 
+                              │ 28  September                                             Miki Matsubara               I Am                         3:51 │ ◆    夜に駆ける                              
+                              │ 29  青い珊瑚礁                                            Tatsuro Yamashita            Chicha de oro                4:44 │      Miki Matsubara                     4:43 
+                              │ 30  Água de beber                                         YOASOBI                      사랑하기 때문에              2:37 │ ◆    El cóndor pasa                          
+                              │ 31  Plastic Love                                          Electric Light Orchestra     Pocket Park                  3:30 │      Tatsuro Yamashita                  2:36 
+                              │ 32  夜に駆ける                                            Chabuca Granda               THE BOOK                     4:23 │ ◆    Fly-Day Chinatown                       
+                              │ 33  El cóndor pasa                                        Daniel Alomía Robles         Lo mejor de Chabuca          5:16 │      YOASOBI                            3:29 
+                              │ 34  Fly-Day Chinatown                                     Consuelo Velázquez           Boleros eternos              3:09 │ ∞ then similar songs                         
                               │ 35  4:00 A.M.                                             Seiko Matsuda                Magical                      4:02 │                                              
                               │ 36  Septiembre en el valle del Mantaro, una canción muy…  Junko Ohashi                 I Am                         4:55 │                                              
                               │ 37  Песня о тревожной молодости                           Tomoko Aran                  Chicha de oro                2:48 │                                              
