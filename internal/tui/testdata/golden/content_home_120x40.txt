@@ -1,0 +1,82 @@
+=== frame 1: home shelves ===
+ ⇄   ◀◀   ▐ ❚❚ ▌   ▶▶   ↻                                               vol ━━━━━━━━━━────── 65     Lyrics   ▐ Up Next ▌
+───────────────────────┬━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┬──────────────────────────────
+ ⌕ Search           g/ │ ‹ ›  Home                                                       │                              
+ ▾ Apple Music         │ Pinned Items                                                    │                              
+▎  Home                │ :pin pins a page                                                │                              
+ ▾ Pins                │                                                                 │                              
+   :pin pins a page    │                                                                 │                              
+ ▾ Playlists        30 │                                                                 │                              
+▌  Favoritos ★         │                                                                 │                              
+   深夜の散歩          │                                                                 │                              
+   東京ナイトドライブ  │                                                                 │                              
+   서울 시티팝         │                                                                 │                              
+   Café con leche      │                                                                 │                              
+   Ñandú cumbia        │                                                                 │                              
+   Ελληνικό καλοκαίρι  │                                                                 │                              
+   Русский рок         │                                                                 │──────────────────────────────
+   中文流行 精选       │                                                                 │ «Queue 11»  History        ∞ 
+   Lo-fi para estudiar │                                                                 │▌     사랑하기 때문에         
+   Huayno de Huancayo  │                                                                 │▌     Junko Ohashi       3:39 
+   Música criolla      │                                                                 │ ◆    Ride on Time            
+   City pop 80s        │                                                                 │      Tomoko Aran        4:32 
+   🌙 Noche tranquila  │                                                                 │ ◆    La flor de la canela    
+   Rock en español     │                                                                 │      Earth, Wind & Fire 5:25 
+   Jazz ・ ジャズ      │                                                                 │ ◆    Sweet Memories          
+   Synthwave ▲         │                                                                 │      Taeko Ohnuki       3:18 
+   Bossa nova          │                                                                 │ ◆    September               
+   Clásicos de los 70  │                                                                 │      Los Shapis         4:11 
+   Anime OST アニメ    │                                                                 │ ◆    青い珊瑚礁              
+   K-pop 케이팝        │                                                                 │      Antônio Carlos Jo… 5:04 
+   Indie peruano       │                                                                 │ ◆    Água de beber           
+   Chicha psicodélica  │                                                                 │      유재하             2:57 
+   Ｖａｐｏｒｗａｖｅ… │                                                                 │ ◆    Plastic Love            
+   Música para progra… │                                                                 │      Mariya Takeuchi    3:50 
+   Baladas             │                                                                 │ ◆    夜に駆ける              
+   Salsa brava         │                                                                 │      Miki Matsubara     4:43 
+   Ambient 環境音楽    │                                                                 │ ◆    El cóndor pasa          
+   A very long playli… │                                                                 │      Tatsuro Yamashita  2:36 
+───────────────────────┴─────────────────────────────────────────────────────────────────┴──────────────────────────────
+ ♪ Un año de amor — Seiko Matsuda · Magical                                 0:42 ━━━━━──────────────────────────── 4:23 
+                                                                                                               ● Cider  
+=== frame 2: j k ===
+ ⇄   ◀◀   ▐ ❚❚ ▌   ▶▶   ↻                                               vol ━━━━━━━━━━────── 65     Lyrics   ▐ Up Next ▌
+───────────────────────┬━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┬──────────────────────────────
+ ⌕ Search           g/ │ ‹ ›  Home                                                       │                              
+ ▾ Apple Music         │ Pinned Items                                                    │                              
+▎  Home                │ :pin pins a page                                                │                              
+ ▾ Pins                │                                                                 │                              
+   :pin pins a page    │                                                                 │                              
+ ▾ Playlists        30 │                                                                 │                              
+▌  Favoritos ★         │                                                                 │                              
+   深夜の散歩          │                                                                 │                              
+   東京ナイトドライブ  │                                                                 │                              
+   서울 시티팝         │                                                                 │                              
+   Café con leche      │                                                                 │                              
+   Ñandú cumbia        │                                                                 │                              
+   Ελληνικό καλοκαίρι  │                                                                 │                              
+   Русский рок         │                                                                 │──────────────────────────────
+   中文流行 精选       │                                                                 │ «Queue 11»  History        ∞ 
+   Lo-fi para estudiar │                                                                 │▌     사랑하기 때문에         
+   Huayno de Huancayo  │                                                                 │▌     Junko Ohashi       3:39 
+   Música criolla      │                                                                 │ ◆    Ride on Time            
+   City pop 80s        │                                                                 │      Tomoko Aran        4:32 
+   🌙 Noche tranquila  │                                                                 │ ◆    La flor de la canela    
+   Rock en español     │                                                                 │      Earth, Wind & Fire 5:25 
+   Jazz ・ ジャズ      │                                                                 │ ◆    Sweet Memories          
+   Synthwave ▲         │                                                                 │      Taeko Ohnuki       3:18 
+   Bossa nova          │                                                                 │ ◆    September               
+   Clásicos de los 70  │                                                                 │      Los Shapis         4:11 
+   Anime OST アニメ    │                                                                 │ ◆    青い珊瑚礁              
+   K-pop 케이팝        │                                                                 │      Antônio Carlos Jo… 5:04 
+   Indie peruano       │                                                                 │ ◆    Água de beber           
+   Chicha psicodélica  │                                                                 │      유재하             2:57 
+   Ｖａｐｏｒｗａｖｅ… │                                                                 │ ◆    Plastic Love            
+   Música para progra… │                                                                 │      Mariya Takeuchi    3:50 
+   Baladas             │                                                                 │ ◆    夜に駆ける              
+   Salsa brava         │                                                                 │      Miki Matsubara     4:43 
+   Ambient 環境音楽    │                                                                 │ ◆    El cóndor pasa          
+   A very long playli… │                                                                 │      Tatsuro Yamashita  2:36 
+───────────────────────┴─────────────────────────────────────────────────────────────────┴──────────────────────────────
+ ♪ Un año de amor — Seiko Matsuda · Magical                                 0:42 ━━━━━──────────────────────────── 4:23 
+                                                                                                               ● Cider  

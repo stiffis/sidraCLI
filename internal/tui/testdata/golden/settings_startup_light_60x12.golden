@@ -1,0 +1,39 @@
+=== frame 1: page ===
+[1;38;5;237m Settings[0m                     [38;5;242mconfig.json · not created yet [0m
+[38;5;144m────────────────────────────────────────────────────────────[0m
+[38;5;124m█[0m[38;5;230;48;5;237m▾ Appearance                                               [0m
+     [38;5;242mTheme mode .......... [0m [38;5;237mlight             [0m[38;5;242m        [0m[38;5;230;48;5;242m [env][0m
+     [38;5;242mPalette family ...... [0m [38;5;237mgruvbox           [0m[38;5;242m        [0m[38;5;230;48;5;242m [env][0m
+     [38;5;242mBackground .......... [0m [38;5;237mterminal          [0m[38;5;242m              [0m[38;5;230;48;5;242m[0m
+     [38;5;242mArtwork ............. [0m [38;5;237mblocks            [0m[38;5;242m        [0m[38;5;230;48;5;242m [env][0m
+     [38;5;242mArtwork cache (MB) .. [0m [38;5;237m64                [0m[38;5;242m              [0m[38;5;230;48;5;242m[0m
+ [1;38;5;237m▾ Language                                                 [0m
+     [38;5;242mLanguage ............ [0m [38;5;237men                [0m[38;5;242m        [0m[38;5;230;48;5;242m [env][0m
+[38;5;242m                                                            [0m
+[1;38;5;242m h/l change  i edit  Enter apply  dd reset  za fold  q close[0m
+=== frame 2: walk to Cider connection ===
+[1;38;5;237m Settings[0m                     [38;5;242mconfig.json · not created yet [0m
+[38;5;144m────────────────────────────────────────────────────────────[0m
+     [38;5;242mBackground .......... [0m [38;5;237mterminal          [0m[38;5;242m              [0m[38;5;230;48;5;242m[0m
+     [38;5;242mArtwork ............. [0m [38;5;237mblocks            [0m[38;5;242m        [0m[38;5;230;48;5;242m [env][0m
+     [38;5;242mArtwork cache (MB) .. [0m [38;5;237m64                [0m[38;5;242m              [0m[38;5;230;48;5;242m[0m
+ [1;38;5;237m▾ Language                                                 [0m
+     [38;5;242mLanguage ............ [0m [38;5;237men                [0m[38;5;242m        [0m[38;5;230;48;5;242m [env][0m
+ [1;38;5;237m▾ Playback source                                          [0m
+     [38;5;242mBackend ............. [0m [38;5;237mCider             [0m[38;5;242m              [0m[38;5;230;48;5;242m[0m
+[38;5;124m█[0m[38;5;230;48;5;237m▾ Cider connection                                         [0m
+[38;5;242m                                                            [0m
+[1;38;5;242m h/l change  i edit  Enter apply  dd reset  za fold  q close[0m
+=== frame 3: editor open on the CA file ===
+[1;38;5;237m Settings[0m                     [38;5;242mconfig.json · not created yet [0m
+[38;5;144m────────────────────────────────────────────────────────────[0m
+ [1;38;5;237m▾ Playback source                                          [0m
+     [38;5;242mBackend ............. [0m [38;5;237mCider             [0m[38;5;242m              [0m[38;5;230;48;5;242m[0m
+ [1;38;5;237m▾ Cider connection                                         [0m
+     [38;5;242mAPI base ............ [0m [38;5;237mlocalhost:10767   [0m[38;5;242m              [0m[38;5;230;48;5;242m[0m
+     [38;5;242mAPI token ........... [0m [38;5;237mset · env         [0m[38;5;242m              [0m[38;5;230;48;5;242m[0m
+     [38;5;242mToken header ........ [0m [38;5;237mapptoken          [0m[38;5;242m              [0m[38;5;230;48;5;242m[0m
+     [38;5;242mStorefront .......... [0m [38;5;237mus                [0m[38;5;242m        [0m[38;5;230;48;5;242m [env][0m
+[38;5;124m█[0m    [38;5;242mCA file ............. [0m [38;5;230;48;5;237m▏                              [0m[38;5;242m [0m[38;5;230;48;5;242m[0m
+[38;5;242m backend.cider.caFile · Enter apply  Esc keep draft  C-u cl…[0m
+[1;38;5;242m h/l change  i edit  Enter apply  dd reset  za fold  q close[0m

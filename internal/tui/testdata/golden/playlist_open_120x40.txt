@@ -1,0 +1,41 @@
+=== frame 1: playlist opened, PLAY selected ===
+ ⇄   ◀◀   ▐ ❚❚ ▌   ▶▶   ↻                                               vol ━━━━━━━━━━────── 65     Lyrics   ▐ Up Next ▌
+───────────────────────┬━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┬──────────────────────────────
+ ⌕ Search           g/ │ ‹ ›  Playlist                                                   │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+ ▾ Apple Music         │                                                                 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Home                │                    PLAYLIST                                     │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+ ▾ Pins                │                    Favoritos ★                                  │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   :pin pins a page    │                    64 songs · 4 h 19 min                        │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+ ▾ Playlists        30 │                                                                 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+▌  Favoritos ★       ♪ │                    ▐ ▶ Play ▌   l play · a next · A later       │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   深夜の散歩          │                                                                 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   東京ナイトドライブ  │                                                                 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   서울 시티팝         │                                                                 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Café con leche      │  #  Title                              Artist              Time │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Ñandú cumbia        │  1  Midnight Pretenders                Daniel Alomía Rob…  4:00 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Ελληνικό καλοκαίρι  │  2  Telephone Number                   Consuelo Velázquez  4:53 │  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+   Русский рок         │  ▶  Un año de amor                     Seiko Matsuda       4:23 │──────────────────────────────
+   中文流行 精选       │  4  사랑하기 때문에                    Junko Ohashi        3:39 │ «Queue 11»  History        ∞ 
+   Lo-fi para estudiar │  5  Ride on Time                       Tomoko Aran         4:32 │▌     사랑하기 때문에         
+   Huayno de Huancayo  │  6  La flor de la canela               Earth, Wind & Fire  5:25 │▌     Junko Ohashi       3:39 
+   Música criolla      │  7  Sweet Memories                     Taeko Ohnuki        3:18 │ ◆    Ride on Time            
+   City pop 80s        │  8  September                          Los Shapis          4:11 │      Tomoko Aran        4:32 
+   🌙 Noche tranquila  │  9  青い珊瑚礁                         Antônio Carlos Jo…  5:04 │ ◆    La flor de la canela    
+   Rock en español     │ 10  Água de beber                      유재하              2:57 │      Earth, Wind & Fire 5:25 
+   Jazz ・ ジャズ      │ 11  Plastic Love                       Mariya Takeuchi     3:50 │ ◆    Sweet Memories          
+   Synthwave ▲         │ 12  夜に駆ける                         Miki Matsubara      4:43 │      Taeko Ohnuki       3:18 
+   Bossa nova          │ 13  El cóndor pasa                     Tatsuro Yamashita   2:36 │ ◆    September               
+   Clásicos de los 70  │ 14  Fly-Day Chinatown                  YOASOBI             3:29 │      Los Shapis         4:11 
+   Anime OST アニメ    │ 15  4:00 A.M.                          Electric Light Or…  4:22 │ ◆    青い珊瑚礁              
+   K-pop 케이팝        │ 16  Septiembre en el valle del Manta…  Chabuca Granda      5:15 │      Antônio Carlos Jo… 5:04 
+   Indie peruano       │ 17  Песня о тревожной молодости        Daniel Alomía Rob…  3:08 │ ◆    Água de beber           
+   Chicha psicodélica  │ 18  真夜中のドア〜Stay With Me         Consuelo Velázquez  4:01 │      유재하             2:57 
+   Ｖａｐｏｒｗａｖｅ… │ 19  Mr. Blue Sky                       Seiko Matsuda       4:54 │ ◆    Plastic Love            
+   Música para progra… │ 20  Bésame mucho                       Junko Ohashi        2:47 │      Mariya Takeuchi    3:50 
+   Baladas             │ 21  Midnight Pretenders                Tomoko Aran         3:40 │ ◆    夜に駆ける              
+   Salsa brava         │ 22  Telephone Number                   Earth, Wind & Fire  4:33 │      Miki Matsubara     4:43 
+   Ambient 環境音楽    │ 23  Un año de amor                     Taeko Ohnuki        5:26 │ ◆    El cóndor pasa          
+   A very long playli… │ 24  사랑하기 때문에                    Los Shapis          3:19 │      Tatsuro Yamashita  2:36 
+───────────────────────┴─────────────────────────────────────────────────────────────────┴──────────────────────────────
+ ♪ Un año de amor — Seiko Matsuda · Magical                                 0:42 ━━━━━──────────────────────────── 4:23 
+                                                                                                               ● Cider  

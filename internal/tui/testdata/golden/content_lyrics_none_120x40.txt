@@ -1,0 +1,82 @@
+=== frame 1: no lyrics found ===
+ ⇄   ◀◀   ▐ ❚❚ ▌   ▶▶   ↻                                               vol ━━━━━━━━━━────── 65   ▐ Lyrics ▌   Up Next  
+───────────────────────┬━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┬──────────────────────────────
+ ⌕ Search           g/ │ ‹ ›  Home                                                       │                              
+ ▾ Apple Music         │ Pinned Items                                                    │                              
+▎  Home                │ :pin pins a page                                                │                              
+ ▾ Pins                │                                                                 │                              
+   :pin pins a page    │                                                                 │                              
+ ▾ Playlists        30 │                                                                 │                              
+▌  Favoritos ★         │                                                                 │                              
+   深夜の散歩          │                                                                 │                              
+   東京ナイトドライブ  │                                                                 │                              
+   서울 시티팝         │                                                                 │                              
+   Café con leche      │                                                                 │                              
+   Ñandú cumbia        │                                                                 │                              
+   Ελληνικό καλοκαίρι  │                                                                 │                              
+   Русский рок         │                                                                 │──────────────────────────────
+   中文流行 精选       │                                                                 │ Lyrics                       
+   Lo-fi para estudiar │                                                                 │                              
+   Huayno de Huancayo  │                                                                 │                              
+   Música criolla      │                                                                 │                              
+   City pop 80s        │                                                                 │                              
+   🌙 Noche tranquila  │                                                                 │                              
+   Rock en español     │                                                                 │                              
+   Jazz ・ ジャズ      │                                                                 │                              
+   Synthwave ▲         │                                                                 │                              
+   Bossa nova          │                                                                 │       No lyrics found        
+   Clásicos de los 70  │                                                                 │                              
+   Anime OST アニメ    │                                                                 │ tried backend, lrclib, lyri… 
+   K-pop 케이팝        │                                                                 │           R retry            
+   Indie peruano       │                                                                 │                              
+   Chicha psicodélica  │                                                                 │                              
+   Ｖａｐｏｒｗａｖｅ… │                                                                 │                              
+   Música para progra… │                                                                 │                              
+   Baladas             │                                                                 │                              
+   Salsa brava         │                                                                 │                              
+   Ambient 環境音楽    │                                                                 │                              
+   A very long playli… │                                                                 │                              
+───────────────────────┴─────────────────────────────────────────────────────────────────┴──────────────────────────────
+ ♪ Un año de amor — Seiko Matsuda · Magical                                 0:42 ━━━━━──────────────────────────── 4:23 
+                                                                                                               ● Cider  
+=== frame 2: lyrics focused ===
+ ⇄   ◀◀   ▐ ❚❚ ▌   ▶▶   ↻                                               vol ━━━━━━━━━━────── 65   ▐ Lyrics ▌   Up Next  
+───────────────────────┬─────────────────────────────────────────────────────────────────┬━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ⌕ Search           g/ │ ‹ ›  Home                                                       │                              
+ ▾ Apple Music         │ Pinned Items                                                    │                              
+▎  Home                │ :pin pins a page                                                │                              
+ ▾ Pins                │                                                                 │                              
+   :pin pins a page    │                                                                 │                              
+ ▾ Playlists        30 │                                                                 │                              
+▌  Favoritos ★         │                                                                 │                              
+   深夜の散歩          │                                                                 │                              
+   東京ナイトドライブ  │                                                                 │                              
+   서울 시티팝         │                                                                 │                              
+   Café con leche      │                                                                 │                              
+   Ñandú cumbia        │                                                                 │                              
+   Ελληνικό καλοκαίρι  │                                                                 │                              
+   Русский рок         │                                                                 │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   中文流行 精选       │                                                                 │ Lyrics                       
+   Lo-fi para estudiar │                                                                 │                              
+   Huayno de Huancayo  │                                                                 │                              
+   Música criolla      │                                                                 │                              
+   City pop 80s        │                                                                 │                              
+   🌙 Noche tranquila  │                                                                 │                              
+   Rock en español     │                                                                 │                              
+   Jazz ・ ジャズ      │                                                                 │                              
+   Synthwave ▲         │                                                                 │                              
+   Bossa nova          │                                                                 │       No lyrics found        
+   Clásicos de los 70  │                                                                 │                              
+   Anime OST アニメ    │                                                                 │ tried backend, lrclib, lyri… 
+   K-pop 케이팝        │                                                                 │           R retry            
+   Indie peruano       │                                                                 │                              
+   Chicha psicodélica  │                                                                 │                              
+   Ｖａｐｏｒｗａｖｅ… │                                                                 │                              
+   Música para progra… │                                                                 │                              
+   Baladas             │                                                                 │                              
+   Salsa brava         │                                                                 │                              
+   Ambient 環境音楽    │                                                                 │                              
+   A very long playli… │                                                                 │                              
+───────────────────────┴─────────────────────────────────────────────────────────────────┴──────────────────────────────
+ ♪ Un año de amor — Seiko Matsuda · Magical                                 0:42 ━━━━━──────────────────────────── 4:23 
+                                                                                                               ● Cider  

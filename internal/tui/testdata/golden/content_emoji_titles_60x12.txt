@@ -1,0 +1,39 @@
+=== frame 1: sidebar and home ===
+ ≡ ‹ ›  Home                                      Up Next › 
+ Pinned Items                                               
+ :pin pins a page                                           
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+ ❚❚ Un año de amor — Seiko Matsuda · Magical      0:42/4:23 
+=== frame 2: playlist with emoji titles ===
+ ≡ ‹ ›  Home                                      Up Next › 
+ Pinned Items                                               
+ :pin pins a page                                           
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+ ❚❚ Un año de amor — Seiko Matsuda · Magical      0:42/4:23 
+=== frame 3: lyrics ===
+ ≡ ‹ ›  Home                                       Lyrics › 
+ Pinned Items                                               
+ :pin pins a page                                           
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+ ❚❚ Un año de amor — Seiko Matsuda · Magical      0:42/4:23 

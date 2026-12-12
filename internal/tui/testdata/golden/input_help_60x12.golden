@@ -1,0 +1,52 @@
+=== frame 1: g? ===
+                                                            
+                                                            
+  [90m╭─ [0m[91mHelp · Grid[0m[90m ────────────────────────────────────────╮[0m  
+  [90m│[0m [1mCOMMANDS                                            [0m [90m│[0m  
+  [90m│[0m [1m <C-c>      [0m save and quit                           [90m│[0m  
+  [90m│[0m [1m :          [0m command line                            [90m│[0m  
+  [90m│[0m [1m <Esc>      [0m cancel                                  [90m│[0m  
+  [90m│[0m [1m <C-z>      [0m suspend                                 [90m│[0m  
+  [90m╰─ [0m[91m1/14 · <C-f> more · / find · q close[0m[90m ───────────────╯[0m  
+                                                            
+                                                            
+                                        [92m● Cider[0m  [90m0:42/4:23[0m  
+=== frame 2: j ===
+                                                            
+                                                            
+  [90m╭─ [0m[91mHelp · Grid[0m[90m ────────────────────────────────────────╮[0m  
+  [90m│[0m [1m <C-c>      [0m save and quit                           [90m│[0m  
+  [90m│[0m [1m :          [0m command line                            [90m│[0m  
+  [90m│[0m [1m <Esc>      [0m cancel                                  [90m│[0m  
+  [90m│[0m [1m <C-z>      [0m suspend                                 [90m│[0m  
+  [90m│[0m [1m @: @@      [0m repeat the last command line            [90m│[0m  
+  [90m╰─ [0m[91m1/14 · <C-f> more · / find · q close[0m[90m ───────────────╯[0m  
+                                                            
+                                                            
+                                        [92m● Cider[0m  [90m0:42/4:23[0m  
+=== frame 3: G ===
+                                                            
+                                                            
+  [90m╭─ [0m[91mHelp · Grid[0m[90m ────────────────────────────────────────╮[0m  
+  [90m│[0m [1mQUEUE                                               [0m [90m│[0m  
+  [90m│[0m [1m .          [0m repeat the last change                  [90m│[0m  
+  [90m│[0m [1m u <C-r>    [0m undo / redo a queue, pin or mark change [90m│[0m  
+  [90m│[0m [1mVISUAL MODE                                         [0m [90m│[0m  
+  [90m│[0m [1m <C-c>      [0m save and quit                           [90m│[0m  
+  [90m╰─ [0m[91m14/14 · <C-f> more · / find · q close[0m[90m ──────────────╯[0m  
+                                                            
+                                                            
+                                        [92m● Cider[0m  [90m0:42/4:23[0m  
+=== frame 4: q ===
+ [90m≡[0m [90m‹[0m [90m›[0m  [1mHome                                    [0m  [90mUp Next ›[0m 
+ [1mPinned Items                                              [0m[90m[0m 
+ [90m:pin pins a page                                          [0m 
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+ [1;92m❚❚[0m [1mUn año de amor[0m[90m — [0m[90mSeiko Matsuda[0m[90m · [0m[90mMagical[0m      [90m0:42/4:23[0m 

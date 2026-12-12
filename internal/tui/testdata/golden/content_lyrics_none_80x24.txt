@@ -1,0 +1,50 @@
+=== frame 1: no lyrics found ===
+ ⇄  ◀◀  ▐ ❚❚ ▌  ▶▶  ↻                 vol ━━━━━━──── 65   ▐ Lyrics ▌   Up Next  
+ ≡ ‹ ›  Home                                         │ Lyrics                   
+ Pinned Items                                        │                          
+ :pin pins a page                                    │                          
+                                                     │                          
+                                                     │                          
+                                                     │                          
+                                                     │                          
+                                                     │                          
+                                                     │                          
+                                                     │     No lyrics found      
+                                                     │                          
+                                                     │ tried backend, lrclib, … 
+                                                     │         R retry          
+                                                     │                          
+                                                     │                          
+                                                     │                          
+                                                     │                          
+                                                     │                          
+                                                     │                          
+                                                     │                          
+                                                     │                          
+ ♪ Un año de amor — Seiko Matsuda · Magical    0:42 ━━━━────────────────── 4:23 
+                                                                       ● Cider  
+=== frame 2: lyrics focused ===
+ ⇄  ◀◀  ▐ ❚❚ ▌  ▶▶  ↻                 vol ━━━━━━──── 65   ▐ Lyrics ▌   Up Next  
+ ≡ ‹ ›  Home                                         │ Lyrics                   
+ Pinned Items                                        │                          
+ :pin pins a page                                    │                          
+                                                     │                          
+                                                     │                          
+                                                     │                          
+                                                     │                          
+                                                     │                          
+                                                     │                          
+                                                     │     No lyrics found      
+                                                     │                          
+                                                     │ tried backend, lrclib, … 
+                                                     │         R retry          
+                                                     │                          
+                                                     │                          
+                                                     │                          
+                                                     │                          
+                                                     │                          
+                                                     │                          
+                                                     │                          
+                                                     │                          
+ ♪ Un año de amor — Seiko Matsuda · Magical    0:42 ━━━━────────────────── 4:23 
+                                                                       ● Cider  

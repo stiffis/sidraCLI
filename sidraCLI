@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+root=$(dirname "$(readlink -f "$0")")
+case "$(uname -m)" in
+  x86_64) arch=x64 ;; aarch64) arch=arm64 ;; *) echo 'Unsupported architecture' >&2; exit 1 ;;
+esac
+runtime="$root/build/runtime-45.2.1+wvcus-$arch/electron"
+case "${1:-}" in
+  --help|-h) echo 'Usage: sidraCLI [--login | --check]'; exit 0 ;;
+  --check) export SIDRACLI_ENGINE_CHECK=1 ;;
+  --login|'') ;;
+  *) echo 'Usage: sidraCLI [--login | --check]' >&2; exit 2 ;;
+esac
+if [ ! -x "$runtime" ] || [ ! -f "$root/build/native/sidra.node" ]; then
+  echo "Build sidraCLI first: make -C \"$root\" build" >&2
+  exit 1
+fi
+exec "$runtime" "$root/engine" "$@"
