@@ -2,6 +2,8 @@ package i18n
 
 func enContent() []Entry {
 	return []Entry{
+		ContentPlaylistsSignIn & areaMask:            {Other: "Sign in, then press R"},
+		ContentPlaylistsRetry & areaMask:             {Other: "R to retry"},
 		ContentPageHome & areaMask:                   {Other: "Home"},
 		ContentPageNew & areaMask:                    {Other: "New"},
 		ContentPageRadio & areaMask:                  {Other: "Radio"},

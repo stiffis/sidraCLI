@@ -1,6 +1,11 @@
 package event
 
-import "github.com/stiffis/sidraCLI/internal/music"
+import (
+	"errors"
+
+	"github.com/stiffis/sidraCLI/internal/backend"
+	"github.com/stiffis/sidraCLI/internal/music"
+)
 
 const (
 	KindPlaylistsLoaded Kind = baseLibrary + iota
@@ -24,6 +29,8 @@ type PlaylistsLoaded struct {
 	Playlists []music.Playlist
 	Err       error
 }
+
+func (e PlaylistsLoaded) RequiresLogin() bool { return errors.Is(e.Err, backend.ErrUnauthorized) }
 
 type ContainerLoaded struct {
 	Ref    music.ItemRef

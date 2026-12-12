@@ -25,7 +25,9 @@ Con `--login`, la ventana de Apple Music se abre junto a la TUI. Inicia sesión 
 | `gl`, `gs`, `g?` | Abrir letras, ajustes o ayuda. |
 | `Ctrl+c` | Salir de la aplicación y cerrar el motor de audio. |
 
-El adaptador integrado incluye búsqueda de canciones, reproducción, posición, volumen, repetición, aleatorio, cola e historial reciente de la cuenta. Las listas personales, la edición de la cola y las páginas editoriales quedan pendientes para este adaptador. Los controles disponibles dependen del reproductor seleccionado. Los ajustes permiten elegir también los adaptadores heredados para Cider, MPD o MPRIS. Más atajos en la [referencia de teclado](docs/keybindings.md).
+Tus playlists de Apple Music aparecen en la barra lateral. Pulsa `Ctrl+w` y luego `h` para enfocar ese panel desde la página principal. Selecciona una lista con `j` o `k` y pulsa Intro para ver sus canciones. Pulsa `R` para actualizar la biblioteca después de iniciar sesión o guardar una lista en otro dispositivo.
+
+El adaptador integrado incluye búsqueda de canciones, playlists personales, reproducción, posición, volumen, repetición, aleatorio, cola e historial reciente de la cuenta. La edición de la cola y las páginas editoriales quedan pendientes. Los ajustes permiten elegir también los adaptadores heredados para Cider, MPD o MPRIS. Más atajos en la [referencia de teclado](docs/keybindings.md).
 
 ## Compilación y pruebas
 

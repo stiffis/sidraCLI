@@ -56,6 +56,15 @@ def exercise(root):
     reaped = False
     try:
         until(lambda: b"No Song Playing" in screen, "initial player frame")
+        until(lambda: b"Morning Mix" in screen and b"Another Mix" in screen, "both library pages in sidebar")
+        key(b"\x17")
+        time.sleep(0.1)
+        key(b"h")
+        key(b"\r")
+        until(lambda: b"Library Waltz" in screen, "selected playlist tracks")
+        key(b"R")
+        until(lambda: log.read_text().count('"op":"playlists"') >= 4, "refresh library")
+        until(lambda: log.read_text().count('"op":"tracks"') >= 2, "refresh open playlist")
         key(b"g")
         time.sleep(0.10)
         key(b"/")
@@ -90,4 +99,4 @@ def exercise(root):
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as tmp:
         exercise(Path(tmp))
-    print("Terminal OK · search, select, play, pause, quit")
+    print("Terminal OK · playlists, tracks, refresh, search, play, pause, quit")

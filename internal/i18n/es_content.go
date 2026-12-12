@@ -2,6 +2,8 @@ package i18n
 
 func esContent() []Entry {
 	return []Entry{
+		ContentPlaylistsSignIn & areaMask:            {Other: "Inicia sesión y pulsa R"},
+		ContentPlaylistsRetry & areaMask:             {Other: "R para reintentar"},
 		ContentPageHome & areaMask:                   {Other: "Inicio"},
 		ContentPageNew & areaMask:                    {Other: "Novedades"},
 		ContentPageRadio & areaMask:                  {Other: "Radio"},

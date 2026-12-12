@@ -85,10 +85,14 @@ const (
 	ContentLyricsOff
 	ContentLyricsNoSong
 	ContentShelfTopSongs
+	ContentPlaylistsSignIn
+	ContentPlaylistsRetry
 )
 
 func contentNames() []string {
 	return []string{
+		ContentPlaylistsSignIn & areaMask:            "content.playlists.sign_in",
+		ContentPlaylistsRetry & areaMask:             "content.playlists.retry",
 		ContentPageHome & areaMask:                   "content.page.home",
 		ContentPageNew & areaMask:                    "content.page.new",
 		ContentPageRadio & areaMask:                  "content.page.radio",

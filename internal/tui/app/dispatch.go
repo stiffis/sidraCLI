@@ -176,10 +176,14 @@ func (a *App) loadMore(in intent.LoadMore) {
 
 func (a *App) refresh() {
 	a.pump(a.play.Refresh())
+	a.pump(a.lib.LoadPlaylists())
 	if a.right == intent.RightLyrics {
 		a.pump(a.lyr.Refresh())
 	}
-	if rt, _ := a.router.Current(); rt.Page != intent.PageSettings {
+	rt, _ := a.router.Current()
+	if rt.Page == intent.PagePlaylist && rt.Ref.Origin == music.OriginLibrary {
+		a.pump(a.lib.Reload(rt.Ref))
+	} else if rt.Page != intent.PageSettings {
 		a.load(rt)
 	}
 }

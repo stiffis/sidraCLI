@@ -131,21 +131,22 @@ type row struct {
 }
 
 type Model struct {
-	rev       uint64
-	caps      caps.Set
-	order     []Section
-	closed    [SecCount]bool
-	pins      []music.Item
-	playlists []music.Playlist
-	rows      []row
-	headers   []int
-	view      listview.View
-	h         int
-	moved     bool
-	placed    bool
-	active    intent.Route
-	playing   music.ItemRef
-	thumbs    *pane.Thumbs
+	rev           uint64
+	caps          caps.Set
+	order         []Section
+	closed        [SecCount]bool
+	pins          []music.Item
+	playlists     []music.Playlist
+	playlistState i18n.Key
+	rows          []row
+	headers       []int
+	view          listview.View
+	h             int
+	moved         bool
+	placed        bool
+	active        intent.Route
+	playing       music.ItemRef
+	thumbs        *pane.Thumbs
 }
 
 func New(env *comp.Env) *Model {
@@ -187,7 +188,7 @@ func (m *Model) rebuild() {
 				items = append(items, row{kind: rowPin, sec: s, ref: p.Ref, name: p.Title, art: p.Art})
 			}
 			if len(items) == 0 {
-				items = append(items, row{kind: rowEmpty, sec: s})
+				items = append(items, row{kind: rowEmpty, sec: s, title: i18n.ContentPinsEmpty})
 			}
 		case SecAppleMusicPlaylists, SecPlaylists:
 			for _, p := range m.playlists {
@@ -196,12 +197,16 @@ func (m *Model) rebuild() {
 				}
 			}
 		}
-		if len(items) == 0 && s != SecPins {
+		count := len(items)
+		if s == SecPlaylists && m.playlistState != 0 {
+			items = append(items, row{kind: rowEmpty, sec: s, title: m.playlistState})
+		}
+		if len(items) == 0 {
 			continue
 		}
 		h := row{kind: rowHeader, sec: s, title: sectionTitle(s)}
 		if s == SecAppleMusicPlaylists || s == SecPlaylists {
-			h.count = len(items)
+			h.count = count
 		}
 		m.headers = append(m.headers, len(m.rows))
 		m.rows = append(m.rows, h)
@@ -254,8 +259,14 @@ func (m *Model) Kinds() []event.Kind {
 func (m *Model) Handle(env *comp.Env, ev event.Event) comp.Effect {
 	switch e := ev.(type) {
 	case event.PlaylistsLoaded:
-		if e.Err != nil {
-			return comp.Effect{}
+		m.playlistState = 0
+		switch {
+		case e.RequiresLogin():
+			m.playlistState = i18n.ContentPlaylistsSignIn
+		case e.Err != nil:
+			m.playlistState = i18n.ContentPlaylistsRetry
+		case len(e.Playlists) == 0:
+			m.playlistState = i18n.ContentStateEmpty
 		}
 		m.playlists = append(m.playlists[:0:0], e.Playlists...)
 		m.rebuild()
@@ -542,7 +553,7 @@ func (m *Model) line(env *comp.Env, box comp.Box, r row, cur pane.Cur) string {
 			pane.Gap(gap),
 			pane.Seg{Text: count, W: cw, Role: theme.TextMuted, Right: true})
 	case rowEmpty:
-		return pane.Row(env, box.W, cur, "", theme.Text, pane.Gap(2), pane.Seg{Text: env.Text.T(i18n.ContentPinsEmpty), W: bw - 2, Role: theme.TextMuted})
+		return pane.Row(env, box.W, cur, "", theme.Text, pane.Gap(2), pane.Seg{Text: env.Text.T(r.title), W: bw - 2, Role: theme.TextMuted})
 	}
 	mark, markRole := "", theme.Text
 	if m.isActive(r) {

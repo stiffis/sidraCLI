@@ -32,3 +32,24 @@ test('sign-in and document changes have explicit outcomes', async () => {
   window.location.origin = 'https://idmsa.apple.com'
   await assert.rejects(operate({op: 'status'}), /loading/)
 })
+
+test('personal playlists use the library session and preserve track order when playing', async () => {
+  const events = []
+  global.window = fixture((...args) => events.push(args))
+  const call = (op, args) => operate({op, args})
+  const page = await call('playlists', {offset: 0})
+  const next = await call('playlists', {offset: page.next})
+  assert.equal(page.items[0].id, 'p.first')
+  assert.equal(next.items[0].name, 'Another Mix')
+  assert.equal(next.next, 0)
+  const tracks = await call('playlistTracks', {id: 'p.first', offset: 0})
+  assert.equal(tracks.items[0].id, 'i.local')
+  assert.equal(tracks.items[0].playable, true)
+  await call('playPlaylist', {id: 'p.first', index: 0})
+  assert.deepEqual(events.at(-2), ['setQueue', {playlist: 'p.first', startWith: 0}])
+  await assert.rejects(call('playlistTracks', {id: '../songs', offset: 0}), /missing/)
+  window.__sidraHookedMk.api.music = async () => ({data: {data: [], next: '?offset=0'}})
+  await assert.rejects(call('playlists', {offset: 0}), /continuation/)
+  window.__sidraHookedMk.api.music = async () => { throw {response: {status: 403}} }
+  await assert.rejects(call('playlists', {offset: 0}), /auth/)
+})

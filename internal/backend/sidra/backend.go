@@ -38,9 +38,11 @@ func (p *player) Info() backend.Info {
 }
 func (p *player) Close() error { return nil }
 func (p *player) Facets() backend.Facets {
-	return backend.Facets{Player: p, Volume: p, Seeker: p, Modes: p, Starter: p, Queue: p, Catalog: p, History: p}
+	return backend.Facets{Player: p, Volume: p, Seeker: p, Modes: p, Starter: p, Queue: p, Catalog: p, History: p, Library: p}
 }
-func (p *player) Caps() caps.Set { return p.Facets().Caps() &^ caps.Quality }
+func (p *player) Caps() caps.Set {
+	return p.Facets().Caps() &^ (caps.Quality | caps.EditorialPlaylists)
+}
 
 type song struct {
 	ID, Title, Artist, Album, Artwork string
@@ -135,9 +137,18 @@ var catalogID = regexp.MustCompile(`^[0-9]{1,24}$`)
 var occurrenceID = regexp.MustCompile(`^d[0-9]+_i[0-9]+_o[0-9]+$`)
 
 func (p *player) CanPlay(r music.ItemRef) bool {
+	if r.Origin == music.OriginLibrary {
+		return libraryPlaylist(r) || r.Kind == music.KindSong && librarySongID.MatchString(r.ID)
+	}
 	return r.Kind == music.KindSong && (r.Origin == music.OriginCatalog && catalogID.MatchString(r.ID) || r.Origin == music.OriginLocal && occurrenceID.MatchString(r.ID))
 }
 func (p *player) Play(ctx context.Context, r music.PlayRequest) error {
+	if libraryPlaylist(r.Container) {
+		return p.bridge.call(ctx, "playPlaylist", map[string]any{"id": r.Container.ID, "index": max(0, r.Index)}, nil)
+	}
+	if libraryPlaylist(r.Item) {
+		return p.bridge.call(ctx, "playPlaylist", map[string]any{"id": r.Item.ID, "index": 0}, nil)
+	}
 	if !p.CanPlay(r.Item) {
 		return backend.ErrUnsupported
 	}

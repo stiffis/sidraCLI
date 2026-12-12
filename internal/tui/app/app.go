@@ -286,6 +286,9 @@ func (a *App) setRegion(r int, c comp.Component) {
 }
 
 func (a *App) setTermFocus(on bool) {
+	if on && a.unfocus {
+		a.pump(a.lib.RetryPlaylists())
+	}
 	a.unfocus = !on
 	a.pump(a.play.SetVisibility(a.visibility()))
 }

@@ -54,7 +54,7 @@ app.whenReady().then(async () => {
     // Return plain error codes from the frame. Electron can redact thrown exceptions.
     const script = call + ".then(value => ({value}), e => ({error: ['loading','auth','missing'].includes(e.message) ? e.message : 'failed'}))"
     const deadline = Date.now() + 10000
-    const waitForPage = request.op === 'search' || request.op === 'recent'
+    const waitForPage = ['search', 'recent', 'playlists', 'playlistTracks'].includes(request.op)
     let result = {error: 'loading'}
     try {
       do {
@@ -67,7 +67,7 @@ app.whenReady().then(async () => {
     } catch {
       result = {error: 'loading'}
     }
-    if (!exiting && result.error === 'auth' && request.op === 'play') win.show()
+    if (!exiting && result.error === 'auth' && ['play', 'playPlaylist'].includes(request.op)) win.show()
     if (!exiting) native.reply(JSON.stringify({...result, id: request.id}))
   }
 

@@ -74,20 +74,21 @@ type recentResult struct {
 }
 
 type Engine struct {
-	deps      Deps
-	clk       clock.Clock
-	ctx       context.Context
-	cancel    context.CancelFunc
-	tr        *request.Tracker
-	lib       backend.Library
-	sec       backend.LibraryBrowser
-	hist      backend.History
-	playlists []music.Playlist
-	lru       []entry
-	open      music.ItemRef
-	pins      []music.Item
-	marks     []rune
-	pctx      event.PlaylistContext
+	deps           Deps
+	clk            clock.Clock
+	ctx            context.Context
+	cancel         context.CancelFunc
+	tr             *request.Tracker
+	lib            backend.Library
+	sec            backend.LibraryBrowser
+	hist           backend.History
+	playlists      []music.Playlist
+	retryPlaylists bool
+	lru            []entry
+	open           music.ItemRef
+	pins           []music.Item
+	marks          []rune
+	pctx           event.PlaylistContext
 }
 
 func NewEngine(d Deps) *Engine {
@@ -115,6 +116,7 @@ func (e *Engine) bind(b backend.Backend) {
 		e.lib, e.sec, e.hist = f.Library, f.Sections, f.History
 	}
 	e.playlists, e.lru, e.open = nil, nil, music.ItemRef{}
+	e.retryPlaylists = false
 }
 
 func (e *Engine) ID() svc.ID { return svc.Library }
@@ -129,6 +131,9 @@ func (e *Engine) Stop() {
 }
 
 func (e *Engine) OnEvent(ev event.Event) svc.Out {
+	if c, ok := ev.(event.ConnectionChanged); ok && c.Health.Connected {
+		return e.RetryPlaylists()
+	}
 	if s, ok := ev.(event.BackendSwapped); ok {
 		e.tr.InvalidateAll()
 		e.bind(s.B)
@@ -170,10 +175,22 @@ func (e *Engine) LoadPlaylists() svc.Out {
 }
 
 func (e *Engine) onPlaylists(v playlistsResult) svc.Out {
+	loaded := event.PlaylistsLoaded{Err: v.err}
+	e.retryPlaylists = v.err != nil
 	if v.err == nil {
 		e.playlists = append(e.playlists[:0], v.pls...)
+	} else if loaded.RequiresLogin() {
+		e.playlists = nil
 	}
-	return svc.Out{Events: []event.Event{event.PlaylistsLoaded{Playlists: append([]music.Playlist(nil), e.playlists...), Err: v.err}}}
+	loaded.Playlists = append([]music.Playlist(nil), e.playlists...)
+	return svc.Out{Events: []event.Event{loaded}}
+}
+
+func (e *Engine) RetryPlaylists() svc.Out {
+	if e.retryPlaylists {
+		return e.LoadPlaylists()
+	}
+	return svc.Out{}
 }
 
 func (e *Engine) Playlists() []music.Playlist { return append([]music.Playlist(nil), e.playlists...) }

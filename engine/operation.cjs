@@ -15,6 +15,29 @@ module.exports = async function operate({op, args}) {
       artwork: artwork(a.artwork?.url || a.artworkUrl)}
   }
 
+  async function libraryPage(path, offset) {
+    if (!Number.isSafeInteger(offset) || offset < 0) throw Error('invalid offset')
+    if (mk.isAuthorized === false) throw Error('auth')
+    let page
+    try {
+      const response = await mk.api.music(path, {limit: 50, offset})
+      page = response.data
+    } catch (e) {
+      const status = Number(e.status || e.response?.status || e.errors?.[0]?.status)
+      if (status === 401 || status === 403) throw Error('auth')
+      throw e
+    }
+    if (!Array.isArray(page?.data) || page.data.length > 50) throw Error('invalid library page')
+    let next = 0
+    if (page.next) {
+      const link = new URL(page.next, 'https://api.music.apple.com')
+      next = Number(link.searchParams.get('offset'))
+      if (link.origin !== 'https://api.music.apple.com' || link.pathname !== path ||
+          !Number.isSafeInteger(next) || next <= offset) throw Error('invalid library continuation')
+    }
+    return {rows: page.data, next, total: page.meta?.total || 0}
+  }
+
   switch (op) {
     case 'status': {
       const item = mk.nowPlayingItem
@@ -35,8 +58,26 @@ module.exports = async function operate({op, args}) {
       const result = await mk.api.music('/v1/me/recent/played/tracks', {types: 'songs', limit: args})
       return result.data.data.slice(0, args).map(i => song(i, i.id))
     }
+    case 'playlists': {
+      const page = await libraryPage('/v1/me/library/playlists', args.offset)
+      return {next: page.next, items: page.rows.map(i => ({id: trim(i.id, 128),
+        name: trim(i.attributes?.name), artwork: artwork(i.attributes?.artwork?.url)}))}
+    }
+    case 'playlistTracks': {
+      if (!/^p\.[a-z\d-]+$/i.test(args.id)) throw Error('missing')
+      const page = await libraryPage('/v1/me/library/playlists/' + args.id + '/tracks', args.offset)
+      return {next: page.next, total: page.total, items: page.rows.map(i => ({
+        ...song(i, i.id), type: i.type, playable: Boolean(i.attributes?.playParams)
+      }))}
+    }
+    case 'playPlaylist':
+      if (!/^p\.[a-z\d-]+$/i.test(args.id) || !Number.isSafeInteger(args.index) || args.index < 0) throw Error('missing')
+      if (mk.isAuthorized === false) throw Error('auth')
+      await mk.setQueue({playlist: args.id, startWith: args.index})
+      await mk.play()
+      return null
     case 'play':
-      if (!/^\d{1,24}$/.test(args)) throw Error('missing')
+      if (!/^(\d{1,24}|i\.[a-z\d-]+)$/i.test(args)) throw Error('missing')
       if (mk.isAuthorized === false) throw Error('auth')
       await mk.setQueue({song: args})
       await mk.play()
