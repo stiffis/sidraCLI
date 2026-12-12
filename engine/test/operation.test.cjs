@@ -7,10 +7,12 @@ test('search uses the active storefront, and duplicate queue entries can be play
   const events = []
   global.window = fixture((...args) => events.push(args))
   const call = (op, args) => operate({op, args})
-  const [song] = await call('search', {term: 'waltz', limit: 99})
-  assert.deepEqual(events.shift(), ['search', {route:'/v1/catalog/pe/search',term:'waltz',types:'songs',limit:25}])
-  assert.deepEqual(await call('recent', 25), [song])
-  await call('play', song.id)
+  const results = await call('search', {term: 'waltz', limit: 99})
+  const [song] = results
+  assert.deepEqual(results.map(i => i.type), ['songs','albums','artists','playlists'])
+  assert.deepEqual(events.shift(), ['search', {route:'/v1/catalog/pe/search',term:'waltz',types:'songs,albums,artists,playlists',limit:25}])
+  assert.equal((await call('recent', 25))[0].id, song.id)
+  await call('start', {kind:'song', id:song.id, index:0})
   assert.deepEqual(events, [['setQueue', '725'], ['play']])
   const q = await call('queue')
   assert.notEqual(q.items[0].id, q.items[1].id)
@@ -28,7 +30,7 @@ test('search uses the active storefront, and duplicate queue entries can be play
 test('sign-in and document changes have explicit outcomes', async () => {
   global.window = fixture()
   window.__sidraHookedMk.isAuthorized = false
-  await assert.rejects(operate({op: 'play', args: '123'}), /auth/)
+  await assert.rejects(operate({op:'start', args:{kind:'song',id:'123',index:0}}), /auth/)
   window.location.origin = 'https://idmsa.apple.com'
   await assert.rejects(operate({op: 'status'}), /loading/)
 })
@@ -45,11 +47,77 @@ test('personal playlists use the library session and preserve track order when p
   const tracks = await call('playlistTracks', {id: 'p.first', offset: 0})
   assert.equal(tracks.items[0].id, 'i.local')
   assert.equal(tracks.items[0].playable, true)
-  await call('playPlaylist', {id: 'p.first', index: 0})
+  await call('start', {kind:'playlist', id: 'p.first', index: 0})
   assert.deepEqual(events.at(-2), ['setQueue', {playlist: 'p.first', startWith: 0}])
   await assert.rejects(call('playlistTracks', {id: '../songs', offset: 0}), /missing/)
   window.__sidraHookedMk.api.music = async () => ({data: {data: [], next: '?offset=0'}})
   await assert.rejects(call('playlists', {offset: 0}), /continuation/)
   window.__sidraHookedMk.api.music = async () => { throw {response: {status: 403}} }
   await assert.rejects(call('playlists', {offset: 0}), /auth/)
+})
+
+test('SDK rejections propagate through the installed hook and leave the next command usable', async () => {
+  global.window = fixture()
+  const mk = window.__sidraHookedMk
+  mk.play = async () => { throw Error('unavailable') }
+  const call = (op, args) => operate({op,args})
+  await assert.rejects(call('playPause'), /unavailable/)
+  await assert.rejects(call('start', {kind:'song', id:'725', index:0}), /unavailable/)
+  await call('seek', 3)
+  assert.equal((await call('status')).positionMS, 3000)
+})
+
+test('queue mutations identify duplicates, preserve order and undo the full change', async () => {
+  global.window = fixture()
+  const call = (op, args) => operate({op,args})
+  const ids = async () => (await call('queue')).items.map(i=>i.id)
+  await call('start', {kind:'song',id:'725',index:0})
+  const [current,old] = await ids()
+  const enqueue = await call('enqueue', {next:true, items:[{kind:'occurrence',id:old}]})
+  const inserted = (await ids())[1]
+  assert.notEqual(inserted,old)
+  await call('replayEdit',{token:enqueue,redo:false})
+  assert.deepEqual(await ids(),[current,old])
+  await call('replayEdit',{token:enqueue,redo:true})
+  const move = await call('editQueue',{action:'move',ids:[old],destination:inserted})
+  assert.deepEqual(await ids(),[current,old,inserted])
+  await assert.rejects(call('editQueue',{action:'remove',ids:[current]}), /missing/)
+  await assert.rejects(call('editQueue',{action:'remove',ids:[old,'stale']}), /missing/)
+  const remove = await call('editQueue',{action:'remove',ids:[old,inserted]})
+  assert.deepEqual(await ids(),[current])
+  await assert.rejects(call('replayEdit',{token:move,redo:false}), /busy/)
+  await call('replayEdit',{token:remove,redo:false})
+  await call('replayEdit',{token:move,redo:false})
+  assert.deepEqual(await ids(),[current,inserted,old])
+  for(let i=0;i<22;i++) await call('enqueue',{next:false,items:[{id:'725',kind:'song'}]})
+  const before = window.__sidraHookedMk.queue.items
+  assert.equal((await ids()).length,21)
+  const clear = await call('editQueue',{action:'clear'})
+  assert.deepEqual(await ids(),[current])
+  await call('replayEdit',{token:clear,redo:false})
+  assert.deepEqual(window.__sidraHookedMk.queue.items,before)
+})
+
+test('library sections and details preserve resource origin across pages', async () => {
+  global.window = fixture()
+  const call = (op, args) => operate({op,args})
+  const songs = await call('section',{section:'songs',offset:0})
+  assert.equal(songs.items[0].type,'library-songs')
+  const artist = await call('section',{section:'artists',offset:0})
+  assert.equal(artist.items[0].type,'library-artists')
+  const albums = await call('detail',{type:'artists',id:artist.items[0].id,library:true,offset:0})
+  assert.equal(albums.items[0].type,'library-albums')
+  const tracks = await call('detail',{type:'albums',id:albums.items[0].id,library:true,offset:0})
+  assert.equal(tracks.items[0].id,songs.items[0].id)
+})
+
+test('multi-selection keeps duplicate occurrences in their original order', async () => {
+  global.window = fixture()
+  const call = (op,args) => operate({op,args})
+  await call('start',{kind:'song',id:'725',index:0})
+  const ids = ['22','55','22','91']
+  await call('enqueue',{next:true,items:ids.map(id=>({kind:'song',id}))})
+  const q = window.__sidraHookedMk.queue
+  assert.deepEqual(q.items.slice(1,5).map(item=>item.id),ids)
+  assert.notEqual(q.items[1],q.items[3])
 })

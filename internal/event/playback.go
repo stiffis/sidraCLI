@@ -66,8 +66,9 @@ const (
 type QueueFailed struct{ Err error }
 
 type ControlDone struct {
-	Action string
-	Ref    music.ItemRef
+	QueueEdit string
+	Action    string
+	Ref       music.ItemRef
 }
 
 func (QueueFailed) Kind() Kind { return KindQueueFailed }

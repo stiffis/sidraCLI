@@ -58,6 +58,12 @@ func findRun(q music.Queue, refs []music.ItemRef, next bool) int {
 }
 
 func runQueueOp(ctx context.Context, f backend.Facets, op Action) error {
+	if op.EditToken != "" {
+		if journal, ok := f.QueueEd.(backend.QueueJournal); ok {
+			return journal.ReplayEdit(ctx, op.EditToken, op.Kind == ActRedo)
+		}
+		return backend.ErrUnsupported
+	}
 	switch op.Kind {
 	case ActPlayNext:
 		return f.Enqueuer.PlayNext(ctx, op.Refs)
@@ -98,6 +104,9 @@ func runQueueOp(ctx context.Context, f backend.Facets, op Action) error {
 	case ActQueueMove:
 		if !sameRefs(q.Items, op.From, op.Refs) || op.To < 0 || op.To >= len(q.Items) {
 			return ErrQueueChanged
+		}
+		if ed, ok := f.QueueEd.(backend.OccurrenceEditor); ok {
+			return ed.MoveItem(ctx, op.Refs[0], q.Items[op.To].Ref)
 		}
 		return f.QueueEd.Move(ctx, op.From, op.To)
 	case ActQueueDrop:

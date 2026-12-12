@@ -84,8 +84,16 @@ func (b *Bridge) call(ctx context.Context, op string, args, out any) error {
 			return backend.NewError(op, backend.KindUnreachable, 0, "waiting for Apple Music")
 		case "auth":
 			return backend.NewError(op, backend.KindAuth, 0, "open sidraCLI --login")
+		case "busy":
+			return backend.ErrBusy
+		case "timeout":
+			return backend.NewError(op, backend.KindTimeout, 0, "MusicKit timed out")
+		case "unsupported":
+			return backend.ErrUnsupported
+		case "limited":
+			return backend.NewError(op, backend.KindRateLimited, 429, "try again later")
 		case "missing":
-			return backend.NewError(op, backend.KindNotFound, 0, "queue item is no longer available")
+			return backend.NewError(op, backend.KindNotFound, 0, "item is no longer available")
 		default:
 			return backend.NewError(op, backend.KindProtocol, 0, "Apple Music could not complete this operation")
 		}

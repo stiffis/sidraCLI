@@ -103,6 +103,21 @@ type QueueEditor interface {
 	Move(ctx context.Context, from, to int) error
 }
 
+// OccurrenceEditor applies edits to the entries observed when the user invoked the command.
+type OccurrenceEditor interface {
+	RemoveItems(context.Context, []music.ItemRef) error
+	MoveItem(context.Context, music.ItemRef, music.ItemRef) error
+}
+
+type QueueJournal interface {
+	LastEdit() string
+	ReplayEdit(context.Context, string, bool) error
+}
+
+type DetailPager interface {
+	DetailPage(context.Context, music.ItemRef, music.PageToken) (music.Detail, error)
+}
+
 type Library interface {
 	Playlists(ctx context.Context) ([]music.Playlist, error)
 	Tracks(ctx context.Context, container music.ItemRef, page music.PageToken) (music.TrackPage, error)

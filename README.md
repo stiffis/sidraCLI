@@ -18,16 +18,19 @@ Con `--login`, la ventana de Apple Music se abre junto a la TUI. Inicia sesión 
 
 | Teclas | Acción |
 | --- | --- |
-| `g`, después `/` | Buscar canciones en el catálogo. Escribe el nombre y pulsa Intro. |
+| `g`, después `/` | Buscar canciones, artistas, álbumes y playlists en el catálogo. Escribe el nombre y pulsa Intro. |
 | `j` / `k`, `Intro` | Seleccionar una canción en los resultados y reproducirla. |
 | `Espacio`, `>` / `<` | Pausar o reanudar, avanzar o retroceder. |
-| `gq`, después `gt` dentro de la cola | Abrir la cola y alternar a su historial. Sidra muestra una ventana de hasta 21 entradas alrededor de la pista actual. |
+| `gq`, después `gt` dentro de la cola | Mostrar u ocultar la cola y alternar a su historial. Con la cola visible, `Ctrl+w` seguido de `l` enfoca el panel derecho. Sidra muestra una ventana de hasta 21 entradas alrededor de la pista actual. |
+| `a` / `A` | Añadir la selección a continuación o al final de la cola. |
+| `]e` / `[e`, `x` | Mover o quitar la entrada seleccionada en la cola. |
+| `:queue clear`, `u` / `Ctrl+r` | Vaciar las siguientes canciones, deshacer o rehacer la edición. |
 | `gl`, `gs`, `g?` | Abrir letras, ajustes o ayuda. |
 | `Ctrl+c` | Salir de la aplicación y cerrar el motor de audio. |
 
 Tus playlists de Apple Music aparecen en la barra lateral. Pulsa `Ctrl+w` y luego `h` para enfocar ese panel desde la página principal. Selecciona una lista con `j` o `k` y pulsa Intro para ver sus canciones. Pulsa `R` para actualizar la biblioteca después de iniciar sesión o guardar una lista en otro dispositivo.
 
-El adaptador integrado incluye búsqueda de canciones, playlists personales, reproducción, posición, volumen, repetición, aleatorio, cola e historial reciente de la cuenta. La edición de la cola y las páginas editoriales quedan pendientes. Los ajustes permiten elegir también los adaptadores heredados para Cider, MPD o MPRIS. Más atajos en la [referencia de teclado](docs/keybindings.md).
+En Biblioteca puedes abrir Canciones, Álbumes, Artistas y Añadido recientemente. Las listas largas cargan la página siguiente al acercarte al final. Al abrir un artista verás sus álbumes. Reproducir desde el encabezado del artista inicia su primer álbum disponible. El adaptador también incluye posición, volumen, repetición, aleatorio e historial reciente. Las páginas editoriales quedan pendientes. Los ajustes permiten elegir también los adaptadores heredados para Cider, MPD o MPRIS. Más atajos en la [referencia de teclado](docs/keybindings.md).
 
 ## Compilación y pruebas
 
@@ -43,6 +46,6 @@ Para invocarlo como `sidraCLI` desde cualquier directorio, ejecuta `./install.sh
 
 ## Procedencia
 
-La TUI parte de [lazycider](https://github.com/stiffis/lazycider), revisión `d647be2`, con su [licencia](LICENSE). El controlador MusicKit procede de [Sidra 1.3.3](https://github.com/wimpysworld/sidra/tree/1ac2692ec35e086b2e705915e9eac5d0d596478c), con [licencia Blue Oak](engine/upstream/LICENSE). La copia integrada expone la última instantánea de la cola al adaptador del mismo documento. El runtime está fijado a [Electron de CastLabs 45.2.1+wvcus](https://github.com/castlabs/electron-releases/releases/tag/v45.2.1%2Bwvcus). La cuenta conserva su historial en Apple Music. [Documentación de pistas recientes](https://developer.apple.com/documentation/applemusicapi/get-v1-me-recent-played-tracks).
+La TUI parte de [lazycider](https://github.com/stiffis/lazycider), revisión `d647be2`, con su [licencia](LICENSE). El controlador MusicKit procede de [Sidra 1.3.3](https://github.com/wimpysworld/sidra/tree/1ac2692ec35e086b2e705915e9eac5d0d596478c), con [licencia Blue Oak](engine/upstream/LICENSE). La copia integrada expone la cola al adaptador del mismo documento, comunica los errores de MusicKit y aplica las ediciones de cola por aparición de la canción. El runtime está fijado a [Electron de CastLabs 45.2.1+wvcus](https://github.com/castlabs/electron-releases/releases/tag/v45.2.1%2Bwvcus). La cuenta conserva su historial en Apple Music. [Documentación de pistas recientes](https://developer.apple.com/documentation/applemusicapi/get-v1-me-recent-played-tracks).
 
 La [auditoría](docs/security-audit.md) y las [mediciones de rendimiento](docs/render-performance.md) documentan la revisión heredada de lazycider.

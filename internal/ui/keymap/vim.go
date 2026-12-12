@@ -8,7 +8,7 @@ import (
 const (
 	ctxOpenable = CtxListLike&^CtxSet(1<<CtxSettings) | CtxSet(1<<CtxNowPlaying)
 	ctxBackInto = CtxListLike&^CtxSet(1<<CtxSettings|1<<CtxHelp) | CtxSet(1<<CtxNowPlaying)
-	ctxEnqueue  = CtxSet(1<<CtxList | 1<<CtxGrid | 1<<CtxHero | 1<<CtxHistory | 1<<CtxQueue)
+	ctxEnqueue  = CtxItems
 	ctxWords    = CtxSet(1<<CtxGrid | 1<<CtxList)
 	ctxParas    = CtxSet(1<<CtxLyrics | 1<<CtxList | 1<<CtxGrid)
 	ctxSections = CtxSet(1<<CtxTree | 1<<CtxGrid | 1<<CtxSettings)

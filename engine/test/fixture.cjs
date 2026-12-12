@@ -1,39 +1,67 @@
-// Minimal MusicKit session for bridge tests with no account, network or audio.
+// Simulate the SDK and load the same Sidra hook the Electron window uses.
+const fs = require('node:fs')
+const vm = require('node:vm')
+const hook = fs.readFileSync(require.resolve('../upstream/musicKitHook.js'), 'utf8')
 module.exports = function fixture(record = () => {}) {
-  const track = {id: '725', attributes: {name: 'Terminal Waltz', artistName: 'Test Ensemble', durationInMillis: 90000}}
-  const queue = {items: [], currentOccurrenceId: null}
-  const mk = {isAuthorized: true, isPlaying: false, nowPlayingItem: null, currentPlaybackTime: 0,
-    volume: 0.5, repeatMode: 0, shuffleMode: 0, storefrontId: 'pe',
-    api: {async music(route, query) {
-      if (route === '/v1/me/library/playlists') {
-        record('playlists', query.offset)
-        const second = query.offset > 0
-        return {data: {data: [{id: second ? 'p.second' : 'p.first', type: 'library-playlists',
-          attributes: {name: second ? 'Another Mix' : 'Morning Mix'}}],
-          next: second ? undefined : route + '?offset=1'}}
+  const track = {id: '725', type:'songs', attributes: {name:'Terminal Waltz', artistName:'Test Ensemble',
+    durationInMillis:90000, playParams:{id:'725',kind:'song'}}}
+  const local = {id:'i.local', type:'library-songs', attributes:{...track.attributes, name:'Library Waltz'}}
+  const album = {id:'621', type:'albums', attributes:{name:'Dance Album', artistName:'Test Ensemble'}}
+  const artist = {id:'590', type:'artists', attributes:{name:'Test Ensemble'}}
+  const playlist = {id:'pl.abc', type:'playlists', attributes:{name:'Dance Selection'}}
+  const results = {songs:track, albums:album, artists:artist, playlists:playlist}
+  const rows = []
+  const queue = {position:-1, get items(){return rows.map(row=>row.item)}, queueItem(i){return rows[i]},
+    splice(i,n){rows.splice(i,n);record("remove")}, spliceQueueItems(i,n,segment){rows.splice(i,n,...segment);record("splice")},
+    clearAfterCurrent(){rows.splice(this.position+1)}}
+  const mk = {queue, isAuthorized:true, isPlaying:false, nowPlayingItem:null, currentPlaybackTime:0,
+    volume:0.5, repeatMode:0, shuffleMode:0, storefrontId:'pe', addEventListener(){},
+    api:{async music(route,query){
+      if(route==='/v1/me/library/playlists'){
+        record('playlists',query.offset)
+        return {data:{data:[{id:query.offset?'p.second':'p.first',type:'library-playlists',
+          attributes:{name:query.offset?'Another Mix':'Morning Mix'}}], next:query.offset?undefined:route+'?offset=1'}}
       }
-      if (route === '/v1/me/library/playlists/p.first/tracks') {
-        record('tracks', query.offset)
-        return {data: {data: [{id: 'i.local', type: 'library-songs', attributes:
-          {...track.attributes, name: 'Library Waltz', playParams: {id: 'i.local', isLibrary: true}}}]}}
+      if(route==='/v1/me/library/playlists/p.first/tracks'){
+        record('tracks',query.offset); return {data:{data:[local]}}
       }
-      if (route === '/v1/me/recent/played/tracks') return {data: {data: [track]}}
-      record('search', {route, ...query})
-      return {data: {results: {songs: {data: [track]}}}}
+      if(route==='/v1/me/recent/played/tracks') return {data:{data:[track]}}
+      if(route==='/v1/catalog/pe/search'){
+        record('search',{route,...query})
+        return {data:{results:Object.fromEntries(query.types.split(',').map(t=>[t,{data:[results[t]]}]))}}
+      }
+      const library = route.startsWith('/v1/me/library/')
+      const parts = route.replace(/^\/v1\/(me\/library|catalog\/pe)\//,'').split('/')
+      record('resource',parts.join('/'))
+      const collection = parts[2] || parts[0]
+      let r = results[collection==='tracks'?'songs':collection==='recently-added'?'albums':collection]
+      if (!r) throw Error('missing fixture')
+      if(library) r = r.type==='songs'?local:{...r,type:'library-'+r.type,id:({artists:'r.',albums:'l.'})[r.type]+r.id}
+      return {data:{data:[r]}}
     }},
-    async setQueue(descriptor) {
-      const song = descriptor.song || track.id
-      record('setQueue', descriptor.playlist ? descriptor : song)
-      mk.nowPlayingItem = track
-      queue.items = [1, 2].map(i => ({...track.attributes, trackId: song, occurrenceId: 'd1_i1_o' + i}))
-      queue.currentOccurrenceId = queue.items[0].occurrenceId
+    async setQueue(descriptor){
+      record('setQueue',descriptor.song || descriptor)
+      const make=()=>({item:{...track,id:descriptor.song||track.id}})
+      rows.splice(0,rows.length,make(),make());queue.position=0
+      mk.nowPlayingItem=rows[0].item
     },
-    async play() { mk.isPlaying = true; record('play') }}
-  const controls = {
-    playPause() { mk.isPlaying = !mk.isPlaying; record('playPause') },
-    next() { record('next') }, previous() { record('previous') },
-    setVolume(v) { mk.volume = v }, setRepeat(v) { mk.repeatMode = v },
-    setShuffle(v) { mk.shuffleMode = v }, seek(v) { mk.currentPlaybackTime = v },
-    goTo(id) { queue.currentOccurrenceId = id; record('goTo', id) }}
-  return {location: {origin: 'https://music.apple.com'}, __sidraHookedMk: mk, __sidra: controls, __sidraCLIQueue: queue}
+    async play(){mk.isPlaying=true;record('play')}, async pause(){mk.isPlaying=false;record('pause')},
+    async seekToTime(v){mk.currentPlaybackTime=v;record('seek',v)},
+    async changeToMediaAtIndex(i){queue.position=i;mk.nowPlayingItem=rows[i].item;record('goTo',i)},
+    async skipToNextItem(){record('next')}, async skipToPreviousItem(){record('previous')},
+    async loadItems({items}){return items.map(d=>({...track,id:d.id}))},
+    deferPlayback(){}, getPlaybackController(){return {
+      appendToQueue(items){rows.push(...items.map(item=>({item})))},
+      prependToQueue(items){rows.splice(queue.position+1,0,...items.map(item=>({item})))}
+    }},
+    async playLater({items}){rows.push(...items.map(d=>({item:{...track,id:d.id}})));record('playLater')},
+    async playNext({items}){rows.splice(queue.position+1,0,...items.map(d=>({item:{...track,id:d.id}})));record('playNext')}}
+  const MusicKit={getInstance:()=>mk,PlaybackStates:{playing:2,paused:3}}
+  const window={location:{origin:'https://music.apple.com',hostname:'music.apple.com'},MusicKit,addEventListener(){}}
+  const timers=[]
+  vm.runInNewContext(hook,{window,MusicKit,__SIDRA_DOCUMENT_GENERATION__:1,__SIDRA_SERVICE_HOSTS__:['music.apple.com'],
+    console:{log(){},warn(){},error:console.error},setInterval(fn){timers.push(fn);return timers.length},
+    clearInterval(){},setTimeout,clearTimeout,URL})
+  timers[0]()
+  return window
 }

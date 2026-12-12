@@ -252,3 +252,28 @@ func TestPinLettersAreUniqueAndKept(t *testing.T) {
 		t.Fatalf("pins %d letters %d", len(items), len(marks))
 	}
 }
+
+func TestActivePlaylistPagesPastCacheBudget(t *testing.T) {
+	r := newRig(t, fake.Options{PageSize: 1})
+	ref := plRef(3)
+	out := r.run(r.e.Open(ref))
+	count := 0
+	for {
+		page, ok := find[event.ContainerLoaded](out.Events)
+		if !ok || page.Err != nil {
+			t.Fatalf("page: %+v", out.Events)
+		}
+		count += len(page.Page.Tracks)
+		if page.Page.Next == "" {
+			break
+		}
+		out = r.run(r.e.LoadMore(ref, page.Page.Next))
+	}
+	if count <= KeepPages {
+		t.Fatalf("only read %d tracks", count)
+	}
+	r.run(r.e.Open(plRef(1)))
+	if r.e.find(ref) >= 0 {
+		t.Fatal("oversized inactive collection retained")
+	}
+}

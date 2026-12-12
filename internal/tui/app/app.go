@@ -239,6 +239,11 @@ func (a *App) root(ev event.Event) {
 	case event.CapsChanged:
 		a.setCaps(e.Caps)
 	case event.ControlDone:
+		if e.QueueEdit != "" {
+			fwd := playback.Action{Kind: playback.ActRedo, EditToken: e.QueueEdit}
+			inv := playback.Action{Kind: playback.ActUndo, EditToken: e.QueueEdit}
+			a.undo.record(edit{queue: []playback.Action{fwd}}, edit{queue: []playback.Action{inv}})
+		}
 		a.settleUndo(e.Action, false)
 	case event.ControlFailed:
 		a.settleUndo(e.Action, true)

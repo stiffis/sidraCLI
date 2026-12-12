@@ -3,7 +3,7 @@ package sidra
 import (
 	"context"
 	"regexp"
-	"slices"
+	"sync/atomic"
 	"time"
 
 	"github.com/stiffis/sidraCLI/internal/backend"
@@ -14,8 +14,9 @@ import (
 )
 
 type player struct {
-	bridge *Bridge
-	clock  clock.Clock
+	lastEdit atomic.Value // MusicKit edit token, set by the serialized playback lane
+	bridge   *Bridge
+	clock    clock.Clock
 }
 
 func Descriptor(bridge *Bridge) backend.Descriptor {
@@ -38,7 +39,7 @@ func (p *player) Info() backend.Info {
 }
 func (p *player) Close() error { return nil }
 func (p *player) Facets() backend.Facets {
-	return backend.Facets{Player: p, Volume: p, Seeker: p, Modes: p, Starter: p, Queue: p, Catalog: p, History: p, Library: p}
+	return backend.Facets{Player: p, Volume: p, Seeker: p, Modes: p, Starter: p, Queue: p, Catalog: p, History: p, Library: p, Sections: p, Enqueuer: p, QueueEd: p}
 }
 func (p *player) Caps() caps.Set {
 	return p.Facets().Caps() &^ (caps.Quality | caps.EditorialPlaylists)
@@ -137,46 +138,26 @@ var catalogID = regexp.MustCompile(`^[0-9]{1,24}$`)
 var occurrenceID = regexp.MustCompile(`^d[0-9]+_i[0-9]+_o[0-9]+$`)
 
 func (p *player) CanPlay(r music.ItemRef) bool {
-	if r.Origin == music.OriginLibrary {
-		return libraryPlaylist(r) || r.Kind == music.KindSong && librarySongID.MatchString(r.ID)
+	if r.Origin == music.OriginLocal {
+		return r.Kind == music.KindSong && occurrenceID.MatchString(r.ID)
 	}
-	return r.Kind == music.KindSong && (r.Origin == music.OriginCatalog && catalogID.MatchString(r.ID) || r.Origin == music.OriginLocal && occurrenceID.MatchString(r.ID))
+	_, ok := descriptorFor(r)
+	return ok
 }
+
 func (p *player) Play(ctx context.Context, r music.PlayRequest) error {
-	if libraryPlaylist(r.Container) {
-		return p.bridge.call(ctx, "playPlaylist", map[string]any{"id": r.Container.ID, "index": max(0, r.Index)}, nil)
+	ref, index := r.Item, 0
+	if r.Container.Kind == music.KindPlaylist || r.Container.Kind == music.KindAlbum || (ref.IsZero() && r.Container.Kind == music.KindArtist) {
+		ref, index = r.Container, max(0, r.Index)
 	}
-	if libraryPlaylist(r.Item) {
-		return p.bridge.call(ctx, "playPlaylist", map[string]any{"id": r.Item.ID, "index": 0}, nil)
+	if ref.Origin == music.OriginLocal && p.CanPlay(ref) {
+		return p.bridge.call(ctx, "goTo", ref.ID, nil)
 	}
-	if !p.CanPlay(r.Item) {
+	d, ok := descriptorFor(ref)
+	if !ok {
 		return backend.ErrUnsupported
 	}
-	if r.Item.Origin == music.OriginLocal {
-		return p.bridge.call(ctx, "goTo", r.Item.ID, nil)
-	}
-	return p.bridge.call(ctx, "play", r.Item.ID, nil)
-}
-func (p *player) Search(ctx context.Context, q music.SearchQuery) (music.SearchResults, error) {
-	var out music.SearchResults
-	if q.Scope != music.OriginCatalog || len(q.Kinds) > 0 && !slices.Contains(q.Kinds, music.KindSong) {
-		return out, nil
-	}
-	limit := q.Limit
-	if limit <= 0 {
-		limit = 20
-	}
-	var songs []song
-	err := p.bridge.call(ctx, "search", map[string]any{"term": text.Clean(q.Text, 256), "limit": min(limit, 25)}, &songs)
-	for _, s := range songs {
-		if catalogID.MatchString(s.ID) {
-			out.Songs = append(out.Songs, s.track(music.OriginCatalog))
-		}
-	}
-	return out, err
-}
-func (p *player) Detail(context.Context, music.ItemRef) (music.Detail, error) {
-	return music.Detail{}, backend.ErrUnsupported
+	return p.bridge.call(ctx, "start", map[string]any{"kind": d.Kind, "id": d.ID, "index": index}, nil)
 }
 
 func (p *player) RecentlyPlayed(ctx context.Context, limit int) ([]music.Item, error) {

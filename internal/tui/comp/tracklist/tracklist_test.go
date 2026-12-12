@@ -294,3 +294,29 @@ func TestTracklistArtistPageShowsTopSongsThenShelvesAndOpensAlbums(t *testing.T)
 		Invocations: panetest.Invocations(keymap.ActDown, keymap.ActUp, keymap.ActLast, keymap.ActFirst, keymap.ActHalfDown, keymap.ActScrollDown),
 	})
 }
+
+func TestArtistWithOnlyAlbumsCanPageAndOpenAnAlbum(t *testing.T) {
+	ref := music.ItemRef{Kind: music.KindArtist, Origin: music.OriginLibrary, ID: "r.1"}
+	env := comptest.Env()
+	m := ForRoute(env, intent.Route{Page: intent.PageArtist, Ref: ref})
+	box := comp.Box{W: 60, H: 24, Focused: true}
+	m.Resize(env, box)
+	e := artistDetail(ref)
+	e.Detail.Tracks = nil
+	e.Detail.Next = "2"
+	m.Handle(env, e)
+	if got := panetest.Plain(m.View(env, box)); !strings.Contains(got, "教育") {
+		t.Fatalf("missing album: %s", got)
+	}
+	if _, ok := act(env, m, keymap.ActLast, 0).Intent.(intent.LoadMore); !ok {
+		t.Fatal("missing next page request")
+	}
+	e.Append = true
+	e.Detail.Next = ""
+	e.Detail.Shelves[0].Items = []music.Item{{Ref: music.ItemRef{Kind: music.KindAlbum, ID: "last"}, Title: "Last album"}}
+	m.Handle(env, e)
+	act(env, m, keymap.ActLast, 0)
+	if open, ok := act(env, m, keymap.ActOpen, 0).Intent.(intent.Open); !ok || open.Route.Ref.ID != "last" {
+		t.Fatal("last album did not open")
+	}
+}

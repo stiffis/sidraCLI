@@ -76,8 +76,27 @@ def exercise(root):
         key(b"\r")
         until(lambda: logged("play"), "play from catalog")
         assert '"value":"725"' in log.read_text()
+        key(b"a")
+        until(lambda: logged("playNext"), "enqueue search result")
+        key(b"A")
+        until(lambda: logged("playLater"), "append search result")
         key(b" ")
-        until(lambda: logged("playPause"), "pause")
+        until(lambda: logged("pause"), "pause")
+        key(b"4")
+        key(b"j")
+        key(b"\r")
+        until(lambda: logged("resource") and '"value":"albums/621/tracks"' in log.read_text(), "album details from search")
+        for section, route in (("songs", "songs"), ("artists", "artists"), ("albums", "albums"), ("recent", "recently-added")):
+            key(b":")
+            key(("edit " + section).encode())
+            key(b"\r")
+            until(lambda: '"value":"' + route + '"' in log.read_text(), "library " + section)
+        key(b"\x17")
+        key(b"l")
+        key(b"x")
+        until(lambda: logged("remove"), "remove the highlighted queue occurrence")
+        key(b"u")
+        until(lambda: logged("splice"), "undo the queue removal")
         key(b"\x03")
         deadline = time.monotonic() + 8
         while time.monotonic() < deadline:
@@ -99,4 +118,4 @@ def exercise(root):
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as tmp:
         exercise(Path(tmp))
-    print("Terminal OK · playlists, tracks, refresh, search, play, pause, quit")
+    print("Terminal OK · playlists, tracks, refresh, search, play, enqueue, pause, album details, library sections, queue removal and undo, quit")

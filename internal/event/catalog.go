@@ -19,6 +19,7 @@ type SearchLoaded struct {
 }
 
 type DetailLoaded struct {
+	Append bool
 	Ref    music.ItemRef
 	Detail music.Detail
 	Err    error

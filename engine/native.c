@@ -13,7 +13,8 @@ static int started;
 static uintptr_t bridge;
 
 int sidra_dispatch(const void *data, size_t size) {
-    if (!size || size > 8192) return 0;
+    // A multi-selection can contain thousands of library tracks.
+    if (!size || size > 1048576) return 0;
     char *message = malloc(size + 1);
     if (!message) return 0;
     memcpy(message, data, size);

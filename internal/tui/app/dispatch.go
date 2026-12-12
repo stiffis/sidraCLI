@@ -144,7 +144,7 @@ func (a *App) load(rt intent.Route) {
 	case intent.PageSongs:
 		a.pump(a.lib.LoadSongs(""))
 	case intent.PagePlaylist, intent.PageAlbum, intent.PageArtist:
-		if rt.Ref.Origin == music.OriginLibrary || (rt.Ref.Origin == music.OriginLocal && rt.Page == intent.PagePlaylist) {
+		if rt.Page == intent.PagePlaylist && rt.Ref.Origin != music.OriginCatalog {
 			a.pump(a.lib.Open(rt.Ref))
 		} else {
 			a.pump(a.cat.Open(rt.Ref))
@@ -170,7 +170,11 @@ func (a *App) loadMore(in intent.LoadMore) {
 	case intent.PageArtists:
 		a.pump(a.lib.LoadSection(music.SectionArtists, in.Token))
 	case intent.PagePlaylist, intent.PageAlbum, intent.PageArtist:
-		a.pump(a.lib.LoadMore(in.Route.Ref, in.Token))
+		if in.Route.Page == intent.PagePlaylist && in.Route.Ref.Origin != music.OriginCatalog {
+			a.pump(a.lib.LoadMore(in.Route.Ref, in.Token))
+		} else {
+			a.pump(a.cat.LoadMore(in.Route.Ref, in.Token))
+		}
 	}
 }
 

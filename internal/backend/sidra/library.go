@@ -3,7 +3,6 @@ package sidra
 import (
 	"context"
 	"regexp"
-	"strconv"
 
 	"github.com/stiffis/sidraCLI/internal/backend"
 	"github.com/stiffis/sidraCLI/internal/music"
@@ -11,7 +10,6 @@ import (
 )
 
 var libraryPlaylistID = regexp.MustCompile(`^p\.[A-Za-z0-9-]{1,126}$`)
-var librarySongID = regexp.MustCompile(`^i\.[A-Za-z0-9-]{1,126}$`)
 
 func libraryPlaylist(ref music.ItemRef) bool {
 	return ref.Kind == music.KindPlaylist && ref.Origin == music.OriginLibrary && libraryPlaylistID.MatchString(ref.ID)
@@ -53,44 +51,5 @@ func (p *player) Tracks(ctx context.Context, ref music.ItemRef, token music.Page
 	if !libraryPlaylist(ref) {
 		return music.TrackPage{}, backend.ErrUnsupported
 	}
-	offset := 0
-	if token != "" {
-		n, err := strconv.Atoi(string(token))
-		if err != nil || n <= 0 {
-			return music.TrackPage{}, backend.NewError("tracks", backend.KindProtocol, 0, "invalid page token")
-		}
-		offset = n
-	}
-	var page struct {
-		Items []struct {
-			song
-			Type     string
-			Playable bool
-		}
-		Next, Total int
-	}
-	if err := p.bridge.call(ctx, "playlistTracks", map[string]any{"id": ref.ID, "offset": offset}, &page); err != nil {
-		return music.TrackPage{}, err
-	}
-	out := music.TrackPage{Total: page.Total}
-	for _, row := range page.Items {
-		track := row.track(music.OriginLibrary)
-		switch row.Type {
-		case "songs", "music-videos":
-			track.Ref.Origin = music.OriginCatalog
-		}
-		if row.Type == "music-videos" || row.Type == "library-music-videos" {
-			track.Ref.Kind = music.KindVideo
-		}
-		track.Playable = row.Playable && track.Ref.ID != ""
-		out.Tracks = append(out.Tracks, track)
-	}
-	if page.Next > offset {
-		out.Next = music.PageToken(strconv.Itoa(page.Next))
-	} else if page.Next != 0 {
-		return music.TrackPage{}, backend.NewError("tracks", backend.KindProtocol, 0, "invalid library page")
-	} else if out.Total == 0 {
-		out.Total = offset + len(out.Tracks)
-	}
-	return out, nil
+	return p.trackPage(ctx, "playlistTracks", map[string]any{"id": ref.ID}, token)
 }

@@ -213,12 +213,19 @@ func (e *Engine) touch(i int) *entry {
 
 func (e *Engine) Cached() int { return len(e.lru) }
 
+func (e *Engine) selectContainer(ref music.ItemRef) {
+	if ref != e.open {
+		e.lru = slices.DeleteFunc(e.lru, func(en entry) bool { return en.pages > KeepPages })
+	}
+	e.open = ref
+}
+
 func (e *Engine) Open(ref music.ItemRef) svc.Out {
 	ref.ID = strings.TrimSpace(ref.ID)
 	if e.lib == nil || ref.ID == "" {
 		return svc.Out{}
 	}
-	e.open = ref
+	e.selectContainer(ref)
 	e.tr.Invalidate(keyMore)
 	if i := e.find(ref); i >= 0 {
 		en := e.touch(i)
@@ -238,7 +245,7 @@ func (e *Engine) Reload(ref music.ItemRef) svc.Out {
 	if e.lib == nil || ref.ID == "" || (e.open == ref && e.tr.InFlight(keyContainer)) {
 		return svc.Out{}
 	}
-	e.open = ref
+	e.selectContainer(ref)
 	e.tr.Invalidate(keyMore)
 	return svc.Out{Cmd: e.fetch(keyContainer, ref, "", false)}
 }
@@ -247,7 +254,7 @@ func (e *Engine) LoadMore(ref music.ItemRef, token music.PageToken) svc.Out {
 	if e.lib == nil || token == "" || ref != e.open || e.tr.InFlight(keyMore) || e.tr.InFlight(keyContainer) {
 		return svc.Out{}
 	}
-	if i := e.find(ref); i < 0 || e.lru[i].pages >= KeepPages || e.lru[i].next != token {
+	if i := e.find(ref); i < 0 || e.lru[i].next != token {
 		return svc.Out{}
 	}
 	return svc.Out{Cmd: e.fetch(keyMore, ref, token, true)}
@@ -257,6 +264,9 @@ func (e *Engine) fetch(k request.Key, ref music.ItemRef, token music.PageToken, 
 	lib := e.lib
 	return e.tr.Start(k, func(ctx context.Context) any {
 		p, err := lib.Tracks(ctx, ref, token)
+		if err == nil && p.Next != "" && (p.Next == token || len(p.Tracks) == 0) {
+			err = backend.NewError("tracks", backend.KindProtocol, 0, "invalid continuation")
+		}
 		return pageResult{ref: ref, page: p, append: more, err: err}
 	})
 }
@@ -286,9 +296,6 @@ func (e *Engine) onPage(v pageResult) svc.Out {
 	en.tracks = append(en.tracks, v.page.Tracks...)
 	en.next, en.total, en.at = v.page.Next, v.page.Total, e.clk.Now()
 	en.pages++
-	if en.pages >= KeepPages {
-		en.next = ""
-	}
 	tracks := en.tracks
 	if v.append {
 		tracks = v.page.Tracks

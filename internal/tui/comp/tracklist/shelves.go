@@ -61,7 +61,9 @@ func (m *Model) shelfItem(e int) (music.Item, bool) {
 
 func (m *Model) buildLines() {
 	m.lines = m.lines[:0]
-	m.lines = append(m.lines, line{kind: lineTopSongs, entry: -1})
+	if len(m.tracks) > 0 {
+		m.lines = append(m.lines, line{kind: lineTopSongs, entry: -1})
+	}
 	for i := range m.tracks {
 		m.lines = append(m.lines, line{kind: lineTrack, entry: i})
 	}
@@ -70,7 +72,10 @@ func (m *Model) buildLines() {
 		if len(m.shelves[s].Items) == 0 {
 			continue
 		}
-		m.lines = append(m.lines, line{kind: lineGap, entry: -1}, line{kind: lineShelf, entry: -1, shelf: s})
+		if len(m.lines) > 0 {
+			m.lines = append(m.lines, line{kind: lineGap, entry: -1})
+		}
+		m.lines = append(m.lines, line{kind: lineShelf, entry: -1, shelf: s})
 		for i := range m.shelves[s].Items {
 			m.lines = append(m.lines, line{kind: lineItem, entry: e, shelf: s, item: i})
 			e++

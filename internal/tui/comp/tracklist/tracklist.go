@@ -163,20 +163,34 @@ func (m *Model) Handle(env *comp.Env, ev event.Event) comp.Effect {
 		if !m.container() || e.Ref != m.route.Ref {
 			return comp.Effect{}
 		}
-		if e.Err == nil {
+		if e.Err == nil && !e.Append {
 			m.title, m.sub, m.art, m.quality = e.Detail.Title, e.Detail.Subtitle, e.Detail.Art, e.Detail.Quality
 			if m.kind == KindArtist {
 				m.shelves = append(m.shelves[:0:0], e.Detail.Shelves...)
 			}
 		}
-		eff := m.load(env, e.Detail.Tracks, e.Detail.Next, 0, false, e.Err)
+		if e.Append && e.Err == nil && m.kind == KindArtist {
+			for _, shelf := range e.Detail.Shelves {
+				if len(m.shelves) > 0 && m.shelves[len(m.shelves)-1].ID == shelf.ID {
+					row := &m.shelves[len(m.shelves)-1]
+					row.Items = append(row.Items, shelf.Items...)
+				} else {
+					m.shelves = append(m.shelves, shelf)
+				}
+			}
+		}
+		eff := m.load(env, e.Detail.Tracks, e.Detail.Next, 0, e.Append, e.Err)
 		if m.kind == KindArtist && e.Err == nil {
 			m.buildLines()
 			m.view.SetLen(m.entries())
 			m.followLines(m.listRows(m.h) + 1)
 			if eff.Intent == nil {
 				eff = m.wantShelfArt(env)
-			} else if more := m.wantShelfArt(env); more.Intent != nil {
+			} else if _, art := eff.Intent.(intent.WantArt); art {
+				more := m.wantShelfArt(env)
+				if more.Intent == nil {
+					return eff
+				}
 				a, b := eff.Intent.(intent.WantArt), more.Intent.(intent.WantArt)
 				eff.Intent = intent.WantArt{Reqs: append(a.Reqs, b.Reqs...)}
 			}
@@ -208,7 +222,7 @@ func (m *Model) load(env *comp.Env, tracks []music.Track, next music.PageToken, 
 	m.bump()
 	m.data++
 	if err != nil {
-		m.failed = len(m.tracks) == 0
+		m.failed = m.entries() == 0
 		return comp.Effect{}
 	}
 	m.failed = false
@@ -218,7 +232,7 @@ func (m *Model) load(env *comp.Env, tracks []music.Track, next music.PageToken, 
 		m.tracks = append(m.tracks[:0:0], tracks...)
 	}
 	m.next, m.total, m.loaded = next, total, true
-	m.view.SetLen(len(m.tracks))
+	m.view.SetLen(m.entries())
 	if m.restoreIndex != nil {
 		if !m.moved {
 			m.hero = false
@@ -265,7 +279,7 @@ func (m *Model) Act(env *comp.Env, inv keymap.Invocation) comp.Outcome {
 	m.moved = true
 	m.bump()
 	out := comp.Outcome{Handled: true}
-	if m.next != "" && !m.more && len(m.tracks)-m.view.Cursor <= max(1, m.view.Height) {
+	if m.next != "" && !m.more && m.entries()-m.view.Cursor <= max(1, m.view.Height) {
 		m.more = true
 		out.Intent = intent.LoadMore{Route: m.route, Token: m.next}
 	}
@@ -434,7 +448,7 @@ func (m *Model) View(env *comp.Env, box comp.Box) []string {
 		})...)
 	case !m.loaded:
 		out = m.skeleton(env, box, out, rest)
-	case len(m.tracks) == 0:
+	case m.entries() == 0:
 		hint := pane.Hint(env, keymap.CtxList, keymap.ActSearchForward, env.Text.T(i18n.ContentHintSearchList))
 		out = append(out, pane.Center(env, box.W, rest, []pane.Line{
 			{Text: env.Text.T(i18n.ContentStateNoSongs), Role: theme.TextMuted},

@@ -628,22 +628,12 @@
           if (
             resumeToken !== resumeGeneration ||
             !current(operationGeneration, pageGeneration)
-          )
-            return;
+          ) throw Error("busy");
           return toggle && !afterStop && !stopped && mk.isPlaying
             ? mk.pause()
             : mk.play();
         };
-        try {
-          return (
-            afterStop ? afterStop.task.then(run) : Promise.resolve(run())
-          ).catch(() => {
-            console.warn("[Sidra] failed to resume playback");
-          });
-        } catch (_) {
-          console.warn("[Sidra] failed to resume playback");
-          return Promise.resolve();
-        }
+        return (afterStop ? afterStop.task : Promise.resolve()).then(run);
       }
 
       // Cancellation suppresses GoTo's continuation, not the SDK call already
@@ -651,14 +641,13 @@
       function runPlaybackCommand(operation) {
         cancelGoTo();
         const pageGeneration = documentGeneration;
-        queueTask = queueTask.then(() => {
+        const task = queueTask.then(() => {
           if (!documentActive || documentGeneration !== pageGeneration ||
-            window.__sidraHookedMk !== mk) return;
+            window.__sidraHookedMk !== mk) throw Error("loading");
           return operation();
-        }).catch(() => {
-          console.warn("[Sidra] failed to control playback");
         });
-        return queueTask;
+        queueTask = task.catch(() => {});
+        return task;
       }
 
       function restoreReleasedResume() {
@@ -727,7 +716,7 @@
         const resumeToken = resumeGeneration;
         const afterStop = pendingStop;
         return runPlaybackCommand(() => {
-          if (resumeToken !== resumeGeneration) return;
+          if (resumeToken !== resumeGeneration) throw Error("busy");
           return resume(toggle, afterStop);
         });
       }
@@ -736,7 +725,7 @@
       async function runQueueCommand(
         operation, failureMessage = "[Sidra] failed to navigate queue",
       ) {
-        if (blockedQueue) throw new Error("Queue operation still pending");
+        if (blockedQueue) throw new Error("busy");
         const request = ++queueRequest;
         const pageGeneration = documentGeneration;
         // A later Stop is chained behind this work and must never be awaited here.
@@ -744,19 +733,19 @@
         const valid = () => request === queueRequest &&
           pageGeneration === documentGeneration && documentActive &&
           window.__sidraHookedMk === mk;
-        queueTask = queueTask
+        const task = queueTask
           .then(async () => {
-            if (!valid()) return;
+            if (!valid()) throw Error("busy");
             if (afterStop) await afterStop.task;
-            if (!valid()) return;
+            if (!valid()) throw Error("busy");
             resetStop();
             await operation(valid);
-          })
-          .catch(() => { console.warn(failureMessage); });
+          });
+        queueTask = task.catch(() => { console.warn(failureMessage); });
         let timeout;
         try {
           await Promise.race([
-            queueTask,
+            task,
             new Promise((_, reject) => {
               timeout = setTimeout(() => {
                 if (!blockedQueue) {
@@ -765,7 +754,7 @@
                   // The SDK still owns the queue after the caller stops waiting.
                   blockedQueue.then(() => { blockedQueue = null; });
                 }
-                reject(new Error("Queue operation timed out"));
+                reject(new Error("timeout"));
               }, 5000);
             }),
           ]);
@@ -775,64 +764,102 @@
       }
 
       async function goTo(id) {
-        try {
-          if (typeof id !== "string" || id.length > 96 ||
-            !/^d\d+_i\d+_o\d+$/.test(id) || !documentActive ||
-            window.__sidraHookedMk !== mk) return;
-          cancelGoTo();
-          clearReleasedResume();
-          await runQueueCommand(async (valid) => {
-            const pageGeneration = documentGeneration;
-            const items = queueItems();
-            const matches = items
-              .map((item, index) => occurrenceId(item) === id ? index : -1)
-              .filter((index) => index !== -1);
-            if (matches.length !== 1) return;
-            const index = matches[0];
-            const target = items[index];
-            if (mk.nowPlayingItem !== target) {
-              if (typeof mk.changeToMediaAtIndex !== "function") return;
-              let timeout;
-              const arrival = new Promise((resolve) => {
-                const finish = (success) => {
-                  clearTimeout(timeout);
-                  goToArrival = null;
-                  resolve(success);
-                };
-                goToArrival = {
-                  cancel: () => finish(false),
-                  check: () => {
-                    if (!documentActive || pageGeneration !== documentGeneration ||
-                      window.__sidraHookedMk !== mk || !queueItems().includes(target)) finish(false);
-                    else if (mk.nowPlayingItem === target) finish(true);
-                  },
-                };
-                timeout = setTimeout(() => finish(false), 4500);
-              });
-              try {
-                await mk.changeToMediaAtIndex(index);
-                goToArrival?.check();
-                if (!(await arrival)) return;
-              } finally {
-                goToArrival?.cancel();
-              }
+        if (typeof id !== "string" || id.length > 96 ||
+          !/^d\d+_i\d+_o\d+$/.test(id) || !documentActive ||
+          window.__sidraHookedMk !== mk) throw Error("missing");
+        cancelGoTo();
+        clearReleasedResume();
+        await runQueueCommand(async (valid) => {
+          const pageGeneration = documentGeneration;
+          const items = queueItems();
+          const matches = items
+            .map((item, index) => occurrenceId(item) === id ? index : -1)
+            .filter((index) => index !== -1);
+          if (matches.length !== 1) throw Error("missing");
+          const index = matches[0];
+          const target = items[index];
+          if (mk.nowPlayingItem !== target) {
+            if (typeof mk.changeToMediaAtIndex !== "function") throw Error("unsupported");
+            let timeout;
+            const arrival = new Promise((resolve) => {
+              const finish = (success) => {
+                clearTimeout(timeout);
+                goToArrival = null;
+                resolve(success);
+              };
+              goToArrival = {
+                cancel: () => finish(false),
+                check: () => {
+                  if (!documentActive || pageGeneration !== documentGeneration ||
+                    window.__sidraHookedMk !== mk || !queueItems().includes(target)) finish(false);
+                  else if (mk.nowPlayingItem === target) finish(true);
+                },
+              };
+              timeout = setTimeout(() => finish(false), 4500);
+            });
+            try {
+              await mk.changeToMediaAtIndex(index);
+              goToArrival?.check();
+              if (!(await arrival)) throw Error("missing");
+            } finally {
+              goToArrival?.cancel();
             }
-            if (!valid() || mk.nowPlayingItem !== target ||
-              !queueItems().includes(target)) return;
-            const canRewind = typeof mk.seekToTime === "function" &&
-              (effectiveDuration(mk) !== null || target.attributes?.playParams?.kind !== "radioStation");
-            // Observe pauses after arrival, not intermediate selection states.
-            const pauseToken = pauseGeneration;
-            if (canRewind) {
-              await mk.seekToTime(0);
-            }
-            if (valid() && pauseToken === pauseGeneration && mk.nowPlayingItem === target &&
-              queueItems().includes(target)) await mk.play();
-            reportQueue();
-          });
-        } catch (_) {
-          console.warn("[Sidra] failed to navigate queue");
-        }
+          }
+          if (!valid() || mk.nowPlayingItem !== target ||
+            !queueItems().includes(target)) throw Error("missing");
+          const canRewind = typeof mk.seekToTime === "function" &&
+            (effectiveDuration(mk) !== null || target.attributes?.playParams?.kind !== "radioStation");
+          // Observe pauses after arrival, not intermediate selection states.
+          const pauseToken = pauseGeneration;
+          if (canRewind) {
+            await mk.seekToTime(0);
+          }
+          if (valid() && pauseToken === pauseGeneration && mk.nowPlayingItem === target &&
+            queueItems().includes(target)) await mk.play();
+          reportQueue();
+        });
+      }
+
+      // Keep the actual changed QueueItems, including repeated songs and entries
+      // outside the published window. Anchors reject replay against a changed queue.
+      const changes = new Map();
+      let changeId = 0;
+      function queueEntries() {
+        const q = mk.queue;
+        return queueItems().map((_, i) => q.queueItem(i));
+      }
+      async function recordEdit(operation) {
+        const before = queueEntries();
+        await operation();
+        const after = queueEntries();
+        reportQueue();
+        let start = 0;
+        while (start < Math.min(before.length, after.length) && before[start] === after[start]) start++;
+        if (start === before.length && start === after.length) return "";
+        let end = 0;
+        while (end < Math.min(before.length, after.length) - start &&
+          before[before.length-1-end] === after[after.length-1-end]) end++;
+        const token = 'd' + injectedDocumentGeneration + '_i' + instanceId + '_e' + ++changeId;
+        changes.set(token, {
+          before: before.slice(start, before.length-end), after: after.slice(start, after.length-end),
+          left: before[start-1], right: end ? before[before.length-end] : undefined,
+        });
+        if (changes.size > 50) changes.delete(changes.keys().next().value);
+        return token;
+      }
+
+      function replayEdit(token, redo) {
+        const change = changes.get(token);
+        if (!change) throw Error("missing");
+        const entries = queueEntries();
+        const at = change.left ? entries.indexOf(change.left) + 1 : 0;
+        const expected = redo ? change.before : change.after;
+        const replacement = redo ? change.after : change.before;
+        if ((change.left && !at) || at <= mk.queue.position ||
+          entries[at + expected.length] !== change.right ||
+          !expected.every((entry, i) => entries[at+i] === entry)) throw Error("busy");
+        mk.queue.spliceQueueItems(at, expected.length, replacement);
+        reportQueue();
       }
 
       // Stop the old poll before attachPlaybackListeners() or attachVolume() can throw,
@@ -866,6 +893,78 @@
        */
       window.__sidra = {
         goTo,
+        setQueueAndPlay: (descriptor) => runQueueCommand(async (valid) => {
+          await mk.setQueue(descriptor);
+          if (!valid()) throw Error("busy");
+          await mk.play();
+          reportQueue();
+        }),
+        enqueue: (next, descriptors) => runPlaybackCommand(() => recordEdit(async () => {
+          const items = descriptors.map(d => {
+            if (d.kind !== "occurrence") return d;
+            const item = queueItems().find(i => occurrenceId(i) === d.id);
+            if (!item) throw Error("missing");
+            return {id: item.id, kind: item.attributes?.playParams?.kind || "song"};
+          });
+          if (new Set(items.map(d => d.id)).size === items.length) {
+            await mk[next ? "playNext" : "playLater"]({items});
+            return;
+          }
+          // The SDK loader deduplicates IDs inside one request. Separate the
+          // repeated IDs during loading, then commit all MediaItems in one edit.
+          const groups = [];
+          let group = [], seen = new Set();
+          for (const d of items) {
+            if (seen.has(d.id)) {
+              groups.push(group);
+              group = [];
+              seen.clear();
+            }
+            group.push(d);
+            seen.add(d.id);
+          }
+          groups.push(group);
+          const q = mk.queue;
+          const loaded = [];
+          const deadline = Date.now() + 12000;
+          for (let i = 0; i < groups.length; i += 4) {
+            if (Date.now() >= deadline) throw Error("timeout");
+            const batch = await Promise.all(groups.slice(i, i+4).map(items => mk.loadItems({items})));
+            for (const media of batch) loaded.push(...media);
+          }
+          if (Date.now() >= deadline) throw Error("timeout");
+          if (!documentActive || window.__sidraHookedMk !== mk || mk.queue !== q) throw Error("busy");
+          mk.deferPlayback();
+          const controller = mk.getPlaybackController();
+          if (next) await controller.prependToQueue(loaded, {clear: false});
+          else await controller.appendToQueue(loaded);
+        })),
+        replayEdit: (token, redo) => runPlaybackCommand(() => replayEdit(token, redo)),
+        editQueue: (action, ids, destination) => runPlaybackCommand(() => recordEdit(() => {
+          const q = mk.queue;
+          if (!q) throw Error("loading");
+          if (action === "clear") {
+            q.clearAfterCurrent();
+          } else {
+            const items = queueItems();
+            const current = items.indexOf(mk.nowPlayingItem);
+            if ((mk.nowPlayingItem && current < 0) || current !== q.position) throw Error("busy");
+            const order = items.map(occurrenceId);
+            if (new Set(order).size !== order.length) throw Error("busy");
+            const from = order.indexOf(ids[0]);
+            if (from <= current || !ids.every((id, i) => order[from+i] === id)) throw Error("missing");
+            if (action === "remove") {
+              q.splice(from, ids.length);
+            } else if (action === "move") {
+              const to = order.indexOf(destination);
+              if (to <= current || ids.length !== 1) throw Error("missing");
+              const start = Math.min(from, to);
+              const segment = Array.from({length: Math.abs(from - to) + 1}, (_, i) => q.queueItem(start + i));
+              segment.splice(to-start, 0, segment.splice(from-start, 1)[0]);
+              q.spliceQueueItems(start, segment.length, segment);
+            } else throw Error("unsupported");
+          }
+        })),
         openUri: async (uri) => {
           try {
             // Restrict queue changes to credential-free HTTPS URLs for the active service origin.
@@ -980,7 +1079,8 @@
       }
       // A failed initial attachment leaves no hook object, but this listener still runs.
       if (typeof window.__sidra?.[method] === "function") {
-        window.__sidra[method](...(args || []));
+        Promise.resolve().then(() => window.__sidra[method](...(args || [])))
+          .catch(() => console.warn("[Sidra] playback command failed"));
       }
     });
     attachSafely(mk);

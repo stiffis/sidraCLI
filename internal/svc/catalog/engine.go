@@ -33,6 +33,7 @@ type searchResult struct {
 }
 
 type detailResult struct {
+	append  bool
 	ref     music.ItemRef
 	detail  music.Detail
 	preview bool
@@ -63,6 +64,7 @@ type Engine struct {
 	cat      backend.Catalog
 	browse   backend.Browser
 	query    string
+	next     music.PageToken
 	detail   music.ItemRef
 	previews []preview
 	pages    []browsed
@@ -129,7 +131,10 @@ func (e *Engine) Handle(m svc.Addressed) svc.Out {
 			}
 			return svc.Out{Events: []event.Event{event.PreviewLoaded{Ref: v.ref, Detail: copyDetail(v.detail), Err: v.err}}}
 		}
-		return svc.Out{Events: []event.Event{event.DetailLoaded{Ref: v.ref, Detail: copyDetail(v.detail), Err: v.err}}}
+		if v.err == nil {
+			e.next = v.detail.Next
+		}
+		return svc.Out{Events: []event.Event{event.DetailLoaded{Append: v.append, Ref: v.ref, Detail: copyDetail(v.detail), Err: v.err}}}
 	case browseResult:
 		if v.err == nil {
 			e.keep(v.page, v.data)
@@ -176,12 +181,23 @@ func (e *Engine) Open(ref music.ItemRef) svc.Out {
 	if ref == e.detail && e.tr.InFlight(keyDetail) {
 		return svc.Out{}
 	}
-	e.detail = ref
+	e.detail, e.next = ref, ""
 	e.tr.Invalidate(keyPreview)
 	cat := e.cat
 	return svc.Out{Cmd: e.tr.Start(keyDetail, func(ctx context.Context) any {
 		d, err := cat.Detail(ctx, ref)
 		return detailResult{ref: ref, detail: d, err: err}
+	})}
+}
+
+func (e *Engine) LoadMore(ref music.ItemRef, token music.PageToken) svc.Out {
+	pager, ok := e.cat.(backend.DetailPager)
+	if !ok || ref != e.detail || token == "" || token != e.next || e.tr.InFlight(keyDetail) {
+		return svc.Out{}
+	}
+	return svc.Out{Cmd: e.tr.Start(keyDetail, func(ctx context.Context) any {
+		d, err := pager.DetailPage(ctx, ref, token)
+		return detailResult{ref: ref, detail: d, append: true, err: err}
 	})}
 }
 

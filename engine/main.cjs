@@ -52,9 +52,14 @@ app.whenReady().then(async () => {
     const request = JSON.parse(message)
     const call = '(' + operate.toString() + ')(' + JSON.stringify(request) + ')'
     // Return plain error codes from the frame. Electron can redact thrown exceptions.
-    const script = call + ".then(value => ({value}), e => ({error: ['loading','auth','missing'].includes(e.message) ? e.message : 'failed'}))"
+    const script = call + `.then(value => ({value}), e => {
+      const status = Number(e?.status || e?.response?.status || e?.errors?.[0]?.status)
+      const byStatus = {401:'auth', 403:'auth', 404:'missing', 429:'limited'}
+      const known = ['loading','auth','missing','limited','unsupported','timeout','busy']
+      return {error: byStatus[status] || (known.includes(e?.message) ? e.message : 'failed')}
+    })`
     const deadline = Date.now() + 10000
-    const waitForPage = ['search', 'recent', 'playlists', 'playlistTracks'].includes(request.op)
+    const waitForPage = ['search', 'recent', 'playlists', 'playlistTracks', 'detail', 'section'].includes(request.op)
     let result = {error: 'loading'}
     try {
       do {
@@ -67,7 +72,7 @@ app.whenReady().then(async () => {
     } catch {
       result = {error: 'loading'}
     }
-    if (!exiting && result.error === 'auth' && ['play', 'playPlaylist'].includes(request.op)) win.show()
+    if (!exiting && result.error === 'auth' && ['start', 'enqueue'].includes(request.op)) win.show()
     if (!exiting) native.reply(JSON.stringify({...result, id: request.id}))
   }
 

@@ -10,32 +10,56 @@ module.exports = async function operate({op, args}) {
   const artwork = url => trim(url, 2048).replace('{w}', '512').replace('{h}', '512')
   function song(item, id) {
     const a = item.attributes || item
-    return {id: trim(String(id), 128), title: trim(a.name), artist: trim(a.artistName),
+    return {id: trim(String(id), 128), title: trim(a.name), artist: trim(a.artistName || a.curatorName),
       album: trim(a.albumName), durationMS: Math.round(a.durationInMillis || 0),
       artwork: artwork(a.artwork?.url || a.artworkUrl)}
   }
 
-  async function libraryPage(path, offset) {
-    if (!Number.isSafeInteger(offset) || offset < 0) throw Error('invalid offset')
-    if (mk.isAuthorized === false) throw Error('auth')
-    let page
+  const collections = ['songs', 'albums', 'artists', 'playlists']
+  function apiRoot(library) {
+    if (library) {
+      if (mk.isAuthorized === false) throw Error('auth')
+      return '/v1/me/library'
+    }
+    if (!/^[a-z]{2}$/i.test(mk.storefrontId)) throw Error('loading')
+    return '/v1/catalog/' + mk.storefrontId
+  }
+  function resource(item) {
+    return {...song(item, item.id), type: item.type, playable: Boolean(item.attributes?.playParams)}
+  }
+  async function get(path, params) {
     try {
-      const response = await mk.api.music(path, {limit: 50, offset})
-      page = response.data
+      return (await mk.api.music(path, params)).data
     } catch (e) {
       const status = Number(e.status || e.response?.status || e.errors?.[0]?.status)
       if (status === 401 || status === 403) throw Error('auth')
+      if (status === 404) throw Error('missing')
+      if (status === 429) throw Error('limited')
       throw e
     }
-    if (!Array.isArray(page?.data) || page.data.length > 50) throw Error('invalid library page')
+  }
+  async function readPage(path, offset, limit = 50) {
+    if (!Number.isSafeInteger(offset) || offset < 0) throw Error('invalid offset')
+    const page = await get(path, {limit, offset})
+    if (!Array.isArray(page?.data) || page.data.length > limit) throw Error('invalid page')
     let next = 0
     if (page.next) {
       const link = new URL(page.next, 'https://api.music.apple.com')
       next = Number(link.searchParams.get('offset'))
       if (link.origin !== 'https://api.music.apple.com' || link.pathname !== path ||
-          !Number.isSafeInteger(next) || next <= offset) throw Error('invalid library continuation')
+          !Number.isSafeInteger(next) || next <= offset || !page.data.length) throw Error('invalid library continuation')
     }
     return {rows: page.data, next, total: page.meta?.total || 0}
+  }
+
+  async function playableDescriptor(d) {
+    if (!['song','album','playlist','artist','musicVideo','occurrence'].includes(d.kind) ||
+        !/^[a-z0-9][a-z0-9._-]{0,127}$/i.test(d.id)) throw Error('missing')
+    if (d.kind !== 'artist') return {kind: d.kind, id: d.id}
+    const path = apiRoot(d.id.startsWith('r.')) + '/artists/' + d.id + '/albums'
+    const album = (await get(path, {limit: 1})).data?.[0]
+    if (!album?.id) throw Error('missing')
+    return {kind: 'album', id: album.id}
   }
 
   switch (op) {
@@ -48,10 +72,29 @@ module.exports = async function operate({op, args}) {
     case 'queue':
       return {current: queue.currentOccurrenceId, items: queue.items.map(i => song(i, i.occurrenceId))}
     case 'search': {
-      if (!/^[a-z]{2}$/i.test(mk.storefrontId)) throw Error('loading')
-      const result = await mk.api.music('/v1/catalog/' + mk.storefrontId + '/search',
-        {term: args.term, types: 'songs', limit: Math.min(25, Math.max(1, args.limit))})
-      return (result.data.results.songs?.data || []).slice(0, 25).map(i => song(i, i.id))
+      const library = Boolean(args.library)
+      const types = (args.types || collections).filter(type => collections.includes(type))
+        .map(type => library ? 'library-' + type : type)
+      if (!types.length) return []
+      const result = await get(apiRoot(library) + '/search',
+        {term: args.term, types: types.join(','), limit: Math.min(25, Math.max(1, args.limit))})
+      return types.flatMap(type => (result.results[type]?.data || []).slice(0, 25).map(resource))
+    }
+    case 'section': {
+      if (!['songs', 'albums', 'artists', 'recently-added'].includes(args.section)) throw Error('unsupported')
+      const page = await readPage(apiRoot(true) + '/' + args.section, args.offset,
+        args.section === 'recently-added' ? 25 : 50)
+      return {next: page.next, total: page.total, items: page.rows.map(resource)}
+    }
+    case 'detail': {
+      if (![...collections, 'music-videos'].includes(args.type) || !/^[a-z0-9][a-z0-9._-]{0,127}$/i.test(args.id)) throw Error('missing')
+      const path = apiRoot(args.library) + '/' + args.type + '/' + args.id
+      const info = args.offset === 0 ? (await get(path, {})).data?.[0] : null
+      if (!info && args.offset === 0) throw Error('missing')
+      if (args.type === 'songs' || args.type === 'music-videos') return {info: resource(info), items: [resource(info)]}
+      const relation = args.type === 'artists' ? 'albums' : 'tracks'
+      const page = await readPage(path + '/' + relation, args.offset, 25)
+      return {info: info && resource(info), next: page.next, items: page.rows.map(resource)}
     }
     case 'recent': {
       if (mk.isAuthorized === false) throw Error('auth')
@@ -59,28 +102,32 @@ module.exports = async function operate({op, args}) {
       return result.data.data.slice(0, args).map(i => song(i, i.id))
     }
     case 'playlists': {
-      const page = await libraryPage('/v1/me/library/playlists', args.offset)
+      const page = await readPage(apiRoot(true) + '/playlists', args.offset)
       return {next: page.next, items: page.rows.map(i => ({id: trim(i.id, 128),
         name: trim(i.attributes?.name), artwork: artwork(i.attributes?.artwork?.url)}))}
     }
     case 'playlistTracks': {
       if (!/^p\.[a-z\d-]+$/i.test(args.id)) throw Error('missing')
-      const page = await libraryPage('/v1/me/library/playlists/' + args.id + '/tracks', args.offset)
-      return {next: page.next, total: page.total, items: page.rows.map(i => ({
-        ...song(i, i.id), type: i.type, playable: Boolean(i.attributes?.playParams)
-      }))}
+      const page = await readPage(apiRoot(true) + '/playlists/' + args.id + '/tracks', args.offset)
+      return {next: page.next, total: page.total, items: page.rows.map(resource)}
     }
-    case 'playPlaylist':
-      if (!/^p\.[a-z\d-]+$/i.test(args.id) || !Number.isSafeInteger(args.index) || args.index < 0) throw Error('missing')
-      if (mk.isAuthorized === false) throw Error('auth')
-      await mk.setQueue({playlist: args.id, startWith: args.index})
-      await mk.play()
+    case 'start': {
+      apiRoot(true)
+      if (!Number.isSafeInteger(args.index) || args.index < 0 || args.kind === 'occurrence') throw Error('missing')
+      const d = await playableDescriptor(args)
+      const descriptor = {[d.kind]: d.id}
+      if (d.kind === 'album' || d.kind === 'playlist') descriptor.startWith = args.index
+      await controls.setQueueAndPlay(descriptor)
       return null
-    case 'play':
-      if (!/^(\d{1,24}|i\.[a-z\d-]+)$/i.test(args)) throw Error('missing')
-      if (mk.isAuthorized === false) throw Error('auth')
-      await mk.setQueue({song: args})
-      await mk.play()
+    }
+    case 'enqueue':
+      apiRoot(true)
+      if (!Array.isArray(args.items) || !args.items.length) throw Error('missing')
+      return controls.enqueue(args.next, await Promise.all(args.items.map(playableDescriptor)))
+    case 'editQueue':
+      return controls.editQueue(args.action, args.ids, args.destination)
+    case 'replayEdit':
+      await controls.replayEdit(args.token, args.redo)
       return null
     case 'goTo':
       if (!queue.items.some(i => i.occurrenceId === args)) throw Error('missing')

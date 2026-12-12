@@ -88,18 +88,19 @@ func (k ActionKind) String() string {
 }
 
 type Action struct {
-	Kind   ActionKind
-	Delta  int
-	Value  int
-	Req    music.PlayRequest
-	Refs   []music.ItemRef
-	Anchor music.ItemRef
-	From   int
-	To     int
-	N      int
-	Next   bool
-	Pos    time.Duration
-	Ops    []Action
+	EditToken string
+	Kind      ActionKind
+	Delta     int
+	Value     int
+	Req       music.PlayRequest
+	Refs      []music.ItemRef
+	Anchor    music.ItemRef
+	From      int
+	To        int
+	N         int
+	Next      bool
+	Pos       time.Duration
+	Ops       []Action
 }
 
 type Options struct {
@@ -291,3 +292,8 @@ func (s *Service) swap(b backend.Backend) svc.Out {
 }
 
 var _ svc.Service = (*Service)(nil)
+
+func (s *Service) JournalsQueue() bool {
+	_, ok := s.facets.QueueEd.(backend.QueueJournal)
+	return ok
+}

@@ -93,6 +93,9 @@ func refsAt(items []music.Track, at, n int) []music.ItemRef {
 }
 
 func (a *App) recordQueue(in intent.Intent) {
+	if a.play.JournalsQueue() {
+		return
+	}
 	q := a.play.Queue()
 	var fwd, inv playback.Action
 	switch in := in.(type) {

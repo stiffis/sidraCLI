@@ -30,6 +30,17 @@ type laneMsg struct {
 func (laneMsg) To() svc.ID { return svc.Playback }
 
 func (s *Service) enqueue(a Action) svc.Out {
+	if _, ok := s.facets.QueueEd.(backend.OccurrenceEditor); ok && (a.Kind == ActQueueMove || a.Kind == ActQueueRemove) {
+		items := s.Queue().Items
+		if a.From >= 0 && a.From < len(items) {
+			for _, t := range items[a.From : a.From+min(max(a.N, 1), len(items)-a.From)] {
+				a.Refs = append(a.Refs, t.Ref)
+			}
+		}
+		if a.To >= 0 && a.To < len(items) {
+			a.Anchor = items[a.To].Ref
+		}
+	}
 	run := s.runner(a)
 	if run == nil {
 		return svc.Out{Events: []event.Event{event.ControlFailed{Action: a.Kind.String(), Err: backend.ErrUnsupported, Backend: s.info.Name}}}
@@ -126,7 +137,14 @@ func (s *Service) onLane(m laneMsg) svc.Out {
 		s.lane.failed = true
 		evs = append(evs, event.ControlFailed{Action: name, Err: m.err, Backend: s.info.Name})
 	} else {
-		evs = append(evs, event.ControlDone{Action: name, Ref: m.act.Req.Item})
+		done := event.ControlDone{Action: name, Ref: m.act.Req.Item}
+		switch m.act.Kind {
+		case ActPlayLater, ActPlayNext, ActQueueRemove, ActQueueMove, ActQueueClear:
+			if journal, ok := s.facets.QueueEd.(backend.QueueJournal); ok {
+				done.QueueEdit = journal.LastEdit()
+			}
+		}
+		evs = append(evs, done)
 		if m.act.Kind == ActVolume || m.act.Kind == ActSetVolume {
 			evs, _ = s.apply(music.Status{Volume: m.volume, Known: music.FieldVolume}, evs)
 		}
@@ -240,11 +258,23 @@ func (s *Service) runner(a Action) func(context.Context) (int, error) {
 		if f.QueueEd == nil {
 			return nil
 		}
+		if ed, ok := f.QueueEd.(backend.OccurrenceEditor); ok {
+			if len(a.Refs) != 1 || a.Anchor.IsZero() {
+				return func(context.Context) (int, error) { return none(ErrQueueChanged) }
+			}
+			return func(ctx context.Context) (int, error) { return none(ed.MoveItem(ctx, a.Refs[0], a.Anchor)) }
+		}
 		qe, from, to := f.QueueEd, a.From, a.To
 		return func(ctx context.Context) (int, error) { return none(qe.Move(ctx, from, to)) }
 	case ActQueueRemove:
 		if f.QueueEd == nil {
 			return nil
+		}
+		if ed, ok := f.QueueEd.(backend.OccurrenceEditor); ok {
+			if len(a.Refs) == 0 {
+				return func(context.Context) (int, error) { return none(ErrQueueChanged) }
+			}
+			return func(ctx context.Context) (int, error) { return none(ed.RemoveItems(ctx, a.Refs)) }
 		}
 		qe, from, n := f.QueueEd, a.From, max(a.N, 1)
 		return func(ctx context.Context) (int, error) {

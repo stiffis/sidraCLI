@@ -131,6 +131,8 @@ Generated from the default Vim bindings. Context-specific entries apply while th
 | `*` | find the artist under the cursor |
 | `#` | find the artist under the cursor |
 | `i` | edit the field |
+| `a` | play next / play later |
+| `A` | play next / play later |
 | `dd` | unpin |
 | `K` | info about the item |
 
