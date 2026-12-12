@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: BlueOak-1.0.0
+// Adapted from wimpysworld/sidra 1.3.3, assets/musicKitHook.js (1ac2692).
+// Modified for sidraCLI on 2026-12-11 and 2026-12-12, including queue
+// snapshots, occurrence-based edits and playback status. See LICENSE beside this file.
 (function () {
   // Keep this flag for the document lifetime to prevent duplicate message and pointerover listeners.
   // The five-second monitor handles MusicKit instance replacement without re-injection.

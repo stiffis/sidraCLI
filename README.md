@@ -64,7 +64,9 @@ Las pruebas requieren también Node.js y Python 3. Incluyen la suite de Go, los 
 
 Para invocarlo como `sidraCLI` desde cualquier directorio, ejecuta `./install.sh`. El instalador crea un enlace en `~/.local/bin` que apunta a este proyecto. La TUI guarda su configuración y estado en `$XDG_CONFIG_HOME/sidraCLI`. En Ajustes puedes elegir idioma, apariencia y proveedores de letras. Los proveedores externos habilitados reciben metadatos de la canción para buscar sus letras.
 
-## Procedencia
+## Licencia y procedencia
+
+sidraCLI es un proyecto independiente. El código del proyecto en su conjunto se distribuye bajo GNU GPL versión 3 (`GPL-3.0-only`). Los días 11 y 12 de diciembre de 2026 se adaptó la TUI de lazycider y se integró el controlador de Sidra. Los titulares de los componentes conservan sus derechos. [Licencia del proyecto](LICENSE) · [Componentes y distribución](docs/distribucion.md).
 
 La TUI parte de [lazycider](https://github.com/stiffis/lazycider), revisión `d647be2`, con su [licencia](LICENSE). El controlador MusicKit procede de [Sidra 1.3.3](https://github.com/wimpysworld/sidra/tree/1ac2692ec35e086b2e705915e9eac5d0d596478c), con [licencia Blue Oak](engine/upstream/LICENSE). La copia integrada expone la cola al adaptador del mismo documento, comunica los errores de MusicKit y aplica las ediciones de cola por aparición de la canción. El runtime está fijado a [Electron de CastLabs 45.2.1+wvcus](https://github.com/castlabs/electron-releases/releases/tag/v45.2.1%2Bwvcus). La cuenta conserva su historial en Apple Music. [Documentación de pistas recientes](https://developer.apple.com/documentation/applemusicapi/get-v1-me-recent-played-tracks).
 
