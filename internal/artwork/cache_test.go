@@ -13,7 +13,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/stiffis/lazycider/internal/music"
+	"github.com/stiffis/sidraCLI/internal/music"
 )
 
 type mockTransport func(*http.Request) (*http.Response, error)

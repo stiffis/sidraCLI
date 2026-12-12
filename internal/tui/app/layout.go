@@ -1,16 +1,16 @@
 package app
 
 import (
-	"github.com/stiffis/lazycider/internal/config"
-	"github.com/stiffis/lazycider/internal/intent"
-	"github.com/stiffis/lazycider/internal/tui/comp"
-	"github.com/stiffis/lazycider/internal/tui/comp/bottombar"
-	"github.com/stiffis/lazycider/internal/tui/comp/cover"
-	"github.com/stiffis/lazycider/internal/tui/comp/navbar"
-	"github.com/stiffis/lazycider/internal/tui/comp/statusline"
-	"github.com/stiffis/lazycider/internal/tui/comp/transport"
-	"github.com/stiffis/lazycider/internal/ui/keymap"
-	"github.com/stiffis/lazycider/internal/ui/layout"
+	"github.com/stiffis/sidraCLI/internal/config"
+	"github.com/stiffis/sidraCLI/internal/intent"
+	"github.com/stiffis/sidraCLI/internal/tui/comp"
+	"github.com/stiffis/sidraCLI/internal/tui/comp/bottombar"
+	"github.com/stiffis/sidraCLI/internal/tui/comp/cover"
+	"github.com/stiffis/sidraCLI/internal/tui/comp/navbar"
+	"github.com/stiffis/sidraCLI/internal/tui/comp/statusline"
+	"github.com/stiffis/sidraCLI/internal/tui/comp/transport"
+	"github.com/stiffis/sidraCLI/internal/ui/keymap"
+	"github.com/stiffis/sidraCLI/internal/ui/layout"
 )
 
 func cols(w config.Width) int {

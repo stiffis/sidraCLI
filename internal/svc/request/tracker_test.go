@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/stiffis/lazycider/internal/svc"
+	"github.com/stiffis/sidraCLI/internal/svc"
 )
 
 type pending struct {

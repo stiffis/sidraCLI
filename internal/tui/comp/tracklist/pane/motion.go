@@ -1,8 +1,8 @@
 package pane
 
 import (
-	"github.com/stiffis/lazycider/internal/ui/keymap"
-	"github.com/stiffis/lazycider/internal/ui/listview"
+	"github.com/stiffis/sidraCLI/internal/ui/keymap"
+	"github.com/stiffis/sidraCLI/internal/ui/listview"
 )
 
 func Motion(v *listview.View, inv keymap.Invocation) bool {

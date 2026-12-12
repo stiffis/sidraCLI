@@ -3,8 +3,8 @@ package intent
 import (
 	"time"
 
-	"github.com/stiffis/lazycider/internal/config"
-	"github.com/stiffis/lazycider/internal/music"
+	"github.com/stiffis/sidraCLI/internal/config"
+	"github.com/stiffis/sidraCLI/internal/music"
 )
 
 type Intent interface{ intent() }

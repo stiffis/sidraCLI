@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/stiffis/lazycider/internal/safefile"
+	"github.com/stiffis/sidraCLI/internal/safefile"
 )
 
 const (

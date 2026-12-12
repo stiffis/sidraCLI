@@ -1,6 +1,6 @@
 package event
 
-import "github.com/stiffis/lazycider/internal/music"
+import "github.com/stiffis/sidraCLI/internal/music"
 
 const (
 	KindSearchStarted Kind = baseCatalog + iota

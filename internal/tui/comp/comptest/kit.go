@@ -12,15 +12,15 @@ import (
 
 	"github.com/muesli/termenv"
 
-	"github.com/stiffis/lazycider/internal/caps"
-	"github.com/stiffis/lazycider/internal/clock"
-	"github.com/stiffis/lazycider/internal/event"
-	"github.com/stiffis/lazycider/internal/i18n"
-	"github.com/stiffis/lazycider/internal/tui/comp"
-	"github.com/stiffis/lazycider/internal/ui/image"
-	"github.com/stiffis/lazycider/internal/ui/keymap"
-	"github.com/stiffis/lazycider/internal/ui/text"
-	"github.com/stiffis/lazycider/internal/ui/theme"
+	"github.com/stiffis/sidraCLI/internal/caps"
+	"github.com/stiffis/sidraCLI/internal/clock"
+	"github.com/stiffis/sidraCLI/internal/event"
+	"github.com/stiffis/sidraCLI/internal/i18n"
+	"github.com/stiffis/sidraCLI/internal/tui/comp"
+	"github.com/stiffis/sidraCLI/internal/ui/image"
+	"github.com/stiffis/sidraCLI/internal/ui/keymap"
+	"github.com/stiffis/sidraCLI/internal/ui/text"
+	"github.com/stiffis/sidraCLI/internal/ui/theme"
 )
 
 const placeholder = 0x10eeee

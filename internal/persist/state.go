@@ -10,12 +10,12 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/stiffis/lazycider/internal/safefile"
-	"github.com/stiffis/lazycider/internal/text"
+	"github.com/stiffis/sidraCLI/internal/safefile"
+	"github.com/stiffis/sidraCLI/internal/text"
 )
 
 const (
-	DirName      = "lazycider"
+	DirName      = "sidraCLI"
 	FileName     = "state.json"
 	RejectedName = "state.json.rejected"
 	MaxBytes     = 1 << 20

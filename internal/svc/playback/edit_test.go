@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/stiffis/lazycider/internal/event"
-	"github.com/stiffis/lazycider/internal/music"
-	"github.com/stiffis/lazycider/internal/svc"
+	"github.com/stiffis/sidraCLI/internal/event"
+	"github.com/stiffis/sidraCLI/internal/music"
+	"github.com/stiffis/sidraCLI/internal/svc"
 )
 
 func ids(t *testing.T, r *rig) string {

@@ -5,10 +5,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stiffis/lazycider/internal/backend"
-	"github.com/stiffis/lazycider/internal/backend/fake"
-	"github.com/stiffis/lazycider/internal/event"
-	"github.com/stiffis/lazycider/internal/music"
+	"github.com/stiffis/sidraCLI/internal/backend"
+	"github.com/stiffis/sidraCLI/internal/backend/fake"
+	"github.com/stiffis/sidraCLI/internal/event"
+	"github.com/stiffis/sidraCLI/internal/music"
 )
 
 func TestLaneRunsInOrderWithOneInFlight(t *testing.T) {

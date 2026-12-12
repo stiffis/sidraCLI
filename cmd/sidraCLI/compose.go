@@ -2,29 +2,31 @@ package main
 
 import (
 	"context"
+	"github.com/stiffis/sidraCLI/internal/backend/sidra"
 	"math/rand/v2"
 	"path/filepath"
 
 	"github.com/muesli/termenv"
 
-	"github.com/stiffis/lazycider/internal/artwork"
-	"github.com/stiffis/lazycider/internal/backend"
-	"github.com/stiffis/lazycider/internal/backend/all"
-	"github.com/stiffis/lazycider/internal/clock"
-	"github.com/stiffis/lazycider/internal/config"
-	"github.com/stiffis/lazycider/internal/lyrics"
-	lyricsall "github.com/stiffis/lazycider/internal/lyrics/all"
-	"github.com/stiffis/lazycider/internal/persist"
-	"github.com/stiffis/lazycider/internal/secret"
-	"github.com/stiffis/lazycider/internal/svc/settingsvc"
-	"github.com/stiffis/lazycider/internal/term/probe"
-	"github.com/stiffis/lazycider/internal/tui/app"
-	"github.com/stiffis/lazycider/internal/ui/image"
+	"github.com/stiffis/sidraCLI/internal/artwork"
+	"github.com/stiffis/sidraCLI/internal/backend"
+	"github.com/stiffis/sidraCLI/internal/backend/all"
+	"github.com/stiffis/sidraCLI/internal/clock"
+	"github.com/stiffis/sidraCLI/internal/config"
+	"github.com/stiffis/sidraCLI/internal/lyrics"
+	lyricsall "github.com/stiffis/sidraCLI/internal/lyrics/all"
+	"github.com/stiffis/sidraCLI/internal/persist"
+	"github.com/stiffis/sidraCLI/internal/secret"
+	"github.com/stiffis/sidraCLI/internal/svc/settingsvc"
+	"github.com/stiffis/sidraCLI/internal/term/probe"
+	"github.com/stiffis/sidraCLI/internal/tui/app"
+	"github.com/stiffis/sidraCLI/internal/ui/image"
 )
 
 const version = "dev"
 
 type stores struct {
+	bridge  *sidra.Bridge
 	dir     string
 	config  *config.Store
 	eff     *config.Effective
@@ -45,7 +47,8 @@ func loadStores(getenv func(string) string) stores {
 func compose(ctx context.Context, getenv func(string) string, s stores, pr probe.Result, prof termenv.Profile, clk clock.Clock) (app.Deps, error) {
 	eff := s.eff
 	origin, _ := secret.NormalizeOrigin(eff.Backend.Cider.APIBase)
-	d, ok := all.Lookup(eff.Backend.Kind)
+	descriptors := all.Backends(s.bridge)
+	d, ok := all.Lookup(descriptors, eff.Backend.Kind)
 	if !ok {
 		return app.Deps{}, backend.NewError("open", backend.KindUnsupported, 0, "backend unavailable in this build")
 	}
@@ -66,7 +69,7 @@ func compose(ctx context.Context, getenv func(string) string, s stores, pr probe
 	state, stateErr := persist.Open()
 	return app.Deps{
 		Backend:        b,
-		Backends:       all.Backends(),
+		Backends:       descriptors,
 		Config:         eff,
 		Store:          s.config,
 		Secrets:        s.secrets,

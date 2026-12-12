@@ -8,18 +8,18 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/stiffis/lazycider/internal/config"
-	"github.com/stiffis/lazycider/internal/event"
-	"github.com/stiffis/lazycider/internal/i18n"
-	"github.com/stiffis/lazycider/internal/intent"
-	"github.com/stiffis/lazycider/internal/music"
-	"github.com/stiffis/lazycider/internal/svc"
-	"github.com/stiffis/lazycider/internal/tui/command"
-	"github.com/stiffis/lazycider/internal/tui/comp"
-	"github.com/stiffis/lazycider/internal/tui/comp/help"
-	"github.com/stiffis/lazycider/internal/ui/keymap"
-	"github.com/stiffis/lazycider/internal/ui/layout"
-	"github.com/stiffis/lazycider/internal/ui/lineinput"
+	"github.com/stiffis/sidraCLI/internal/config"
+	"github.com/stiffis/sidraCLI/internal/event"
+	"github.com/stiffis/sidraCLI/internal/i18n"
+	"github.com/stiffis/sidraCLI/internal/intent"
+	"github.com/stiffis/sidraCLI/internal/music"
+	"github.com/stiffis/sidraCLI/internal/svc"
+	"github.com/stiffis/sidraCLI/internal/tui/command"
+	"github.com/stiffis/sidraCLI/internal/tui/comp"
+	"github.com/stiffis/sidraCLI/internal/tui/comp/help"
+	"github.com/stiffis/sidraCLI/internal/ui/keymap"
+	"github.com/stiffis/sidraCLI/internal/ui/layout"
+	"github.com/stiffis/sidraCLI/internal/ui/lineinput"
 )
 
 type promptKind uint8

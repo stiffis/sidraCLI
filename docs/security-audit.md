@@ -1,5 +1,7 @@
 # Security audit disposition
 
+This report covers lazycider v2 before the sidraCLI integration.
+
 Reviewed on 2026-11-28 against the 80 findings recorded at commit `948040a` on `refactor/arquitectura`, and rechecked on 2026-12-11. The original ratings were 3 medium, 59 low and 18 informational. Identifiers retain their original numbering, including the filesystem and resource suffixes.
 
 **80 addressed.** Each row preserves the original finding title and identifies the implementation or a named regression test. An addressed row closes the recorded risk within the stated scope.

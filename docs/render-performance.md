@@ -1,5 +1,7 @@
 # Navigation and karaoke render benchmarks
 
+This report covers lazycider v2 before the sidraCLI integration.
+
 Measured on 2026-11-28 with Go 1.27.4 on Linux amd64, using an AMD Ryzen 7 3700U. Each result is the median of three 6,000-operation runs. Time and memory cover one Bubble Tea update and its resulting view.
 
 | Workload | Terminal | Time per operation | Time budget | Bytes per operation | Allocations per operation | Allocation budget |

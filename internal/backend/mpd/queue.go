@@ -4,8 +4,8 @@ import (
 	"context"
 	"strconv"
 
-	"github.com/stiffis/lazycider/internal/backend"
-	"github.com/stiffis/lazycider/internal/music"
+	"github.com/stiffis/sidraCLI/internal/backend"
+	"github.com/stiffis/sidraCLI/internal/music"
 )
 
 const pageSize = 1000

@@ -4,7 +4,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/stiffis/lazycider/internal/text"
+	"github.com/stiffis/sidraCLI/internal/text"
 )
 
 const maxCandidates = 64

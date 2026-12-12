@@ -1,11 +1,11 @@
 package pane
 
 import (
-	"github.com/stiffis/lazycider/internal/event"
-	"github.com/stiffis/lazycider/internal/intent"
-	"github.com/stiffis/lazycider/internal/music"
-	"github.com/stiffis/lazycider/internal/tui/comp"
-	"github.com/stiffis/lazycider/internal/ui/image"
+	"github.com/stiffis/sidraCLI/internal/event"
+	"github.com/stiffis/sidraCLI/internal/intent"
+	"github.com/stiffis/sidraCLI/internal/music"
+	"github.com/stiffis/sidraCLI/internal/tui/comp"
+	"github.com/stiffis/sidraCLI/internal/ui/image"
 )
 
 type placeKey struct {

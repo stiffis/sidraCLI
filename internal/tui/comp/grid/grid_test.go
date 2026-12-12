@@ -5,14 +5,14 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/stiffis/lazycider/internal/event"
-	"github.com/stiffis/lazycider/internal/intent"
-	"github.com/stiffis/lazycider/internal/music"
-	"github.com/stiffis/lazycider/internal/tui/comp"
-	"github.com/stiffis/lazycider/internal/tui/comp/comptest"
-	"github.com/stiffis/lazycider/internal/tui/comp/tracklist/pane/panetest"
-	"github.com/stiffis/lazycider/internal/ui/image"
-	"github.com/stiffis/lazycider/internal/ui/keymap"
+	"github.com/stiffis/sidraCLI/internal/event"
+	"github.com/stiffis/sidraCLI/internal/intent"
+	"github.com/stiffis/sidraCLI/internal/music"
+	"github.com/stiffis/sidraCLI/internal/tui/comp"
+	"github.com/stiffis/sidraCLI/internal/tui/comp/comptest"
+	"github.com/stiffis/sidraCLI/internal/tui/comp/tracklist/pane/panetest"
+	"github.com/stiffis/sidraCLI/internal/ui/image"
+	"github.com/stiffis/sidraCLI/internal/ui/keymap"
 )
 
 func items(n int) []music.Item {

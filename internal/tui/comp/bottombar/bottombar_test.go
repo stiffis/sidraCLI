@@ -7,12 +7,12 @@ import (
 
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/stiffis/lazycider/internal/caps"
-	fakeclock "github.com/stiffis/lazycider/internal/clock"
-	"github.com/stiffis/lazycider/internal/event"
-	"github.com/stiffis/lazycider/internal/music"
-	"github.com/stiffis/lazycider/internal/tui/comp"
-	"github.com/stiffis/lazycider/internal/tui/comp/comptest"
+	"github.com/stiffis/sidraCLI/internal/caps"
+	fakeclock "github.com/stiffis/sidraCLI/internal/clock"
+	"github.com/stiffis/sidraCLI/internal/event"
+	"github.com/stiffis/sidraCLI/internal/music"
+	"github.com/stiffis/sidraCLI/internal/tui/comp"
+	"github.com/stiffis/sidraCLI/internal/tui/comp/comptest"
 )
 
 var epoch = time.Unix(1_700_000_000, 0)

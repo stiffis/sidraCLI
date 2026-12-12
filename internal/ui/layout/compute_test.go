@@ -3,7 +3,7 @@ package layout
 import (
 	"testing"
 
-	"github.com/stiffis/lazycider/internal/ui/theme"
+	"github.com/stiffis/sidraCLI/internal/ui/theme"
 )
 
 type tableRow struct {

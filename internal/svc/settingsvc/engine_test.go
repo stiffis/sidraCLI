@@ -13,21 +13,21 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/stiffis/lazycider/internal/backend"
-	"github.com/stiffis/lazycider/internal/backend/cider"
-	"github.com/stiffis/lazycider/internal/caps"
-	"github.com/stiffis/lazycider/internal/config"
-	"github.com/stiffis/lazycider/internal/event"
-	"github.com/stiffis/lazycider/internal/music"
-	"github.com/stiffis/lazycider/internal/secret"
-	"github.com/stiffis/lazycider/internal/svc"
+	"github.com/stiffis/sidraCLI/internal/backend"
+	"github.com/stiffis/sidraCLI/internal/backend/cider"
+	"github.com/stiffis/sidraCLI/internal/caps"
+	"github.com/stiffis/sidraCLI/internal/config"
+	"github.com/stiffis/sidraCLI/internal/event"
+	"github.com/stiffis/sidraCLI/internal/music"
+	"github.com/stiffis/sidraCLI/internal/secret"
+	"github.com/stiffis/sidraCLI/internal/svc"
 )
 
 const sentinel = "SENTINEL-settingsvc-0b7e"
 
 func configDir(t *testing.T) string {
 	t.Helper()
-	dir := filepath.Join(t.TempDir(), "lazycider")
+	dir := filepath.Join(t.TempDir(), "sidraCLI")
 	if err := os.Mkdir(dir, 0o700); err != nil {
 		t.Fatal(err)
 	}
@@ -76,6 +76,9 @@ func (ts *tokenServer) seen() []string {
 
 func engine(t *testing.T, dir string, getenv func(string) string, secrets *secret.Store, ds ...backend.Descriptor) *Engine {
 	t.Helper()
+	if getenv == nil && len(ds) == 1 {
+		getenv = envOf(map[string]string{"SIDRACLI_BACKEND": ds[0].Kind})
+	}
 	st := config.OpenStore(filepath.Dir(dir), getenv)
 	return NewEngine(Deps{Ctx: context.Background(), Store: st, Eff: st.Load(), Secrets: secrets, Backends: ds})
 }

@@ -3,8 +3,8 @@ package playback
 import (
 	"time"
 
-	"github.com/stiffis/lazycider/internal/event"
-	"github.com/stiffis/lazycider/internal/music"
+	"github.com/stiffis/sidraCLI/internal/event"
+	"github.com/stiffis/sidraCLI/internal/music"
 )
 
 const failuresShown = 2

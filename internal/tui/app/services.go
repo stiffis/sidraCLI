@@ -1,8 +1,8 @@
 package app
 
 import (
-	"github.com/stiffis/lazycider/internal/event"
-	"github.com/stiffis/lazycider/internal/svc"
+	"github.com/stiffis/sidraCLI/internal/event"
+	"github.com/stiffis/sidraCLI/internal/svc"
 )
 
 func (a *App) onService(m svc.Addressed) {

@@ -7,15 +7,15 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stiffis/lazycider/internal/backend/fake"
-	"github.com/stiffis/lazycider/internal/event"
-	"github.com/stiffis/lazycider/internal/i18n"
-	"github.com/stiffis/lazycider/internal/intent"
-	"github.com/stiffis/lazycider/internal/music"
-	"github.com/stiffis/lazycider/internal/persist"
-	"github.com/stiffis/lazycider/internal/tui/comp/tracklist"
-	"github.com/stiffis/lazycider/internal/ui/keymap"
-	"github.com/stiffis/lazycider/internal/ui/layout"
+	"github.com/stiffis/sidraCLI/internal/backend/fake"
+	"github.com/stiffis/sidraCLI/internal/event"
+	"github.com/stiffis/sidraCLI/internal/i18n"
+	"github.com/stiffis/sidraCLI/internal/intent"
+	"github.com/stiffis/sidraCLI/internal/music"
+	"github.com/stiffis/sidraCLI/internal/persist"
+	"github.com/stiffis/sidraCLI/internal/tui/comp/tracklist"
+	"github.com/stiffis/sidraCLI/internal/ui/keymap"
+	"github.com/stiffis/sidraCLI/internal/ui/layout"
 )
 
 func openList(t *testing.T, r *rig, id string, n int) *tracklist.Model {

@@ -132,7 +132,7 @@ func PathByName(name string) (Path, bool) {
 }
 
 const (
-	DirName    = "lazycider"
+	DirName    = "sidraCLI"
 	FileName   = "config.json"
 	MaxBytes   = 64 << 10
 	SecretsDir = "secrets"

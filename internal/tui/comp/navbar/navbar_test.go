@@ -6,11 +6,11 @@ import (
 
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/stiffis/lazycider/internal/event"
-	"github.com/stiffis/lazycider/internal/intent"
-	"github.com/stiffis/lazycider/internal/tui/comp"
-	"github.com/stiffis/lazycider/internal/tui/comp/comptest"
-	"github.com/stiffis/lazycider/internal/ui/theme"
+	"github.com/stiffis/sidraCLI/internal/event"
+	"github.com/stiffis/sidraCLI/internal/intent"
+	"github.com/stiffis/sidraCLI/internal/tui/comp"
+	"github.com/stiffis/sidraCLI/internal/tui/comp/comptest"
+	"github.com/stiffis/sidraCLI/internal/ui/theme"
 )
 
 func TestNavbarComptest(t *testing.T) {

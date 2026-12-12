@@ -7,11 +7,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/stiffis/lazycider/internal/backend"
-	"github.com/stiffis/lazycider/internal/caps"
-	"github.com/stiffis/lazycider/internal/clock"
-	"github.com/stiffis/lazycider/internal/music"
-	"github.com/stiffis/lazycider/internal/text"
+	"github.com/stiffis/sidraCLI/internal/backend"
+	"github.com/stiffis/sidraCLI/internal/caps"
+	"github.com/stiffis/sidraCLI/internal/clock"
+	"github.com/stiffis/sidraCLI/internal/music"
+	"github.com/stiffis/sidraCLI/internal/text"
 )
 
 type Query struct {

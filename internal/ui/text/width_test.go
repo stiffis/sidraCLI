@@ -8,8 +8,8 @@ import (
 	"github.com/muesli/termenv"
 	"github.com/rivo/uniseg"
 
-	core "github.com/stiffis/lazycider/internal/text"
-	"github.com/stiffis/lazycider/internal/ui/theme"
+	core "github.com/stiffis/sidraCLI/internal/text"
+	"github.com/stiffis/sidraCLI/internal/ui/theme"
 )
 
 func clusters(s string) []string {

@@ -3,8 +3,8 @@ package catalog
 import (
 	"context"
 
-	"github.com/stiffis/lazycider/internal/backend"
-	"github.com/stiffis/lazycider/internal/clock"
+	"github.com/stiffis/sidraCLI/internal/backend"
+	"github.com/stiffis/sidraCLI/internal/clock"
 )
 
 type Deps struct {

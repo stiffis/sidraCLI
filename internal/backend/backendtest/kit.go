@@ -4,8 +4,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stiffis/lazycider/internal/backend"
-	"github.com/stiffis/lazycider/internal/music"
+	"github.com/stiffis/sidraCLI/internal/backend"
+	"github.com/stiffis/sidraCLI/internal/music"
 )
 
 type Failure = backend.ErrKind

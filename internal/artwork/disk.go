@@ -15,9 +15,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/stiffis/lazycider/internal/backend"
-	"github.com/stiffis/lazycider/internal/music"
-	"github.com/stiffis/lazycider/internal/safefile"
+	"github.com/stiffis/sidraCLI/internal/backend"
+	"github.com/stiffis/sidraCLI/internal/music"
+	"github.com/stiffis/sidraCLI/internal/safefile"
 )
 
 const (
@@ -38,7 +38,7 @@ func (s *Store) openDisk() (*safefile.Dir, error) {
 	if err != nil {
 		return nil, err
 	}
-	app, err := safefile.OpenDir(base, "lazycider")
+	app, err := safefile.OpenDir(base, "sidraCLI")
 	if err != nil {
 		return nil, err
 	}

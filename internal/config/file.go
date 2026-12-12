@@ -8,8 +8,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/stiffis/lazycider/internal/i18n"
-	"github.com/stiffis/lazycider/internal/text"
+	"github.com/stiffis/sidraCLI/internal/i18n"
+	"github.com/stiffis/sidraCLI/internal/text"
 )
 
 type Layer map[Path]string

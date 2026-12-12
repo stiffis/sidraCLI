@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stiffis/lazycider/internal/secret"
+	"github.com/stiffis/sidraCLI/internal/secret"
 )
 
 type roundTripFunc func(*http.Request) (*http.Response, error)
@@ -243,14 +243,14 @@ func TestStatusError(t *testing.T) {
 
 func TestUserAgent(t *testing.T) {
 	for in, want := range map[string]string{
-		"v1.2.3":     "lazycider/v1.2.3 (+https://github.com/stiffis/lazycider)",
-		"bad\r\nX:1": "lazycider/dev (+https://github.com/stiffis/lazycider)",
+		"v1.2.3":     "sidraCLI/v1.2.3 (+https://github.com/stiffis/sidraCLI)",
+		"bad\r\nX:1": "sidraCLI/dev (+https://github.com/stiffis/sidraCLI)",
 	} {
 		if got := UserAgent(in); got != want {
 			t.Errorf("UserAgent(%q) = %q", in, got)
 		}
 	}
-	if got := UserAgent(""); !strings.HasPrefix(got, "lazycider/") || strings.ContainsAny(got, "\r\n") {
+	if got := UserAgent(""); !strings.HasPrefix(got, "sidraCLI/") || strings.ContainsAny(got, "\r\n") {
 		t.Fatalf("UserAgent() = %q", got)
 	}
 }

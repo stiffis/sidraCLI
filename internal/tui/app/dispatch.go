@@ -3,15 +3,15 @@ package app
 import (
 	"time"
 
-	"github.com/stiffis/lazycider/internal/event"
-	"github.com/stiffis/lazycider/internal/intent"
-	"github.com/stiffis/lazycider/internal/music"
-	"github.com/stiffis/lazycider/internal/svc"
-	"github.com/stiffis/lazycider/internal/svc/artsvc"
-	"github.com/stiffis/lazycider/internal/svc/playback"
-	"github.com/stiffis/lazycider/internal/text"
-	"github.com/stiffis/lazycider/internal/tui/comp"
-	"github.com/stiffis/lazycider/internal/ui/layout"
+	"github.com/stiffis/sidraCLI/internal/event"
+	"github.com/stiffis/sidraCLI/internal/intent"
+	"github.com/stiffis/sidraCLI/internal/music"
+	"github.com/stiffis/sidraCLI/internal/svc"
+	"github.com/stiffis/sidraCLI/internal/svc/artsvc"
+	"github.com/stiffis/sidraCLI/internal/svc/playback"
+	"github.com/stiffis/sidraCLI/internal/text"
+	"github.com/stiffis/sidraCLI/internal/tui/comp"
+	"github.com/stiffis/sidraCLI/internal/ui/layout"
 )
 
 func (a *App) dispatch(in intent.Intent) {

@@ -6,7 +6,7 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/stiffis/lazycider/internal/text"
+	"github.com/stiffis/sidraCLI/internal/text"
 )
 
 const (

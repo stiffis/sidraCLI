@@ -7,8 +7,8 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/stiffis/lazycider/internal/caps"
-	"github.com/stiffis/lazycider/internal/i18n"
+	"github.com/stiffis/sidraCLI/internal/caps"
+	"github.com/stiffis/sidraCLI/internal/i18n"
 )
 
 type vimCase struct {

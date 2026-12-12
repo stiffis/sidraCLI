@@ -4,10 +4,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/stiffis/lazycider/internal/i18n"
-	"github.com/stiffis/lazycider/internal/tui/comp"
-	"github.com/stiffis/lazycider/internal/ui/keymap"
-	"github.com/stiffis/lazycider/internal/ui/text"
+	"github.com/stiffis/sidraCLI/internal/i18n"
+	"github.com/stiffis/sidraCLI/internal/tui/comp"
+	"github.com/stiffis/sidraCLI/internal/ui/keymap"
+	"github.com/stiffis/sidraCLI/internal/ui/text"
 )
 
 func TestFitKeysDropsWholeKeysAndShowsLessThan(t *testing.T) {

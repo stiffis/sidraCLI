@@ -11,7 +11,7 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/stiffis/lazycider/internal/safefile"
+	"github.com/stiffis/sidraCLI/internal/safefile"
 )
 
 func peerUID(conn net.Conn) (uint32, error) {

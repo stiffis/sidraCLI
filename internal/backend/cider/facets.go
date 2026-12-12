@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/stiffis/lazycider/internal/backend"
-	"github.com/stiffis/lazycider/internal/music"
+	"github.com/stiffis/sidraCLI/internal/backend"
+	"github.com/stiffis/sidraCLI/internal/music"
 )
 
 func secondsToDuration(s float64) time.Duration {

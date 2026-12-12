@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/stiffis/lazycider/internal/backend"
+	"github.com/stiffis/sidraCLI/internal/backend"
 )
 
 const (

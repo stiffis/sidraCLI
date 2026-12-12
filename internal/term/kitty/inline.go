@@ -28,7 +28,7 @@ var diacritics = []rune{
 }
 
 func InlineSupported() bool {
-	return IsKitty() && os.Getenv("LAZYCIDER_ARTWORK") != "blocks"
+	return IsKitty() && os.Getenv("SIDRACLI_ARTWORK") != "blocks"
 }
 
 func ValidID(id int) bool { return id >= IDBase && id < IDLimit }

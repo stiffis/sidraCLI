@@ -6,8 +6,8 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/stiffis/lazycider/internal/backend/cider"
-	"github.com/stiffis/lazycider/internal/tui"
+	"github.com/stiffis/sidraCLI/internal/backend/cider"
+	"github.com/stiffis/sidraCLI/internal/tui"
 )
 
 func TestSECFS02_StartupStatusShowsTheClientWarning(t *testing.T) {

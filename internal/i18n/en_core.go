@@ -12,7 +12,7 @@ func enCore() []Entry {
 		CoreStateReplace & areaMask:       {Other: "state.json was rejected ({1}). Replace it? y/N"},
 		CoreStateNewer & areaMask:         {Other: "state.json is from a newer version; not saving this session"},
 		CoreStateSaveFailed & areaMask:    {Other: "could not save state.json: {1}"},
-		CoreSaveLocked & areaMask:         {Other: "another lazycider instance is saving; will retry"},
+		CoreSaveLocked & areaMask:         {Other: "another sidraCLI instance is saving; will retry"},
 		CoreStateUnavailable & areaMask:   {Other: "Cannot save this session ({1})"},
 	}
 }

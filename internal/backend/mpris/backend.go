@@ -14,9 +14,9 @@ import (
 
 	"github.com/godbus/dbus/v5"
 
-	"github.com/stiffis/lazycider/internal/backend"
-	"github.com/stiffis/lazycider/internal/caps"
-	"github.com/stiffis/lazycider/internal/clock"
+	"github.com/stiffis/sidraCLI/internal/backend"
+	"github.com/stiffis/sidraCLI/internal/caps"
+	"github.com/stiffis/sidraCLI/internal/clock"
 )
 
 const (

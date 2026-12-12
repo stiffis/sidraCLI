@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/stiffis/lazycider/internal/secret"
+	"github.com/stiffis/sidraCLI/internal/secret"
 )
 
 var (

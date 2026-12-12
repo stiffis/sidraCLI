@@ -17,21 +17,21 @@ import (
 	"github.com/charmbracelet/x/ansi"
 	"github.com/godbus/dbus/v5"
 
-	"github.com/stiffis/lazycider/internal/artwork"
-	bk "github.com/stiffis/lazycider/internal/backend"
-	"github.com/stiffis/lazycider/internal/backend/mpd"
-	"github.com/stiffis/lazycider/internal/backend/mpris"
-	"github.com/stiffis/lazycider/internal/caps"
-	"github.com/stiffis/lazycider/internal/clock"
-	"github.com/stiffis/lazycider/internal/config"
-	"github.com/stiffis/lazycider/internal/lyrics"
-	lyricsall "github.com/stiffis/lazycider/internal/lyrics/all"
-	"github.com/stiffis/lazycider/internal/lyrics/lrclib"
-	"github.com/stiffis/lazycider/internal/lyrics/ovh"
-	"github.com/stiffis/lazycider/internal/persist"
-	"github.com/stiffis/lazycider/internal/tui"
-	"github.com/stiffis/lazycider/internal/tui/app"
-	"github.com/stiffis/lazycider/internal/ui/image"
+	"github.com/stiffis/sidraCLI/internal/artwork"
+	bk "github.com/stiffis/sidraCLI/internal/backend"
+	"github.com/stiffis/sidraCLI/internal/backend/mpd"
+	"github.com/stiffis/sidraCLI/internal/backend/mpris"
+	"github.com/stiffis/sidraCLI/internal/caps"
+	"github.com/stiffis/sidraCLI/internal/clock"
+	"github.com/stiffis/sidraCLI/internal/config"
+	"github.com/stiffis/sidraCLI/internal/lyrics"
+	lyricsall "github.com/stiffis/sidraCLI/internal/lyrics/all"
+	"github.com/stiffis/sidraCLI/internal/lyrics/lrclib"
+	"github.com/stiffis/sidraCLI/internal/lyrics/ovh"
+	"github.com/stiffis/sidraCLI/internal/persist"
+	"github.com/stiffis/sidraCLI/internal/tui"
+	"github.com/stiffis/sidraCLI/internal/tui/app"
+	"github.com/stiffis/sidraCLI/internal/ui/image"
 )
 
 type unwatched struct{ bk.Backend }
@@ -397,7 +397,7 @@ func (hostileBusPlayer) metadata() map[string]dbus.Variant {
 		fmt.Fprintf(&asText, "[00:%02d.00]line %d HX-mpris-LYRIC%s\n", 36+i*2, i, hostileFixture)
 	}
 	return map[string]dbus.Variant{
-		"mpris:trackid": dbus.MakeVariant(dbus.ObjectPath("/org/lazycider/hx/track0")),
+		"mpris:trackid": dbus.MakeVariant(dbus.ObjectPath("/org/sidraCLI/hx/track0")),
 		"xesam:title":   dbus.MakeVariant(hostileString("mpris-title", "")),
 		"xesam:artist":  dbus.MakeVariant([]string{hostileString("mpris-artist", ""), hostileString("mpris-feat", "")}),
 		"xesam:album":   dbus.MakeVariant(hostileString("mpris-album", "")),
@@ -422,7 +422,7 @@ func (hostileBusPlayer) PlayPause() *dbus.Error { return nil }
 
 func privateBus(t *testing.T) *dbus.Conn {
 	t.Helper()
-	if os.Getenv("LAZYCIDER_TEST_PRIVATE_BUS") != "1" {
+	if os.Getenv("SIDRACLI_TEST_PRIVATE_BUS") != "1" {
 		t.Skip("requires dbus-run-session")
 	}
 	conn, err := dbus.SessionBusPrivate()
@@ -452,7 +452,7 @@ func privateBus(t *testing.T) *dbus.Conn {
 
 func TestHostileTERM02_MPRISFramesNeverReachTheTerminal(t *testing.T) {
 	bus := privateBus(t)
-	const name = "org.mpris.MediaPlayer2.lazycider_hostile"
+	const name = "org.mpris.MediaPlayer2.sidraCLI_hostile"
 	reply, err := bus.RequestName(name, dbus.NameFlagDoNotQueue)
 	if err != nil || reply != dbus.RequestNameReplyPrimaryOwner {
 		t.Fatal(reply, err)
@@ -465,7 +465,7 @@ func TestHostileTERM02_MPRISFramesNeverReachTheTerminal(t *testing.T) {
 	}
 	scanFrames(t, "mpris", func(t *testing.T) *session {
 		guardNetwork(t, nil)
-		b, err := mpris.Descriptor().Open(t.Context(), map[string]string{"player": "lazycider_hostile"}, bk.Env{})
+		b, err := mpris.Descriptor().Open(t.Context(), map[string]string{"player": "sidraCLI_hostile"}, bk.Env{})
 		if err != nil {
 			t.Fatal(err)
 		}

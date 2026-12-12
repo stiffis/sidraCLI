@@ -6,7 +6,7 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	uitext "github.com/stiffis/lazycider/internal/ui/text"
+	uitext "github.com/stiffis/sidraCLI/internal/ui/text"
 )
 
 func key(t tea.KeyType) tea.KeyMsg { return tea.KeyMsg{Type: t} }

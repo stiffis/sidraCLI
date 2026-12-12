@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stiffis/lazycider/internal/artwork"
-	"github.com/stiffis/lazycider/internal/term/probe"
+	"github.com/stiffis/sidraCLI/internal/artwork"
+	"github.com/stiffis/sidraCLI/internal/term/probe"
 )
 
 func testImage(t *testing.T) *artwork.Image {

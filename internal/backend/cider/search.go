@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/stiffis/lazycider/internal/backend"
+	"github.com/stiffis/sidraCLI/internal/backend"
 )
 
 func (c *Client) SearchAll(ctx context.Context, query string, limit int) (map[string][]searchHit, error) {

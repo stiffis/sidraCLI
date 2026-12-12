@@ -1,8 +1,8 @@
 package backend
 
 import (
-	"github.com/stiffis/lazycider/internal/caps"
-	"github.com/stiffis/lazycider/internal/music"
+	"github.com/stiffis/sidraCLI/internal/caps"
+	"github.com/stiffis/sidraCLI/internal/music"
 )
 
 type Info struct {

@@ -5,9 +5,9 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/stiffis/lazycider/internal/backend"
-	"github.com/stiffis/lazycider/internal/httpx"
-	"github.com/stiffis/lazycider/internal/secret"
+	"github.com/stiffis/sidraCLI/internal/backend"
+	"github.com/stiffis/sidraCLI/internal/httpx"
+	"github.com/stiffis/sidraCLI/internal/secret"
 )
 
 const (

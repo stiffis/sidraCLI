@@ -6,7 +6,7 @@ import (
 	"github.com/charmbracelet/x/ansi"
 	"github.com/muesli/termenv"
 
-	"github.com/stiffis/lazycider/internal/ui/theme"
+	"github.com/stiffis/sidraCLI/internal/ui/theme"
 )
 
 func TestRowIsExactWidth(t *testing.T) {

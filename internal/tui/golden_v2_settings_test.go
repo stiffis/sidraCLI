@@ -10,25 +10,25 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 
-	"github.com/stiffis/lazycider/internal/artwork"
-	be "github.com/stiffis/lazycider/internal/backend"
-	"github.com/stiffis/lazycider/internal/backend/cider"
-	"github.com/stiffis/lazycider/internal/clock"
-	"github.com/stiffis/lazycider/internal/config"
-	"github.com/stiffis/lazycider/internal/event"
-	"github.com/stiffis/lazycider/internal/i18n"
-	"github.com/stiffis/lazycider/internal/lyrics"
-	lyricsall "github.com/stiffis/lazycider/internal/lyrics/all"
-	"github.com/stiffis/lazycider/internal/persist"
-	"github.com/stiffis/lazycider/internal/secret"
-	"github.com/stiffis/lazycider/internal/term/probe"
-	"github.com/stiffis/lazycider/internal/tui"
-	"github.com/stiffis/lazycider/internal/tui/app"
-	"github.com/stiffis/lazycider/internal/tui/comp"
-	"github.com/stiffis/lazycider/internal/tui/comp/settings"
-	"github.com/stiffis/lazycider/internal/ui/image"
-	"github.com/stiffis/lazycider/internal/ui/keymap"
-	"github.com/stiffis/lazycider/internal/ui/theme"
+	"github.com/stiffis/sidraCLI/internal/artwork"
+	be "github.com/stiffis/sidraCLI/internal/backend"
+	"github.com/stiffis/sidraCLI/internal/backend/cider"
+	"github.com/stiffis/sidraCLI/internal/clock"
+	"github.com/stiffis/sidraCLI/internal/config"
+	"github.com/stiffis/sidraCLI/internal/event"
+	"github.com/stiffis/sidraCLI/internal/i18n"
+	"github.com/stiffis/sidraCLI/internal/lyrics"
+	lyricsall "github.com/stiffis/sidraCLI/internal/lyrics/all"
+	"github.com/stiffis/sidraCLI/internal/persist"
+	"github.com/stiffis/sidraCLI/internal/secret"
+	"github.com/stiffis/sidraCLI/internal/term/probe"
+	"github.com/stiffis/sidraCLI/internal/tui"
+	"github.com/stiffis/sidraCLI/internal/tui/app"
+	"github.com/stiffis/sidraCLI/internal/tui/comp"
+	"github.com/stiffis/sidraCLI/internal/tui/comp/settings"
+	"github.com/stiffis/sidraCLI/internal/ui/image"
+	"github.com/stiffis/sidraCLI/internal/ui/keymap"
+	"github.com/stiffis/sidraCLI/internal/ui/theme"
 )
 
 type settingsCase struct {
@@ -38,8 +38,8 @@ type settingsCase struct {
 
 var settingsCases = []settingsCase{
 	{"settings", nil},
-	{"settings_es", [][2]string{{"LAZYCIDER_LANG", "es"}}},
-	{"settings_startup_light", [][2]string{{"LAZYCIDER_THEME", "light"}, {"LAZYCIDER_THEME_FAMILY", "gruvbox"}}},
+	{"settings_es", [][2]string{{"SIDRACLI_LANG", "es"}}},
+	{"settings_startup_light", [][2]string{{"SIDRACLI_THEME", "light"}, {"SIDRACLI_THEME_FAMILY", "gruvbox"}}},
 }
 
 func settingsModel(c *cider.Client) tea.Model {
@@ -52,6 +52,7 @@ func settingsModel(c *cider.Client) tea.Model {
 	}
 	store := config.OpenStore(filepath.Dir(dir), os.Getenv)
 	eff := store.Load()
+	eff.Backend.Kind = "cider"
 	state, err := persist.Open()
 	if err != nil {
 		state = nil
@@ -103,6 +104,7 @@ func startupSettings(t *testing.T, c settingsCase) settingsPage {
 		t.Fatal(err)
 	}
 	eff := config.OpenStore(filepath.Dir(dir), os.Getenv).Load()
+	eff.Backend.Kind = "cider"
 	secrets := secret.Load(secret.Options{Dir: dir, Getenv: os.Getenv})
 	spec := theme.Spec{Mode: uint8(eff.Theme.Mode), Family: uint8(eff.Theme.Family), Background: uint8(eff.Theme.Background), Probe: probe.FromEnv(os.Getenv)}
 	env := &comp.Env{
@@ -237,6 +239,7 @@ func TestSECFS20_SentinelInNoFileOrError(t *testing.T) {
 		t.Fatal(err)
 	}
 	eff := config.OpenStore(filepath.Dir(dir), os.Getenv).Load()
+	eff.Backend.Kind = "cider"
 	if strings.Contains(fmt.Sprintf("%+v %#v", eff, eff), sentinelToken) {
 		t.Fatal("the effective config carries the token")
 	}

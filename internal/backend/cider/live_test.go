@@ -9,13 +9,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stiffis/lazycider/internal/artwork"
+	"github.com/stiffis/sidraCLI/internal/artwork"
 )
 
 func liveClient(t *testing.T) *Client {
 	t.Helper()
-	if os.Getenv("LAZYCIDER_LIVE_TEST") != "1" {
-		t.Skip("set LAZYCIDER_LIVE_TEST=1 to test a running Cider")
+	if os.Getenv("SIDRACLI_LIVE_TEST") != "1" {
+		t.Skip("set SIDRACLI_LIVE_TEST=1 to test a running Cider")
 	}
 	useLiveEnvironment(t)
 	return NewFromEnv()
@@ -118,8 +118,8 @@ func TestLiveReadAPI(t *testing.T) {
 
 func TestLiveReversibleControls(t *testing.T) {
 	c := liveClient(t)
-	if os.Getenv("LAZYCIDER_LIVE_CONTROLS") != "1" {
-		t.Skip("set LAZYCIDER_LIVE_CONTROLS=1 to exercise reversible controls")
+	if os.Getenv("SIDRACLI_LIVE_CONTROLS") != "1" {
+		t.Skip("set SIDRACLI_LIVE_CONTROLS=1 to exercise reversible controls")
 	}
 	originalVolumeBody, _, err := c.doGET("/api/v1/playback/volume")
 	if err != nil {

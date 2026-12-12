@@ -7,9 +7,9 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/stiffis/lazycider/internal/lyrics"
-	"github.com/stiffis/lazycider/internal/music"
-	"github.com/stiffis/lazycider/internal/text"
+	"github.com/stiffis/sidraCLI/internal/lyrics"
+	"github.com/stiffis/sidraCLI/internal/music"
+	"github.com/stiffis/sidraCLI/internal/text"
 )
 
 type Outcome uint8

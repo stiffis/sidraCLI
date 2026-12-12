@@ -7,7 +7,7 @@ func detect(cfg string, getenv func(string) string) string {
 		return normalize(cfg)
 	}
 	if getenv != nil {
-		for _, v := range [...]string{"LAZYCIDER_LANG", "LC_ALL", "LC_MESSAGES", "LANG"} {
+		for _, v := range [...]string{"SIDRACLI_LANG", "LC_ALL", "LC_MESSAGES", "LANG"} {
 			if s := strings.TrimSpace(getenv(v)); s != "" {
 				return normalize(s)
 			}

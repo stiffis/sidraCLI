@@ -27,10 +27,12 @@ const (
 	BackendTokenUnsafe
 	BackendTokenWithheld
 	BackendWarning
+	BackendSidra
 )
 
 func backendNames() []string {
 	return []string{
+		BackendSidra & areaMask:               "backend.sidra",
 		BackendWarning & areaMask:             "backend.warning",
 		BackendCider & areaMask:               "backend.cider",
 		BackendMPD & areaMask:                 "backend.mpd",

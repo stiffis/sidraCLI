@@ -8,7 +8,7 @@ import (
 
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/stiffis/lazycider/internal/term/probe"
+	"github.com/stiffis/sidraCLI/internal/term/probe"
 )
 
 func frameText(fs []Frame) string {

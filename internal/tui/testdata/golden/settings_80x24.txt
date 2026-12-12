@@ -2,13 +2,13 @@
  Settings                                         config.json · not created yet 
 ────────────────────────────────────────────────────────────────────────────────
 █▾ Appearance                                                                   
-     Theme mode ................  system                   [env LAZYCIDER_THEME]
+     Theme mode ................  system                    [env SIDRACLI_THEME]
      Palette family ............  terminal           inherits terminal colours  
      Background ................  terminal                                      
-     Artwork ...................  blocks                 [env LAZYCIDER_ARTWORK]
+     Artwork ...................  blocks                  [env SIDRACLI_ARTWORK]
      Artwork cache (MB) ........  64                                            
  ▾ Language                                                                     
-     Language ..................  en                        [env LAZYCIDER_LANG]
+     Language ..................  en                         [env SIDRACLI_LANG]
  ▾ Playback source                                                              
      Backend ...................  Cider                                         
  ▾ Cider connection                                                             
@@ -27,13 +27,13 @@
  Settings                                         config.json · not created yet 
 ────────────────────────────────────────────────────────────────────────────────
  ▾ Appearance                                                                   
-     Theme mode ................  system                   [env LAZYCIDER_THEME]
+     Theme mode ................  system                    [env SIDRACLI_THEME]
      Palette family ............  terminal           inherits terminal colours  
      Background ................  terminal                                      
-     Artwork ...................  blocks                 [env LAZYCIDER_ARTWORK]
+     Artwork ...................  blocks                  [env SIDRACLI_ARTWORK]
      Artwork cache (MB) ........  64                                            
  ▾ Language                                                                     
-     Language ..................  en                        [env LAZYCIDER_LANG]
+     Language ..................  en                         [env SIDRACLI_LANG]
  ▾ Playback source                                                              
      Backend ...................  Cider                                         
 █▾ Cider connection                                                             
@@ -52,13 +52,13 @@
  Settings                                         config.json · not created yet 
 ────────────────────────────────────────────────────────────────────────────────
  ▾ Appearance                                                                   
-     Theme mode ................  system                   [env LAZYCIDER_THEME]
+     Theme mode ................  system                    [env SIDRACLI_THEME]
      Palette family ............  terminal           inherits terminal colours  
      Background ................  terminal                                      
-     Artwork ...................  blocks                 [env LAZYCIDER_ARTWORK]
+     Artwork ...................  blocks                  [env SIDRACLI_ARTWORK]
      Artwork cache (MB) ........  64                                            
  ▾ Language                                                                     
-     Language ..................  en                        [env LAZYCIDER_LANG]
+     Language ..................  en                         [env SIDRACLI_LANG]
  ▾ Playback source                                                              
      Backend ...................  Cider                                         
  ▾ Cider connection                                                             

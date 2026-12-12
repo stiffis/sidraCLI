@@ -3,9 +3,9 @@ package all
 import (
 	"time"
 
-	"github.com/stiffis/lazycider/internal/lyrics"
-	"github.com/stiffis/lazycider/internal/lyrics/lrclib"
-	"github.com/stiffis/lazycider/internal/lyrics/ovh"
+	"github.com/stiffis/sidraCLI/internal/lyrics"
+	"github.com/stiffis/sidraCLI/internal/lyrics/lrclib"
+	"github.com/stiffis/sidraCLI/internal/lyrics/ovh"
 )
 
 func Providers() []lyrics.Descriptor {

@@ -1,6 +1,6 @@
 package event
 
-import "github.com/stiffis/lazycider/internal/intent"
+import "github.com/stiffis/sidraCLI/internal/intent"
 
 const (
 	KindRouteChanged Kind = baseInput + iota

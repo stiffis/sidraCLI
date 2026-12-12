@@ -2,13 +2,13 @@
  Ajustes                                                                                    config.json · aún no creado 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 █▾ Apariencia                                                                                                           
-     Modo del tema .............  system                                                           [env LAZYCIDER_THEME]
+     Modo del tema .............  system                                                            [env SIDRACLI_THEME]
      Familia de paleta .........  terminal           hereda los colores de la terminal                                  
      Fondo .....................  terminal                                                                              
-     Carátulas .................  blocks                                                         [env LAZYCIDER_ARTWORK]
+     Carátulas .................  blocks                                                          [env SIDRACLI_ARTWORK]
      Caché de carátulas (MB) ...  64                                                                                    
  ▾ Idioma                                                                                                               
-     Idioma ....................  es                                                                [env LAZYCIDER_LANG]
+     Idioma ....................  es                                                                 [env SIDRACLI_LANG]
  ▾ Fuente de reproducción                                                                                               
      Backend ...................  Cider                                                                                 
  ▾ Conexión con Cider                                                                                                   
@@ -43,13 +43,13 @@
  Ajustes                                                                                    config.json · aún no creado 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  ▾ Apariencia                                                                                                           
-     Modo del tema .............  system                                                           [env LAZYCIDER_THEME]
+     Modo del tema .............  system                                                            [env SIDRACLI_THEME]
      Familia de paleta .........  terminal           hereda los colores de la terminal                                  
      Fondo .....................  terminal                                                                              
-     Carátulas .................  blocks                                                         [env LAZYCIDER_ARTWORK]
+     Carátulas .................  blocks                                                          [env SIDRACLI_ARTWORK]
      Caché de carátulas (MB) ...  64                                                                                    
  ▾ Idioma                                                                                                               
-     Idioma ....................  es                                                                [env LAZYCIDER_LANG]
+     Idioma ....................  es                                                                 [env SIDRACLI_LANG]
  ▾ Fuente de reproducción                                                                                               
      Backend ...................  Cider                                                                                 
 █▾ Conexión con Cider                                                                                                   
@@ -84,13 +84,13 @@
  Ajustes                                                                                    config.json · aún no creado 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  ▾ Apariencia                                                                                                           
-     Modo del tema .............  system                                                           [env LAZYCIDER_THEME]
+     Modo del tema .............  system                                                            [env SIDRACLI_THEME]
      Familia de paleta .........  terminal           hereda los colores de la terminal                                  
      Fondo .....................  terminal                                                                              
-     Carátulas .................  blocks                                                         [env LAZYCIDER_ARTWORK]
+     Carátulas .................  blocks                                                          [env SIDRACLI_ARTWORK]
      Caché de carátulas (MB) ...  64                                                                                    
  ▾ Idioma                                                                                                               
-     Idioma ....................  es                                                                [env LAZYCIDER_LANG]
+     Idioma ....................  es                                                                 [env SIDRACLI_LANG]
  ▾ Fuente de reproducción                                                                                               
      Backend ...................  Cider                                                                                 
  ▾ Conexión con Cider                                                                                                   

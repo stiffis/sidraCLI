@@ -7,11 +7,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/stiffis/lazycider/internal/backend"
-	"github.com/stiffis/lazycider/internal/backend/backendtest"
-	"github.com/stiffis/lazycider/internal/httpx"
-	"github.com/stiffis/lazycider/internal/music"
-	"github.com/stiffis/lazycider/internal/text"
+	"github.com/stiffis/sidraCLI/internal/backend"
+	"github.com/stiffis/sidraCLI/internal/backend/backendtest"
+	"github.com/stiffis/sidraCLI/internal/httpx"
+	"github.com/stiffis/sidraCLI/internal/music"
+	"github.com/stiffis/sidraCLI/internal/text"
 )
 
 func echoing(status int, body func(r *http.Request) string) *Client {

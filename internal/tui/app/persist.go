@@ -1,9 +1,9 @@
 package app
 
 import (
-	"github.com/stiffis/lazycider/internal/intent"
-	"github.com/stiffis/lazycider/internal/persist"
-	"github.com/stiffis/lazycider/internal/tui/comp"
+	"github.com/stiffis/sidraCLI/internal/intent"
+	"github.com/stiffis/sidraCLI/internal/persist"
+	"github.com/stiffis/sidraCLI/internal/tui/comp"
 )
 
 const (

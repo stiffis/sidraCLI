@@ -16,7 +16,7 @@ import (
 	"github.com/charmbracelet/lipgloss"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/stiffis/lazycider/internal/backend/cider"
+	"github.com/stiffis/sidraCLI/internal/backend/cider"
 )
 
 type interceptor struct {
@@ -84,7 +84,7 @@ func startIntercepted(tb testing.TB, setup func(*interceptor)) (*backend, *inter
 
 func statePath(tb testing.TB) string {
 	tb.Helper()
-	return filepath.Join(os.Getenv("XDG_CONFIG_HOME"), "lazycider", "state.json")
+	return filepath.Join(os.Getenv("XDG_CONFIG_HOME"), "sidraCLI", "state.json")
 }
 
 func writeState(tb testing.TB, doc string) []byte {

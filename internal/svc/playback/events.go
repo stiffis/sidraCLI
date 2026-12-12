@@ -1,8 +1,8 @@
 package playback
 
 import (
-	"github.com/stiffis/lazycider/internal/event"
-	"github.com/stiffis/lazycider/internal/music"
+	"github.com/stiffis/sidraCLI/internal/event"
+	"github.com/stiffis/sidraCLI/internal/music"
 )
 
 func (s *Service) apply(st music.Status, evs []event.Event) ([]event.Event, bool) {

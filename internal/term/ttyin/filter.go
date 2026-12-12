@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/stiffis/lazycider/internal/term/probe"
+	"github.com/stiffis/sidraCLI/internal/term/probe"
 )
 
 const (

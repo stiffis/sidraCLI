@@ -10,14 +10,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stiffis/lazycider/internal/artwork"
-	"github.com/stiffis/lazycider/internal/clock"
-	"github.com/stiffis/lazycider/internal/event"
-	"github.com/stiffis/lazycider/internal/intent"
-	"github.com/stiffis/lazycider/internal/music"
-	"github.com/stiffis/lazycider/internal/tui/comp"
-	"github.com/stiffis/lazycider/internal/tui/comp/comptest"
-	"github.com/stiffis/lazycider/internal/ui/image"
+	"github.com/stiffis/sidraCLI/internal/artwork"
+	"github.com/stiffis/sidraCLI/internal/clock"
+	"github.com/stiffis/sidraCLI/internal/event"
+	"github.com/stiffis/sidraCLI/internal/intent"
+	"github.com/stiffis/sidraCLI/internal/music"
+	"github.com/stiffis/sidraCLI/internal/tui/comp"
+	"github.com/stiffis/sidraCLI/internal/tui/comp/comptest"
+	"github.com/stiffis/sidraCLI/internal/ui/image"
 )
 
 func testImage(t testing.TB) *artwork.Image {

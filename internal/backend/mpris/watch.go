@@ -7,7 +7,7 @@ import (
 
 	"github.com/godbus/dbus/v5"
 
-	"github.com/stiffis/lazycider/internal/music"
+	"github.com/stiffis/sidraCLI/internal/music"
 )
 
 // Retain only a dirty bit. Signal payloads never enter the UI mailbox.

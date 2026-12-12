@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stiffis/lazycider/internal/httpx"
-	"github.com/stiffis/lazycider/internal/i18n"
+	"github.com/stiffis/sidraCLI/internal/httpx"
+	"github.com/stiffis/sidraCLI/internal/i18n"
 )
 
 func envMap(kv map[string]string) func(string) string { return func(k string) string { return kv[k] } }
@@ -67,8 +67,8 @@ func TestConfigAbsentFileGivesDefaultsAndCreatesNothing(t *testing.T) {
 
 func TestConfigEnvBeatsFileAndInvalidEnvIsSkipped(t *testing.T) {
 	parent := parentWith(t, `{"version":1,"theme":{"mode":"dark","family":"gruvbox"},"polling":{"profile":"saver"}}`, 0o600)
-	_, e := open(t, parent, map[string]string{"LAZYCIDER_THEME": "light", "LAZYCIDER_POLLING": "turbo"})
-	if e.Theme.Mode != ModeLight || e.SourceOf(PathThemeMode) != SourceEnv || e.EnvName[PathThemeMode] != "LAZYCIDER_THEME" {
+	_, e := open(t, parent, map[string]string{"SIDRACLI_THEME": "light", "SIDRACLI_POLLING": "turbo"})
+	if e.Theme.Mode != ModeLight || e.SourceOf(PathThemeMode) != SourceEnv || e.EnvName[PathThemeMode] != "SIDRACLI_THEME" {
 		t.Fatalf("env did not win: %v %v", e.Theme.Mode, e.SourceOf(PathThemeMode))
 	}
 	if e.Theme.Family != FamilyGruvbox || e.SourceOf(PathThemeFamily) != SourceFile {

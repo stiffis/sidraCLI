@@ -3,9 +3,9 @@ package artsvc
 import (
 	"context"
 
-	"github.com/stiffis/lazycider/internal/artwork"
-	"github.com/stiffis/lazycider/internal/backend"
-	"github.com/stiffis/lazycider/internal/music"
+	"github.com/stiffis/sidraCLI/internal/artwork"
+	"github.com/stiffis/sidraCLI/internal/backend"
+	"github.com/stiffis/sidraCLI/internal/music"
 )
 
 type Deps struct {

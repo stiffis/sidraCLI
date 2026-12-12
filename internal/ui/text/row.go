@@ -1,6 +1,6 @@
 package text
 
-import "github.com/stiffis/lazycider/internal/ui/theme"
+import "github.com/stiffis/sidraCLI/internal/ui/theme"
 
 const sgrReset = "\x1b[0m"
 

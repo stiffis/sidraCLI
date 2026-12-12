@@ -6,11 +6,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stiffis/lazycider/internal/config"
-	"github.com/stiffis/lazycider/internal/i18n"
-	"github.com/stiffis/lazycider/internal/intent"
-	"github.com/stiffis/lazycider/internal/music"
-	"github.com/stiffis/lazycider/internal/ui/keymap"
+	"github.com/stiffis/sidraCLI/internal/config"
+	"github.com/stiffis/sidraCLI/internal/i18n"
+	"github.com/stiffis/sidraCLI/internal/intent"
+	"github.com/stiffis/sidraCLI/internal/music"
+	"github.com/stiffis/sidraCLI/internal/ui/keymap"
 )
 
 func exec(t *testing.T, line string, env Env) Result {
@@ -162,9 +162,9 @@ func TestSetQueryShowsTheCurrentValue(t *testing.T) {
 func TestEnvironmentOverridesAreReadOnly(t *testing.T) {
 	eff := config.Defaults()
 	eff.Origin = map[config.Path]config.Source{config.PathThemeMode: config.SourceEnv}
-	eff.EnvName = map[config.Path]string{config.PathThemeMode: "LAZYCIDER_THEME"}
+	eff.EnvName = map[config.Path]string{config.PathThemeMode: "SIDRACLI_THEME"}
 	r := exec(t, "set bg=dark", Env{Config: eff})
-	if !r.Failed() || r.Msg != i18n.InputMsgOptionEnv || len(r.Args) != 1 || r.Args[0] != "LAZYCIDER_THEME" {
+	if !r.Failed() || r.Msg != i18n.InputMsgOptionEnv || len(r.Args) != 1 || r.Args[0] != "SIDRACLI_THEME" {
 		t.Fatalf("env override was writable: %+v", r)
 	}
 	if r := exec(t, "set bg?", Env{Config: eff}); r.Failed() {

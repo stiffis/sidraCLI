@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stiffis/lazycider/internal/safefile"
+	"github.com/stiffis/sidraCLI/internal/safefile"
 )
 
 func TestStateSavesAreAtomicOrderedAndPrivate(t *testing.T) {

@@ -12,8 +12,8 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/muesli/termenv"
 
-	"github.com/stiffis/lazycider/internal/ui/image"
-	"github.com/stiffis/lazycider/internal/ui/theme"
+	"github.com/stiffis/sidraCLI/internal/ui/image"
+	"github.com/stiffis/sidraCLI/internal/ui/theme"
 )
 
 var benchV2 = v2Variant("", false, func() image.Renderer { return image.NewRenderer(image.ModeBlocks, image.Caps{}) })

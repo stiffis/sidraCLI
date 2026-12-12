@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/stiffis/lazycider/internal/lyrics"
-	"github.com/stiffis/lazycider/internal/lyrics/lyricstest"
-	"github.com/stiffis/lazycider/internal/music"
+	"github.com/stiffis/sidraCLI/internal/lyrics"
+	"github.com/stiffis/sidraCLI/internal/lyrics/lyricstest"
+	"github.com/stiffis/sidraCLI/internal/music"
 )
 
 type roundTrip func(*http.Request) (*http.Response, error)
@@ -40,7 +40,7 @@ func TestRequestPathEscapesArtistAndTitle(t *testing.T) {
 	if got.URL.String() != "https://api.lyrics.ovh/v1/Art%20ist/Song%2FOne" {
 		t.Fatalf("url %s", got.URL)
 	}
-	if got.Header.Get("apptoken") != "" || got.Header.Get("Authorization") != "" || !strings.HasPrefix(got.Header.Get("User-Agent"), "lazycider/") {
+	if got.Header.Get("apptoken") != "" || got.Header.Get("Authorization") != "" || !strings.HasPrefix(got.Header.Get("User-Agent"), "sidraCLI/") {
 		t.Fatalf("headers %v", got.Header)
 	}
 	if p.Synced() || !p.Applicable(query()) {

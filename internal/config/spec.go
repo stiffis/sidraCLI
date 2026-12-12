@@ -43,7 +43,7 @@ func SectionIDs() []string {
 	return []string{"appleMusic", "library", "pins", "appleMusicPlaylists", "playlists"}
 }
 
-func BackendKinds() []string { return []string{"cider", "mpd", "mpris"} }
+func BackendKinds() []string { return []string{"sidra", "cider", "mpd", "mpris"} }
 
 func RoleNames() []string {
 	return []string{
@@ -59,14 +59,14 @@ func RoleNames() []string {
 func Specs() []Spec {
 	return []Spec{
 		PathVersion:                  {Kind: KindVersion},
-		PathThemeMode:                {Kind: KindEnum, Values: []string{"system", "dark", "light"}, Env: "LAZYCIDER_THEME", Area: AreaTheme},
-		PathThemeFamily:              {Kind: KindEnum, Values: []string{"terminal", "gruvbox", "everforest", "cider"}, Env: "LAZYCIDER_THEME_FAMILY", Area: AreaTheme},
+		PathThemeMode:                {Kind: KindEnum, Values: []string{"system", "dark", "light"}, Env: "SIDRACLI_THEME", Area: AreaTheme},
+		PathThemeFamily:              {Kind: KindEnum, Values: []string{"terminal", "gruvbox", "everforest", "cider"}, Env: "SIDRACLI_THEME_FAMILY", Area: AreaTheme},
 		PathThemeBackground:          {Kind: KindEnum, Values: []string{"terminal", "palette"}, Area: AreaTheme},
 		PathThemeOverrides:           {Kind: KindMap, IDs: RoleNames(), Area: AreaTheme},
-		PathLanguage:                 {Kind: KindEnum, Values: []string{"auto", "en", "es"}, Env: "LAZYCIDER_LANG", Area: AreaLocale},
-		PathArtworkMode:              {Kind: KindEnum, Values: []string{"auto", "kitty", "blocks", "off"}, Env: "LAZYCIDER_ARTWORK", Area: AreaArtwork},
+		PathLanguage:                 {Kind: KindEnum, Values: []string{"auto", "en", "es"}, Env: "SIDRACLI_LANG", Area: AreaLocale},
+		PathArtworkMode:              {Kind: KindEnum, Values: []string{"auto", "kitty", "blocks", "off"}, Env: "SIDRACLI_ARTWORK", Area: AreaArtwork},
 		PathArtworkCacheMaxMB:        {Kind: KindInt, Min: 0, Max: 4096, Step: 16, Area: AreaArtwork},
-		PathBackendKind:              {Kind: KindEnum, Values: BackendKinds(), Env: "LAZYCIDER_BACKEND", Area: AreaBackend},
+		PathBackendKind:              {Kind: KindEnum, Values: BackendKinds(), Env: "SIDRACLI_BACKEND", Area: AreaBackend},
 		PathCiderAPIBase:             {Kind: KindString, Env: "CIDER_API_BASE", Area: AreaBackend},
 		PathCiderTokenHeader:         {Kind: KindEnum, Values: []string{"apptoken", "apitoken"}, Env: "CIDER_API_TOKEN_HEADER", Area: AreaBackend},
 		PathCiderStorefront:          {Kind: KindString, Env: "CIDER_STOREFRONT", Area: AreaStorefront},
@@ -77,7 +77,7 @@ func Specs() []Spec {
 		PathMPDMusicDir:              {Kind: KindString, Area: AreaBackend},
 		PathMPRISPlayer:              {Kind: KindString, Area: AreaBackend},
 		PathLyricsProviders:          {Kind: KindList, IDs: LyricsIDs(), ItemKey: "enabled", Area: AreaLyrics},
-		PathPollingProfile:           {Kind: KindEnum, Values: []string{"normal", "saver"}, Env: "LAZYCIDER_POLLING", Area: AreaPolling},
+		PathPollingProfile:           {Kind: KindEnum, Values: []string{"normal", "saver"}, Env: "SIDRACLI_POLLING", Area: AreaPolling},
 		PathPollingUnfocused:         {Kind: KindEnum, Values: []string{"saver", "same"}, Area: AreaPolling},
 		PathLayoutSidebarWidth:       {Kind: KindWidth, Min: 18, Max: 48, Step: 1, Area: AreaLayout},
 		PathLayoutRightWidth:         {Kind: KindWidth, Min: 24, Max: 64, Step: 1, Area: AreaLayout},
@@ -106,7 +106,7 @@ func SpecOf(p Path) Spec {
 }
 
 func EnvNames() []string {
-	out := []string{"CIDER_API_TOKEN", "CIDER_API_TOKEN_FILE", "NO_COLOR", "LAZYCIDER_TERM_PROBE"}
+	out := []string{"CIDER_API_TOKEN", "CIDER_API_TOKEN_FILE", "NO_COLOR", "SIDRACLI_TERM_PROBE"}
 	for _, s := range Specs() {
 		if s.Env != "" {
 			out = append(out, s.Env)

@@ -1,8 +1,8 @@
 package event
 
 import (
-	"github.com/stiffis/lazycider/internal/artwork"
-	"github.com/stiffis/lazycider/internal/music"
+	"github.com/stiffis/sidraCLI/internal/artwork"
+	"github.com/stiffis/sidraCLI/internal/music"
 )
 
 const KindArtReady Kind = baseArt + iota

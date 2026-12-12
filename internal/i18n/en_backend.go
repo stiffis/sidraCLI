@@ -3,6 +3,7 @@ package i18n
 func enBackend() []Entry {
 	return []Entry{
 		BackendWarning & areaMask:             {Other: "Player warning · {1}"},
+		BackendSidra & areaMask:               {Other: "Sidra"},
 		BackendCider & areaMask:               {Other: "Cider"},
 		BackendMPD & areaMask:                 {Other: "MPD"},
 		BackendMPRIS & areaMask:               {Other: "MPRIS"},

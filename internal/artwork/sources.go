@@ -14,10 +14,10 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/stiffis/lazycider/internal/backend"
-	"github.com/stiffis/lazycider/internal/httpx"
-	"github.com/stiffis/lazycider/internal/music"
-	"github.com/stiffis/lazycider/internal/safefile"
+	"github.com/stiffis/sidraCLI/internal/backend"
+	"github.com/stiffis/sidraCLI/internal/httpx"
+	"github.com/stiffis/sidraCLI/internal/music"
+	"github.com/stiffis/sidraCLI/internal/safefile"
 )
 
 func isPublic(addr netip.Addr) bool {
@@ -64,7 +64,7 @@ func publicURL(u *url.URL) bool {
 }
 
 func artworkHost(kind, host string) bool {
-	return kind != "cider" || strings.HasSuffix(strings.TrimSuffix(strings.ToLower(host), "."), ".mzstatic.com")
+	return (kind != "cider" && kind != "sidra") || strings.HasSuffix(strings.TrimSuffix(strings.ToLower(host), "."), ".mzstatic.com")
 }
 
 func originOf(u *url.URL) string {
@@ -83,6 +83,9 @@ func loopbackSource(u *url.URL, endpoint string) bool {
 }
 
 func allowedSource(u *url.URL, ref music.ArtworkRef, endpoint string) bool {
+	if ref.Backend == "sidra" {
+		return publicURL(u) && u.Scheme == "https" && artworkHost("sidra", u.Hostname())
+	}
 	if ref.Origin == music.ArtBackend && ref.Backend == "cider" {
 		return loopbackSource(u, endpoint) || (publicURL(u) && u.Scheme == "https" && artworkHost(ref.Backend, u.Hostname()))
 	}
@@ -141,6 +144,9 @@ func (s *Store) readSource(ctx context.Context, ref music.ArtworkRef, src backen
 		return nil, ErrSource
 	}
 	client := s.public
+	if ref.Backend == "sidra" {
+		client = s.cider
+	}
 	if ref.Origin == music.ArtBackend && ref.Backend == "cider" {
 		client = s.cider
 		if loopbackSource(parsed, endpoint) {

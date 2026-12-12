@@ -6,14 +6,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stiffis/lazycider/internal/clock"
-	"github.com/stiffis/lazycider/internal/event"
-	"github.com/stiffis/lazycider/internal/intent"
-	"github.com/stiffis/lazycider/internal/music"
-	"github.com/stiffis/lazycider/internal/tui/comp"
-	"github.com/stiffis/lazycider/internal/tui/comp/comptest"
-	"github.com/stiffis/lazycider/internal/tui/comp/tracklist/pane/panetest"
-	"github.com/stiffis/lazycider/internal/ui/keymap"
+	"github.com/stiffis/sidraCLI/internal/clock"
+	"github.com/stiffis/sidraCLI/internal/event"
+	"github.com/stiffis/sidraCLI/internal/intent"
+	"github.com/stiffis/sidraCLI/internal/music"
+	"github.com/stiffis/sidraCLI/internal/tui/comp"
+	"github.com/stiffis/sidraCLI/internal/tui/comp/comptest"
+	"github.com/stiffis/sidraCLI/internal/tui/comp/tracklist/pane/panetest"
+	"github.com/stiffis/sidraCLI/internal/ui/keymap"
 )
 
 var song = music.Track{Ref: music.ItemRef{Kind: music.KindSong, ID: "s1"}, Title: "Song", Duration: 4 * time.Minute}

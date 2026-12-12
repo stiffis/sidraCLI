@@ -16,7 +16,7 @@ func envOf(kv map[string]string) func(string) string { return func(k string) str
 
 func configDir(t *testing.T) string {
 	t.Helper()
-	d := filepath.Join(t.TempDir(), "lazycider")
+	d := filepath.Join(t.TempDir(), "sidraCLI")
 	if err := os.Mkdir(d, 0o700); err != nil {
 		t.Fatal(err)
 	}

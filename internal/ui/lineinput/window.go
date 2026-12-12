@@ -3,7 +3,7 @@ package lineinput
 import (
 	"strings"
 
-	uitext "github.com/stiffis/lazycider/internal/ui/text"
+	uitext "github.com/stiffis/sidraCLI/internal/ui/text"
 )
 
 func Window(value string, cursor, w int, masked bool) (string, int) {

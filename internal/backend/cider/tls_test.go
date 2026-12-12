@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/stiffis/lazycider/internal/backend"
+	"github.com/stiffis/sidraCLI/internal/backend"
 )
 
 func tunedTransport(t *testing.T, c *Client) *http.Transport {
@@ -94,7 +94,7 @@ func TestNET18_DescriptorCAFileOption(t *testing.T) {
 	}
 	calls := 0
 	env := backend.Env{HTTP: mockTransport(func(*http.Request) (*http.Response, error) { calls++; return reply(200, `{}`), nil })}
-	for _, path := range []string{"relative.pem", "/nonexistent/lazycider-ca.pem"} {
+	for _, path := range []string{"relative.pem", "/nonexistent/sidraCLI-ca.pem"} {
 		_, err := open(context.Background(), map[string]string{OptCAFile: path}, env)
 		var be *backend.Error
 		if !errors.As(err, &be) || be.Kind != backend.KindRejectedConfig || !strings.Contains(be.Reason, OptCAFile) {

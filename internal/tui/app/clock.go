@@ -6,7 +6,7 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/stiffis/lazycider/internal/tui/comp"
+	"github.com/stiffis/sidraCLI/internal/tui/comp"
 )
 
 const minFrame = 20 * time.Millisecond

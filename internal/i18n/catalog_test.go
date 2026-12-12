@@ -14,6 +14,7 @@ func TestCatalogCompleteCoreSettingsBackend(t *testing.T) {
 		"settings.label.config_file":  true,
 		"settings.label.backend":      true,
 		"settings.applied":            true,
+		"backend.sidra":               true,
 		"backend.cider":               true,
 		"backend.mpd":                 true,
 		"backend.mpris":               true,
@@ -66,7 +67,7 @@ func TestDetectLocaleForms(t *testing.T) {
 		{map[string]string{"LC_MESSAGES": "es_MX", "LANG": "en_GB"}, "es"},
 		{map[string]string{"LC_ALL": " ", "LANG": "es"}, "es"},
 		{map[string]string{"LANG": "fr_FR.UTF-8"}, "en"},
-		{map[string]string{"LAZYCIDER_LANG": "es", "LC_ALL": "en_US"}, "es"},
+		{map[string]string{"SIDRACLI_LANG": "es", "LC_ALL": "en_US"}, "es"},
 	}
 	for _, c := range cases {
 		if got := Detect("auto", func(k string) string { return c.env[k] }); got != c.want {

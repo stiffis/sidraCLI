@@ -9,8 +9,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/stiffis/lazycider/internal/music"
-	"github.com/stiffis/lazycider/internal/text"
+	"github.com/stiffis/sidraCLI/internal/music"
+	"github.com/stiffis/sidraCLI/internal/text"
 )
 
 func (c *Client) LyricsDocument(ctx context.Context, trackID string) (music.Lyrics, error) {

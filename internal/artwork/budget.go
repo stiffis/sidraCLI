@@ -6,7 +6,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/stiffis/lazycider/internal/clock"
+	"github.com/stiffis/sidraCLI/internal/clock"
 )
 
 const (

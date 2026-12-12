@@ -5,9 +5,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/stiffis/lazycider/internal/backend"
-	"github.com/stiffis/lazycider/internal/music"
-	"github.com/stiffis/lazycider/internal/text"
+	"github.com/stiffis/sidraCLI/internal/backend"
+	"github.com/stiffis/sidraCLI/internal/music"
+	"github.com/stiffis/sidraCLI/internal/text"
 )
 
 func (m *client) Search(ctx context.Context, query music.SearchQuery) (music.SearchResults, error) {

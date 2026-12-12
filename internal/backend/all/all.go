@@ -1,18 +1,19 @@
 package all
 
 import (
-	"github.com/stiffis/lazycider/internal/backend"
-	"github.com/stiffis/lazycider/internal/backend/cider"
-	"github.com/stiffis/lazycider/internal/backend/mpd"
-	"github.com/stiffis/lazycider/internal/backend/mpris"
+	"github.com/stiffis/sidraCLI/internal/backend"
+	"github.com/stiffis/sidraCLI/internal/backend/cider"
+	"github.com/stiffis/sidraCLI/internal/backend/mpd"
+	"github.com/stiffis/sidraCLI/internal/backend/mpris"
+	"github.com/stiffis/sidraCLI/internal/backend/sidra"
 )
 
-func Backends() []backend.Descriptor {
-	return []backend.Descriptor{cider.Descriptor(), mpd.Descriptor(), mpris.Descriptor()}
+func Backends(bridge *sidra.Bridge) []backend.Descriptor {
+	return []backend.Descriptor{sidra.Descriptor(bridge), cider.Descriptor(), mpd.Descriptor(), mpris.Descriptor()}
 }
 
-func Lookup(kind string) (backend.Descriptor, bool) {
-	for _, d := range Backends() {
+func Lookup(descriptors []backend.Descriptor, kind string) (backend.Descriptor, bool) {
+	for _, d := range descriptors {
 		if d.Kind == kind {
 			return d, true
 		}

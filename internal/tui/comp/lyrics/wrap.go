@@ -3,8 +3,8 @@ package lyrics
 import (
 	"strings"
 
-	"github.com/stiffis/lazycider/internal/music"
-	"github.com/stiffis/lazycider/internal/ui/text"
+	"github.com/stiffis/sidraCLI/internal/music"
+	"github.com/stiffis/sidraCLI/internal/ui/text"
 )
 
 const (

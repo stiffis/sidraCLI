@@ -3,9 +3,9 @@ package app
 import (
 	"math/bits"
 
-	"github.com/stiffis/lazycider/internal/event"
-	"github.com/stiffis/lazycider/internal/svc"
-	"github.com/stiffis/lazycider/internal/tui/comp"
+	"github.com/stiffis/sidraCLI/internal/event"
+	"github.com/stiffis/sidraCLI/internal/svc"
+	"github.com/stiffis/sidraCLI/internal/tui/comp"
 )
 
 const maxEventsPerUpdate = 256

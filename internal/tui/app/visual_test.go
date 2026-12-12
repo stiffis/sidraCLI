@@ -5,14 +5,14 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/stiffis/lazycider/internal/backend/fake"
-	"github.com/stiffis/lazycider/internal/i18n"
-	"github.com/stiffis/lazycider/internal/music"
-	"github.com/stiffis/lazycider/internal/tui/comp"
-	"github.com/stiffis/lazycider/internal/tui/comp/tracklist/pane"
-	"github.com/stiffis/lazycider/internal/ui/keymap"
-	"github.com/stiffis/lazycider/internal/ui/layout"
-	"github.com/stiffis/lazycider/internal/ui/listview"
+	"github.com/stiffis/sidraCLI/internal/backend/fake"
+	"github.com/stiffis/sidraCLI/internal/i18n"
+	"github.com/stiffis/sidraCLI/internal/music"
+	"github.com/stiffis/sidraCLI/internal/tui/comp"
+	"github.com/stiffis/sidraCLI/internal/tui/comp/tracklist/pane"
+	"github.com/stiffis/sidraCLI/internal/ui/keymap"
+	"github.com/stiffis/sidraCLI/internal/ui/layout"
+	"github.com/stiffis/sidraCLI/internal/ui/listview"
 )
 
 type selActor struct {

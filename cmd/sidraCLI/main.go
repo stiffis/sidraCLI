@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"github.com/stiffis/sidraCLI/internal/backend/sidra"
 	"io"
 	"os"
 
@@ -10,17 +11,17 @@ import (
 	"github.com/charmbracelet/lipgloss"
 	"github.com/charmbracelet/x/term"
 
-	"github.com/stiffis/lazycider/internal/clock"
-	"github.com/stiffis/lazycider/internal/secret"
-	"github.com/stiffis/lazycider/internal/term/kitty"
-	"github.com/stiffis/lazycider/internal/term/probe"
-	"github.com/stiffis/lazycider/internal/term/ttyin"
-	"github.com/stiffis/lazycider/internal/tui"
+	"github.com/stiffis/sidraCLI/internal/clock"
+	"github.com/stiffis/sidraCLI/internal/secret"
+	"github.com/stiffis/sidraCLI/internal/term/kitty"
+	"github.com/stiffis/sidraCLI/internal/term/probe"
+	"github.com/stiffis/sidraCLI/internal/term/ttyin"
+	"github.com/stiffis/sidraCLI/internal/tui"
 )
 
 const (
 	schemeReportsOff = "\x1b[?2031l"
-	exposedWarning   = "lazycider: the Cider token was readable by other users; regenerate it in Cider\n"
+	exposedWarning   = "sidraCLI: the Cider token was readable by other users; regenerate it in Cider\n"
 )
 
 type session struct {
@@ -50,10 +51,11 @@ func warnings(errOut io.Writer, s session) {
 	}
 }
 
-func main() { os.Exit(run()) }
+func main() { os.Exit(run(nil)) }
 
-func run() int {
+func run(bridge *sidra.Bridge) int {
 	s := prepare(os.Getenv)
+	s.stores.bridge = bridge
 	tty := term.IsTerminal(os.Stdout.Fd())
 	defer finish(os.Stdout, s, tty)
 	defer warnings(os.Stderr, s)

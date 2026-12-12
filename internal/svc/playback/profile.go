@@ -3,7 +3,7 @@ package playback
 import (
 	"time"
 
-	"github.com/stiffis/lazycider/internal/music"
+	"github.com/stiffis/sidraCLI/internal/music"
 )
 
 type Profile struct {

@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stiffis/lazycider/internal/clock"
+	"github.com/stiffis/sidraCLI/internal/clock"
 )
 
 type remoteTransport func(*http.Request) (*http.Response, error)

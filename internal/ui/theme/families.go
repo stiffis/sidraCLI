@@ -1,6 +1,6 @@
 package theme
 
-import "github.com/stiffis/lazycider/internal/term/probe"
+import "github.com/stiffis/sidraCLI/internal/term/probe"
 
 type palette struct {
 	bg0, bg1, bg2 probe.RGB

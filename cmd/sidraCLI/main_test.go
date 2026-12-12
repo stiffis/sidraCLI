@@ -12,10 +12,11 @@ import (
 
 	"github.com/muesli/termenv"
 
-	"github.com/stiffis/lazycider/internal/backend"
-	"github.com/stiffis/lazycider/internal/clock"
-	"github.com/stiffis/lazycider/internal/secret"
-	"github.com/stiffis/lazycider/internal/term/probe"
+	"github.com/stiffis/sidraCLI/internal/backend"
+	"github.com/stiffis/sidraCLI/internal/backend/sidra"
+	"github.com/stiffis/sidraCLI/internal/clock"
+	"github.com/stiffis/sidraCLI/internal/secret"
+	"github.com/stiffis/sidraCLI/internal/term/probe"
 )
 
 const sentinel = "SENTINEL-cmd-token-5c1d"
@@ -31,11 +32,11 @@ func isolated(t *testing.T) string {
 		t.Setenv(k, dir)
 	}
 	for _, k := range []string{"CIDER_API_TOKEN", "CIDER_API_TOKEN_FILE", "CIDER_API_TOKEN_HEADER", "CIDER_API_BASE", "CIDER_STOREFRONT",
-		"LAZYCIDER_BACKEND", "LAZYCIDER_LANG", "LAZYCIDER_THEME", "LAZYCIDER_THEME_FAMILY", "LAZYCIDER_POLLING", "LAZYCIDER_ARTWORK", "MPD_HOST"} {
+		"SIDRACLI_BACKEND", "SIDRACLI_LANG", "SIDRACLI_THEME", "SIDRACLI_THEME_FAMILY", "SIDRACLI_POLLING", "SIDRACLI_ARTWORK", "MPD_HOST"} {
 		t.Setenv(k, "")
 	}
-	t.Setenv("LAZYCIDER_TERM_PROBE", "off")
-	return filepath.Join(root, "xdg_config_home", "lazycider")
+	t.Setenv("SIDRACLI_TERM_PROBE", "off")
+	return filepath.Join(root, "xdg_config_home", "sidraCLI")
 }
 
 func writeSecrets(t *testing.T, dir, origin, mode string) {
@@ -79,6 +80,7 @@ func (s *tokenSpy) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 func composeFor(t *testing.T) (backend.Backend, stores) {
 	t.Helper()
 	s := loadStores(os.Getenv)
+	s.bridge = &sidra.Bridge{}
 	d, err := compose(context.Background(), os.Getenv, s, probe.Result{Dark: true}, termenv.Ascii, clock.Real{})
 	if err != nil {
 		t.Fatalf("compose: %v", err)
@@ -99,7 +101,7 @@ func TestComposeOpensTheConfiguredBackendWithoutTheNetwork(t *testing.T) {
 		return nil, http.ErrUseLastResponse
 	})
 	b, s := composeFor(t)
-	if b.Info().Kind != "cider" || s.eff.Backend.Kind != "cider" {
+	if b.Info().Kind != "sidra" || s.eff.Backend.Kind != "sidra" {
 		t.Fatalf("backend %+v", b.Info())
 	}
 }
@@ -114,6 +116,7 @@ func TestNET05_ComposedBackendSendsNoTokenToAnotherOrigin(t *testing.T) {
 	srv := httptest.NewServer(spy)
 	t.Cleanup(srv.Close)
 	writeSecrets(t, dir, "http://localhost:10767", "private")
+	t.Setenv("SIDRACLI_BACKEND", "cider")
 	t.Setenv("CIDER_API_BASE", srv.URL)
 	b, s := composeFor(t)
 	if s.secrets.Source() != secret.SourceFile {
@@ -136,6 +139,7 @@ func TestNET05_ComposedBackendSendsTheTokenToItsOrigin(t *testing.T) {
 	srv := httptest.NewServer(spy)
 	t.Cleanup(srv.Close)
 	writeSecrets(t, dir, srv.URL, "private")
+	t.Setenv("SIDRACLI_BACKEND", "cider")
 	t.Setenv("CIDER_API_BASE", srv.URL)
 	b, _ := composeFor(t)
 	_, _ = b.Facets().Player.Status(context.Background(), backend.StatusRequest{})

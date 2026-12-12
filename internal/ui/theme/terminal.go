@@ -1,6 +1,6 @@
 package theme
 
-import "github.com/stiffis/lazycider/internal/term/probe"
+import "github.com/stiffis/sidraCLI/internal/term/probe"
 
 func terminal(dark bool) [RoleCount]Style {
 	pick := func(d, l uint8) Color {

@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stiffis/lazycider/internal/lyrics"
-	"github.com/stiffis/lazycider/internal/lyrics/lyricstest"
-	"github.com/stiffis/lazycider/internal/music"
+	"github.com/stiffis/sidraCLI/internal/lyrics"
+	"github.com/stiffis/sidraCLI/internal/lyrics/lyricstest"
+	"github.com/stiffis/sidraCLI/internal/music"
 )
 
 type roundTrip func(*http.Request) (*http.Response, error)
@@ -24,7 +24,7 @@ func reply(code int, body string) *http.Response {
 
 func newProvider(t *testing.T, rt roundTrip) lyrics.Provider {
 	t.Helper()
-	return Descriptor().New(lyrics.Env{HTTP: rt, UserAgent: "lazycider/test (+https://github.com/stiffis/lazycider)"})
+	return Descriptor().New(lyrics.Env{HTTP: rt, UserAgent: "sidraCLI/test (+https://github.com/stiffis/sidraCLI)"})
 }
 
 func query() lyrics.Query {
@@ -56,7 +56,7 @@ func TestRequestCarriesOnlyTheLookupFields(t *testing.T) {
 			t.Errorf("header %s was sent", h)
 		}
 	}
-	if got.Header.Get("User-Agent") != "lazycider/test (+https://github.com/stiffis/lazycider)" {
+	if got.Header.Get("User-Agent") != "sidraCLI/test (+https://github.com/stiffis/sidraCLI)" {
 		t.Errorf("user agent %q", got.Header.Get("User-Agent"))
 	}
 }

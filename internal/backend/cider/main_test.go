@@ -94,7 +94,7 @@ func recordRealHome() {
 		if dir == "" || !filepath.IsAbs(dir) {
 			return
 		}
-		p := filepath.Join(append([]string{dir, "lazycider"}, elem...)...)
+		p := filepath.Join(append([]string{dir, "sidraCLI"}, elem...)...)
 		if !seen[p] {
 			seen[p] = true
 			realHomeTargets = append(realHomeTargets, p)
@@ -110,7 +110,7 @@ func recordRealHome() {
 
 func isolate() error {
 	recordRealHome()
-	root, err := os.MkdirTemp("", "lazycider-test-")
+	root, err := os.MkdirTemp("", "sidraCLI-test-")
 	if err != nil {
 		return err
 	}

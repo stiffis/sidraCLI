@@ -3,7 +3,7 @@ package httpx
 import (
 	"net/http"
 
-	"github.com/stiffis/lazycider/internal/secret"
+	"github.com/stiffis/sidraCLI/internal/secret"
 )
 
 type Auth struct {

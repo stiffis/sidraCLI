@@ -4,7 +4,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/stiffis/lazycider/internal/config"
+	"github.com/stiffis/sidraCLI/internal/config"
 )
 
 var settingsEnv = [][2]string{

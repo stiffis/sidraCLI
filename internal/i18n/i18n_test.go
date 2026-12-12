@@ -84,9 +84,9 @@ func TestDetectOrder(t *testing.T) {
 			t.Errorf("Detect(%q) = %q, want %q", c.cfg, got, c.want)
 		}
 	}
-	env["LAZYCIDER_LANG"] = "en"
+	env["SIDRACLI_LANG"] = "en"
 	if got := Detect("auto", get); got != "en" {
-		t.Errorf("LAZYCIDER_LANG must win, got %q", got)
+		t.Errorf("SIDRACLI_LANG must win, got %q", got)
 	}
 	if got := Detect("auto", func(string) string { return "" }); got != "en" {
 		t.Errorf("default = %q", got)

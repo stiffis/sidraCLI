@@ -8,7 +8,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/stiffis/lazycider/internal/backend"
+	"github.com/stiffis/sidraCLI/internal/backend"
 )
 
 func storefrontClient(t *testing.T, discover func() (*http.Response, error)) (*Client, *atomic.Int32, *[]string) {

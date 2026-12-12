@@ -7,14 +7,14 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/stiffis/lazycider/internal/config"
-	"github.com/stiffis/lazycider/internal/event"
-	"github.com/stiffis/lazycider/internal/i18n"
-	"github.com/stiffis/lazycider/internal/intent"
-	"github.com/stiffis/lazycider/internal/persist"
-	"github.com/stiffis/lazycider/internal/tui/comp"
-	"github.com/stiffis/lazycider/internal/tui/comp/comptest"
-	"github.com/stiffis/lazycider/internal/ui/keymap"
+	"github.com/stiffis/sidraCLI/internal/config"
+	"github.com/stiffis/sidraCLI/internal/event"
+	"github.com/stiffis/sidraCLI/internal/i18n"
+	"github.com/stiffis/sidraCLI/internal/intent"
+	"github.com/stiffis/sidraCLI/internal/persist"
+	"github.com/stiffis/sidraCLI/internal/tui/comp"
+	"github.com/stiffis/sidraCLI/internal/tui/comp/comptest"
+	"github.com/stiffis/sidraCLI/internal/ui/keymap"
 )
 
 const sentinel = "SENTINEL-settings-page"
@@ -124,6 +124,7 @@ func TestTERM11_SettingsValuesAreFitAndSanitized(t *testing.T) {
 func TestNET05_TokenRowShowsOnlyItsSource(t *testing.T) {
 	env := comptest.Env()
 	m := New(env)
+	m.Handle(env, event.ConfigChanged{Eff: effWith(func(e *config.Effective) { e.Backend.Kind = "cider" })})
 	box := comp.Box{W: 120, H: 40}
 	for src, want := range map[event.TokenSource]string{
 		event.TokenNone: "not set", event.TokenEnv: "set · env", event.TokenEnvFile: "set · file", event.TokenSecrets: "set · secrets",
@@ -147,13 +148,13 @@ func TestNET05_APIBaseShowsHostPortOnly(t *testing.T) {
 		"http://localhost:10767":    "localhost:10767",
 		"https://cider.example:443": "https://cider.example:443",
 	} {
-		m.Handle(env, event.ConfigChanged{Eff: effWith(func(e *config.Effective) { e.Backend.Cider.APIBase = raw })})
+		m.Handle(env, event.ConfigChanged{Eff: effWith(func(e *config.Effective) { e.Backend.Kind = "cider"; e.Backend.Cider.APIBase = raw })})
 		row := plain([]string{m.row(env, m.lines[find(m, config.PathCiderAPIBase, rowField)], false, false, 120)})
 		if !strings.Contains(row, want) || (want == "localhost:10767" && strings.Contains(row, "http://")) {
 			t.Fatalf("api row for %s: %q", raw, row)
 		}
 	}
-	m.Handle(env, event.ConfigChanged{Eff: effWith(func(e *config.Effective) { e.Backend.Cider.APIBase = "http://10.0.0.5:10767" })})
+	m.Handle(env, event.ConfigChanged{Eff: effWith(func(e *config.Effective) { e.Backend.Kind = "cider"; e.Backend.Cider.APIBase = "http://10.0.0.5:10767" })})
 	row := plain([]string{m.row(env, m.lines[find(m, config.PathCiderAPIBase, rowField)], false, false, 120)})
 	if !strings.Contains(row, "plain http to a remote host") {
 		t.Fatalf("remote http not warned: %q", row)
@@ -215,13 +216,13 @@ func TestEnvBadgeNamesTheVariable(t *testing.T) {
 	env := comptest.Env()
 	m := New(env)
 	m.Handle(env, event.ConfigChanged{Eff: config.Resolve(config.Layer{}, func(k string) string {
-		if k == "LAZYCIDER_THEME" {
+		if k == "SIDRACLI_THEME" {
 			return "dark"
 		}
 		return ""
 	})})
 	row := plain([]string{m.row(env, m.lines[find(m, config.PathThemeMode, rowField)], false, false, 120)})
-	if !strings.Contains(row, "[env LAZYCIDER_THEME]") {
+	if !strings.Contains(row, "[env SIDRACLI_THEME]") {
 		t.Fatalf("badge missing: %q", row)
 	}
 }
@@ -257,10 +258,10 @@ func TestBackendRowIsStagedUntilEnter(t *testing.T) {
 		t.Fatalf("l on backend applied at once: %+v", o)
 	}
 	row := plain([]string{m.row(env, m.lines[m.cursor], true, true, 120)})
-	if !strings.Contains(row, "MPD") || !strings.Contains(row, "Enter to apply") {
+	if !strings.Contains(row, "Cider") || !strings.Contains(row, "Enter to apply") {
 		t.Fatalf("staged row %q", row)
 	}
-	if p := patchOf(t, act(m, env, keymap.ActApply, 0)); p.Path != config.PathBackendKind || p.Value != "mpd" {
+	if p := patchOf(t, act(m, env, keymap.ActApply, 0)); p.Path != config.PathBackendKind || p.Value != "cider" {
 		t.Fatalf("Enter applied %+v", p)
 	}
 	act(m, env, keymap.ActValueNext, 2)
@@ -274,6 +275,7 @@ func TestBackendRowIsStagedUntilEnter(t *testing.T) {
 func TestTextRowEditorValidatesBeforeApplying(t *testing.T) {
 	env := comptest.Env()
 	m := New(env)
+	m.Handle(env, event.ConfigChanged{Eff: effWith(func(e *config.Effective) { e.Backend.Kind = "cider" })})
 	m.move(find(m, config.PathCiderStorefront, rowField))
 	act(m, env, keymap.ActEdit, 0)
 	if !m.Editing() {
@@ -299,6 +301,7 @@ func TestTextRowEditorValidatesBeforeApplying(t *testing.T) {
 func TestEscapeKeepsADraftThatMovingDrops(t *testing.T) {
 	env := comptest.Env()
 	m := New(env)
+	m.Handle(env, event.ConfigChanged{Eff: effWith(func(e *config.Effective) { e.Backend.Kind = "cider" })})
 	at := find(m, config.PathCiderCAFile, rowField)
 	m.move(at)
 	act(m, env, keymap.ActInsert, 0)
@@ -319,6 +322,9 @@ func TestEnvLockedRowsDoNotOpenTheEditor(t *testing.T) {
 	env := comptest.Env()
 	m := New(env)
 	m.Handle(env, event.ConfigChanged{Eff: config.Resolve(config.Layer{}, func(k string) string {
+		if k == "SIDRACLI_BACKEND" {
+			return "cider"
+		}
 		if k == "CIDER_API_BASE" {
 			return "http://localhost:10767"
 		}

@@ -133,7 +133,7 @@ func importRules() []importRule {
 		{"internal/tui", everything},
 		{"internal/tui/app", everything},
 		{"internal/tui/command", everything},
-		{"cmd/lazycider", everything},
+		{"cmd/sidraCLI", everything},
 	}
 }
 
@@ -168,13 +168,13 @@ type externalRule struct {
 }
 
 func externalRules() []externalRule {
-	ui := []string{"internal/ui/**", "internal/tui", "internal/tui/app", "internal/tui/command", "cmd/lazycider"}
+	ui := []string{"internal/ui/**", "internal/tui", "internal/tui/app", "internal/tui/command", "cmd/sidraCLI"}
 	return []externalRule{
-		{"github.com/charmbracelet/bubbletea", []string{"internal/svc/**", "internal/ui/keymap", "internal/ui/lineinput", "internal/tui/**", "cmd/lazycider"}},
+		{"github.com/charmbracelet/bubbletea", []string{"internal/svc/**", "internal/ui/keymap", "internal/ui/lineinput", "internal/tui/**", "cmd/sidraCLI"}},
 		{"github.com/charmbracelet/lipgloss", ui},
 		{"github.com/charmbracelet/x/ansi", ui},
 		{"github.com/muesli/termenv", append(ui, "internal/tui/comp/comptest")},
-		{"github.com/charmbracelet/x/term", []string{"internal/term/**", "cmd/lazycider"}},
+		{"github.com/charmbracelet/x/term", []string{"internal/term/**", "cmd/sidraCLI"}},
 		{"github.com/godbus/dbus/v5", []string{"internal/backend/mpris"}},
 	}
 }
@@ -438,7 +438,7 @@ func TestNoProcessExecution(t *testing.T) {
 func TestTERM08_BackgroundQueriesOnlyInMain(t *testing.T) {
 	var vs []violation
 	for _, f := range loadFiles(t) {
-		if f.test || f.pkg == "cmd/lazycider" {
+		if f.test || f.pkg == "cmd/sidraCLI" {
 			continue
 		}
 		lip := importName(f.ast, "github.com/charmbracelet/lipgloss")
@@ -452,7 +452,7 @@ func TestTERM08_BackgroundQueriesOnlyInMain(t *testing.T) {
 				return true
 			}
 			if (p == lip && name == "AdaptiveColor") || ((lip != "" || tenv != "") && (name == "HasDarkBackground" || name == "BackgroundColor")) {
-				vs = append(vs, violation{"background", f.rel, line(f, n), name + " outside cmd/lazycider"})
+				vs = append(vs, violation{"background", f.rel, line(f, n), name + " outside cmd/sidraCLI"})
 			}
 			return true
 		})

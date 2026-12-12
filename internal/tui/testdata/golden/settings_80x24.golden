@@ -2,13 +2,13 @@
 [1m Settings[0m                                         [90mconfig.json · not created yet [0m
 [90m────────────────────────────────────────────────────────────────────────────────[0m
 [91m█[0m[7m▾ Appearance                                                                   [0m
-     [90mTheme mode ................ [0m system            [90m      [0m[7;90m [env LAZYCIDER_THEME][0m
+     [90mTheme mode ................ [0m system            [90m       [0m[7;90m [env SIDRACLI_THEME][0m
      [90mPalette family ............ [0m terminal          [90m inherits terminal colours  [0m[7;90m[0m
      [90mBackground ................ [0m terminal          [90m                            [0m[7;90m[0m
-     [90mArtwork ................... [0m blocks            [90m    [0m[7;90m [env LAZYCIDER_ARTWORK][0m
+     [90mArtwork ................... [0m blocks            [90m     [0m[7;90m [env SIDRACLI_ARTWORK][0m
      [90mArtwork cache (MB) ........ [0m 64                [90m                            [0m[7;90m[0m
  [1m▾ Language                                                                     [0m
-     [90mLanguage .................. [0m en                [90m       [0m[7;90m [env LAZYCIDER_LANG][0m
+     [90mLanguage .................. [0m en                [90m        [0m[7;90m [env SIDRACLI_LANG][0m
  [1m▾ Playback source                                                              [0m
      [90mBackend ................... [0m Cider             [90m                            [0m[7;90m[0m
  [1m▾ Cider connection                                                             [0m
@@ -27,13 +27,13 @@
 [1m Settings[0m                                         [90mconfig.json · not created yet [0m
 [90m────────────────────────────────────────────────────────────────────────────────[0m
  [1m▾ Appearance                                                                   [0m
-     [90mTheme mode ................ [0m system            [90m      [0m[7;90m [env LAZYCIDER_THEME][0m
+     [90mTheme mode ................ [0m system            [90m       [0m[7;90m [env SIDRACLI_THEME][0m
      [90mPalette family ............ [0m terminal          [90m inherits terminal colours  [0m[7;90m[0m
      [90mBackground ................ [0m terminal          [90m                            [0m[7;90m[0m
-     [90mArtwork ................... [0m blocks            [90m    [0m[7;90m [env LAZYCIDER_ARTWORK][0m
+     [90mArtwork ................... [0m blocks            [90m     [0m[7;90m [env SIDRACLI_ARTWORK][0m
      [90mArtwork cache (MB) ........ [0m 64                [90m                            [0m[7;90m[0m
  [1m▾ Language                                                                     [0m
-     [90mLanguage .................. [0m en                [90m       [0m[7;90m [env LAZYCIDER_LANG][0m
+     [90mLanguage .................. [0m en                [90m        [0m[7;90m [env SIDRACLI_LANG][0m
  [1m▾ Playback source                                                              [0m
      [90mBackend ................... [0m Cider             [90m                            [0m[7;90m[0m
 [91m█[0m[7m▾ Cider connection                                                             [0m
@@ -52,13 +52,13 @@
 [1m Settings[0m                                         [90mconfig.json · not created yet [0m
 [90m────────────────────────────────────────────────────────────────────────────────[0m
  [1m▾ Appearance                                                                   [0m
-     [90mTheme mode ................ [0m system            [90m      [0m[7;90m [env LAZYCIDER_THEME][0m
+     [90mTheme mode ................ [0m system            [90m       [0m[7;90m [env SIDRACLI_THEME][0m
      [90mPalette family ............ [0m terminal          [90m inherits terminal colours  [0m[7;90m[0m
      [90mBackground ................ [0m terminal          [90m                            [0m[7;90m[0m
-     [90mArtwork ................... [0m blocks            [90m    [0m[7;90m [env LAZYCIDER_ARTWORK][0m
+     [90mArtwork ................... [0m blocks            [90m     [0m[7;90m [env SIDRACLI_ARTWORK][0m
      [90mArtwork cache (MB) ........ [0m 64                [90m                            [0m[7;90m[0m
  [1m▾ Language                                                                     [0m
-     [90mLanguage .................. [0m en                [90m       [0m[7;90m [env LAZYCIDER_LANG][0m
+     [90mLanguage .................. [0m en                [90m        [0m[7;90m [env SIDRACLI_LANG][0m
  [1m▾ Playback source                                                              [0m
      [90mBackend ................... [0m Cider             [90m                            [0m[7;90m[0m
  [1m▾ Cider connection                                                             [0m

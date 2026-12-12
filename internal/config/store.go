@@ -8,9 +8,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/stiffis/lazycider/internal/i18n"
-	"github.com/stiffis/lazycider/internal/safefile"
-	"github.com/stiffis/lazycider/internal/text"
+	"github.com/stiffis/sidraCLI/internal/i18n"
+	"github.com/stiffis/sidraCLI/internal/safefile"
+	"github.com/stiffis/sidraCLI/internal/text"
 )
 
 const (

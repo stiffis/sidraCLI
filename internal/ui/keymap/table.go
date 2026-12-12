@@ -6,8 +6,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/stiffis/lazycider/internal/caps"
-	"github.com/stiffis/lazycider/internal/i18n"
+	"github.com/stiffis/sidraCLI/internal/caps"
+	"github.com/stiffis/sidraCLI/internal/i18n"
 )
 
 var ErrConflict = errors.New("keymap: conflicting bindings")

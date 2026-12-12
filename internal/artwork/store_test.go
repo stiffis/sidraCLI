@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stiffis/lazycider/internal/clock"
-	"github.com/stiffis/lazycider/internal/music"
+	"github.com/stiffis/sidraCLI/internal/clock"
+	"github.com/stiffis/sidraCLI/internal/music"
 )
 
 func testStore(t *testing.T, opts StoreOptions) *Store {

@@ -11,7 +11,7 @@ import (
 	"testing"
 )
 
-const canonicalModule = "github.com/stiffis/lazycider"
+const canonicalModule = "github.com/stiffis/sidraCLI"
 
 func goModLines(t *testing.T) []string {
 	t.Helper()

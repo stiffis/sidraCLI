@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/stiffis/lazycider/internal/music"
+	"github.com/stiffis/sidraCLI/internal/music"
 )
 
 func TestFS08_StateIDsValidated(t *testing.T) {

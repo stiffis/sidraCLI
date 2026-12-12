@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/stiffis/lazycider/internal/text"
+	"github.com/stiffis/sidraCLI/internal/text"
 )
 
 func captureRequest(t *testing.T, c *Client) *http.Request {

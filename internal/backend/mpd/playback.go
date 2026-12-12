@@ -6,8 +6,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/stiffis/lazycider/internal/backend"
-	"github.com/stiffis/lazycider/internal/music"
+	"github.com/stiffis/sidraCLI/internal/backend"
+	"github.com/stiffis/sidraCLI/internal/music"
 )
 
 func integer(s string, fallback int) int {

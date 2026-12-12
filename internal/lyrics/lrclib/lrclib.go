@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/stiffis/lazycider/internal/lyrics"
-	"github.com/stiffis/lazycider/internal/music"
+	"github.com/stiffis/sidraCLI/internal/lyrics"
+	"github.com/stiffis/sidraCLI/internal/music"
 )
 
 const (

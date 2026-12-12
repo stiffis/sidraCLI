@@ -13,9 +13,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/stiffis/lazycider/internal/httpx"
-	"github.com/stiffis/lazycider/internal/secret"
-	"github.com/stiffis/lazycider/internal/text"
+	"github.com/stiffis/sidraCLI/internal/httpx"
+	"github.com/stiffis/sidraCLI/internal/secret"
+	"github.com/stiffis/sidraCLI/internal/text"
 )
 
 const defaultBase = "http://localhost:10767"

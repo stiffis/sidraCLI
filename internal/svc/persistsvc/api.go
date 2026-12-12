@@ -3,7 +3,7 @@ package persistsvc
 import (
 	"context"
 
-	"github.com/stiffis/lazycider/internal/persist"
+	"github.com/stiffis/sidraCLI/internal/persist"
 )
 
 type Deps struct {

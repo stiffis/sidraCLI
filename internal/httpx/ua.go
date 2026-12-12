@@ -2,7 +2,7 @@ package httpx
 
 import "runtime/debug"
 
-const projectURL = "https://github.com/stiffis/lazycider"
+const projectURL = "https://github.com/stiffis/sidraCLI"
 
 func UserAgent(version string) string {
 	if version == "" {
@@ -13,7 +13,7 @@ func UserAgent(version string) string {
 	if version == "" || version == "(devel)" || !tokenSafe(version) {
 		version = "dev"
 	}
-	return "lazycider/" + version + " (+" + projectURL + ")"
+	return "sidraCLI/" + version + " (+" + projectURL + ")"
 }
 
 func tokenSafe(s string) bool {

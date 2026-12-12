@@ -8,11 +8,11 @@ import (
 	"strconv"
 	"sync"
 
-	"github.com/stiffis/lazycider/internal/backend"
-	"github.com/stiffis/lazycider/internal/caps"
-	"github.com/stiffis/lazycider/internal/clock"
-	"github.com/stiffis/lazycider/internal/safefile"
-	"github.com/stiffis/lazycider/internal/secret"
+	"github.com/stiffis/sidraCLI/internal/backend"
+	"github.com/stiffis/sidraCLI/internal/caps"
+	"github.com/stiffis/sidraCLI/internal/clock"
+	"github.com/stiffis/sidraCLI/internal/safefile"
+	"github.com/stiffis/sidraCLI/internal/secret"
 )
 
 const kindName = "mpd"
@@ -72,7 +72,7 @@ func open(ctx context.Context, opts map[string]string, env backend.Env) (backend
 	}
 	if root := opts["musicDir"]; root != "" {
 		config, err := os.UserConfigDir()
-		if err != nil || !filepath.IsAbs(root) || filepath.Clean(root) == string(filepath.Separator) || within(filepath.Join(config, "lazycider"), root) || within(root, filepath.Join(config, "lazycider")) {
+		if err != nil || !filepath.IsAbs(root) || filepath.Clean(root) == string(filepath.Separator) || within(filepath.Join(config, "sidraCLI"), root) || within(root, filepath.Join(config, "sidraCLI")) {
 			return nil, rejected("invalid MPD music directory")
 		}
 		m.files, err = safefile.OpenTree(root)

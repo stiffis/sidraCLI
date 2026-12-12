@@ -8,10 +8,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stiffis/lazycider/internal/clock"
-	"github.com/stiffis/lazycider/internal/lyrics"
-	"github.com/stiffis/lazycider/internal/lyrics/lyricstest"
-	"github.com/stiffis/lazycider/internal/music"
+	"github.com/stiffis/sidraCLI/internal/clock"
+	"github.com/stiffis/sidraCLI/internal/lyrics"
+	"github.com/stiffis/sidraCLI/internal/lyrics/lyricstest"
+	"github.com/stiffis/sidraCLI/internal/music"
 )
 
 func TestInvariantB20_PrecedenceMatchesV1ForAll18Combinations(t *testing.T) {

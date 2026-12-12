@@ -1,15 +1,15 @@
 package pages
 
 import (
-	"github.com/stiffis/lazycider/internal/caps"
-	"github.com/stiffis/lazycider/internal/i18n"
-	"github.com/stiffis/lazycider/internal/intent"
-	"github.com/stiffis/lazycider/internal/tui/comp"
-	"github.com/stiffis/lazycider/internal/tui/comp/grid"
-	"github.com/stiffis/lazycider/internal/tui/comp/home"
-	"github.com/stiffis/lazycider/internal/tui/comp/search"
-	"github.com/stiffis/lazycider/internal/tui/comp/settings"
-	"github.com/stiffis/lazycider/internal/tui/comp/tracklist"
+	"github.com/stiffis/sidraCLI/internal/caps"
+	"github.com/stiffis/sidraCLI/internal/i18n"
+	"github.com/stiffis/sidraCLI/internal/intent"
+	"github.com/stiffis/sidraCLI/internal/tui/comp"
+	"github.com/stiffis/sidraCLI/internal/tui/comp/grid"
+	"github.com/stiffis/sidraCLI/internal/tui/comp/home"
+	"github.com/stiffis/sidraCLI/internal/tui/comp/search"
+	"github.com/stiffis/sidraCLI/internal/tui/comp/settings"
+	"github.com/stiffis/sidraCLI/internal/tui/comp/tracklist"
 )
 
 func newHome(d Deps, r intent.Route) comp.Component      { return home.New(d.Env) }

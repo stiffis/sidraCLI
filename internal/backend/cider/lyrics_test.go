@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/stiffis/lazycider/internal/music"
+	"github.com/stiffis/sidraCLI/internal/music"
 )
 
 const ttmlBody = `<?xml version="1.0" encoding="UTF-8"?>

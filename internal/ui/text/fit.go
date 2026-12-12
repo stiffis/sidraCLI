@@ -5,7 +5,7 @@ import (
 
 	"github.com/charmbracelet/x/ansi"
 
-	core "github.com/stiffis/lazycider/internal/text"
+	core "github.com/stiffis/sidraCLI/internal/text"
 )
 
 const (

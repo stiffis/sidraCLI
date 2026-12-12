@@ -22,7 +22,7 @@ func Query() string { return query }
 
 func Wanted(getenv func(string) string) bool {
 	t := getenv("TERM")
-	return t != "" && t != "dumb" && getenv("NO_COLOR") == "" && getenv("LAZYCIDER_TERM_PROBE") != "off" &&
+	return t != "" && t != "dumb" && getenv("NO_COLOR") == "" && getenv("SIDRACLI_TERM_PROBE") != "off" &&
 		term.IsTerminal(os.Stdin.Fd()) && term.IsTerminal(os.Stdout.Fd())
 }
 

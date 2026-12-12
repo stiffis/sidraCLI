@@ -9,9 +9,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/stiffis/lazycider/internal/backend/backendtest"
-	"github.com/stiffis/lazycider/internal/music"
-	"github.com/stiffis/lazycider/internal/text"
+	"github.com/stiffis/sidraCLI/internal/backend/backendtest"
+	"github.com/stiffis/sidraCLI/internal/music"
+	"github.com/stiffis/sidraCLI/internal/text"
 )
 
 const hostileField = "  HX\x1b]52;c;SGVsbG8=\x07\u009b2J\u202e\u2066\U0010eeee  name\x00\t "

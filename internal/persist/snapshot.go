@@ -1,6 +1,6 @@
 package persist
 
-import "github.com/stiffis/lazycider/internal/music"
+import "github.com/stiffis/sidraCLI/internal/music"
 
 type UI struct {
 	Folds     []string

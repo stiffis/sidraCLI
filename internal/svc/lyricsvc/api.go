@@ -3,8 +3,8 @@ package lyricsvc
 import (
 	"context"
 
-	"github.com/stiffis/lazycider/internal/clock"
-	"github.com/stiffis/lazycider/internal/lyrics"
+	"github.com/stiffis/sidraCLI/internal/clock"
+	"github.com/stiffis/sidraCLI/internal/lyrics"
 )
 
 type Deps struct {

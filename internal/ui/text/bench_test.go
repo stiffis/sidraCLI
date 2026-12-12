@@ -3,7 +3,7 @@ package text
 import (
 	"testing"
 
-	core "github.com/stiffis/lazycider/internal/text"
+	core "github.com/stiffis/sidraCLI/internal/text"
 )
 
 var sink string

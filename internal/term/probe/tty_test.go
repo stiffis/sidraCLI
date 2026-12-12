@@ -55,7 +55,7 @@ func TestLightBackgroundAndColorFGBG(t *testing.T) {
 
 func TestTERM08_ProbeIsSkippedWithoutATerminalAndOnOptOut(t *testing.T) {
 	for _, env := range []map[string]string{
-		{"TERM": "xterm-256color", "LAZYCIDER_TERM_PROBE": "off"},
+		{"TERM": "xterm-256color", "SIDRACLI_TERM_PROBE": "off"},
 		{"TERM": "dumb"},
 		{"TERM": "xterm-256color", "NO_COLOR": "1"},
 		{"TERM": ""},

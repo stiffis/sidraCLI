@@ -20,7 +20,7 @@ func DefaultSettings() Settings {
 		Language: "auto",
 		Artwork:  ArtworkSettings{Mode: ArtworkAuto, CacheMaxMB: 64},
 		Backend: BackendSettings{
-			Kind: "cider",
+			Kind: "sidra",
 			Cider: CiderSettings{
 				APIBase:     "http://localhost:10767",
 				TokenHeader: "apptoken",
@@ -60,7 +60,7 @@ func Defaults() *Effective {
 }
 
 func (e *Effective) LyricsProviders() []Toggle {
-	if e.SourceOf(PathLyricsProviders) != SourceDefault || e.Backend.Kind == "cider" {
+	if e.SourceOf(PathLyricsProviders) != SourceDefault || (e.Backend.Kind == "cider" || e.Backend.Kind == "sidra") {
 		return e.Lyrics
 	}
 	out := make([]Toggle, len(e.Lyrics))

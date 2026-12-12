@@ -10,7 +10,7 @@ import (
 	"testing"
 	"unicode"
 
-	"github.com/stiffis/lazycider/internal/backend/cider"
+	"github.com/stiffis/sidraCLI/internal/backend/cider"
 )
 
 const hostilePayload = "\x1b]52;c;SGVsbG8=\x07\x1b[2J\u009b31m\u202e\u2066\U0010eeee\u0305\u0305\u0305\u0305\x1bP+q\x1b\\\x1b_Ga=T\x1b\\"
@@ -146,7 +146,7 @@ func TestTERM01_HeroTitlesAreSanitized(t *testing.T) {
 
 func TestSECFS01_RestoredPlaylistNameIsSanitized(t *testing.T) {
 	be := startHostileCider(t, true)
-	path := filepath.Join(os.Getenv("XDG_CONFIG_HOME"), "lazycider", "state.json")
+	path := filepath.Join(os.Getenv("XDG_CONFIG_HOME"), "sidraCLI", "state.json")
 	if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
 		t.Fatal(err)
 	}

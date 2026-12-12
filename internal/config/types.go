@@ -1,6 +1,6 @@
 package config
 
-import "github.com/stiffis/lazycider/internal/i18n"
+import "github.com/stiffis/sidraCLI/internal/i18n"
 
 const Version = 1
 

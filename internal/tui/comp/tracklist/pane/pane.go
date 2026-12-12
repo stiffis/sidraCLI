@@ -5,13 +5,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/stiffis/lazycider/internal/intent"
-	"github.com/stiffis/lazycider/internal/music"
-	"github.com/stiffis/lazycider/internal/tui/comp"
-	"github.com/stiffis/lazycider/internal/ui/keymap"
-	"github.com/stiffis/lazycider/internal/ui/listview"
-	"github.com/stiffis/lazycider/internal/ui/text"
-	"github.com/stiffis/lazycider/internal/ui/theme"
+	"github.com/stiffis/sidraCLI/internal/intent"
+	"github.com/stiffis/sidraCLI/internal/music"
+	"github.com/stiffis/sidraCLI/internal/tui/comp"
+	"github.com/stiffis/sidraCLI/internal/ui/keymap"
+	"github.com/stiffis/sidraCLI/internal/ui/listview"
+	"github.com/stiffis/sidraCLI/internal/ui/text"
+	"github.com/stiffis/sidraCLI/internal/ui/theme"
 )
 
 type Cur uint8

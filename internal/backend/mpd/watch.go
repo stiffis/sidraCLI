@@ -5,7 +5,7 @@ import (
 	"io"
 	"time"
 
-	"github.com/stiffis/lazycider/internal/music"
+	"github.com/stiffis/sidraCLI/internal/music"
 )
 
 func (m *client) Watch(ctx context.Context) (<-chan music.Change, error) {

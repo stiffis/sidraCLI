@@ -16,7 +16,7 @@ import (
 	"github.com/charmbracelet/lipgloss"
 	"github.com/muesli/termenv"
 
-	"github.com/stiffis/lazycider/internal/backend/cider"
+	"github.com/stiffis/sidraCLI/internal/backend/cider"
 )
 
 const (
@@ -39,17 +39,17 @@ var variants = []*variant{v2}
 var envHooks []func(testing.TB)
 
 var pinnedEnv = [][2]string{
-	{"LAZYCIDER_LANG", "en"},
-	{"LAZYCIDER_THEME", "system"},
-	{"LAZYCIDER_THEME_FAMILY", ""},
-	{"LAZYCIDER_BACKEND", ""},
-	{"LAZYCIDER_POLLING", ""},
-	{"LAZYCIDER_TERM_PROBE", "off"},
+	{"SIDRACLI_LANG", "en"},
+	{"SIDRACLI_THEME", "system"},
+	{"SIDRACLI_THEME_FAMILY", ""},
+	{"SIDRACLI_BACKEND", ""},
+	{"SIDRACLI_POLLING", ""},
+	{"SIDRACLI_TERM_PROBE", "off"},
 	{"NO_COLOR", ""},
 	{"COLORFGBG", ""},
 	{"CIDER_API_TOKEN_FILE", ""},
 	{"CIDER_API_TOKEN", sentinelToken},
-	{"LAZYCIDER_ARTWORK", "blocks"},
+	{"SIDRACLI_ARTWORK", "blocks"},
 }
 
 func isolateEnvironment(tb testing.TB) {
@@ -61,7 +61,7 @@ func isolateEnvironment(tb testing.TB) {
 	tb.Setenv("TERM", "xterm-256color")
 	tb.Setenv("TMUX", "")
 	tb.Setenv("STY", "")
-	tb.Setenv("LAZYCIDER_FORCE_UNICODE_PLACEHOLDER", "")
+	tb.Setenv("SIDRACLI_FORCE_UNICODE_PLACEHOLDER", "")
 	tb.Setenv("CIDER_STOREFRONT", "us")
 	tb.Setenv("XDG_CONFIG_HOME", tb.TempDir())
 	tb.Setenv("XDG_CACHE_HOME", tb.TempDir())

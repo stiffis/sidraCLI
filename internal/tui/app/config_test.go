@@ -8,15 +8,15 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/stiffis/lazycider/internal/config"
-	"github.com/stiffis/lazycider/internal/event"
-	"github.com/stiffis/lazycider/internal/intent"
-	"github.com/stiffis/lazycider/internal/lyrics"
-	lyricsall "github.com/stiffis/lazycider/internal/lyrics/all"
-	"github.com/stiffis/lazycider/internal/persist"
-	"github.com/stiffis/lazycider/internal/svc"
-	"github.com/stiffis/lazycider/internal/tui/comp"
-	"github.com/stiffis/lazycider/internal/ui/layout"
+	"github.com/stiffis/sidraCLI/internal/config"
+	"github.com/stiffis/sidraCLI/internal/event"
+	"github.com/stiffis/sidraCLI/internal/intent"
+	"github.com/stiffis/sidraCLI/internal/lyrics"
+	lyricsall "github.com/stiffis/sidraCLI/internal/lyrics/all"
+	"github.com/stiffis/sidraCLI/internal/persist"
+	"github.com/stiffis/sidraCLI/internal/svc"
+	"github.com/stiffis/sidraCLI/internal/tui/comp"
+	"github.com/stiffis/sidraCLI/internal/ui/layout"
 )
 
 func TestFS06_StateDirectoryFailureAppearsInView(t *testing.T) {
@@ -166,7 +166,7 @@ func BenchmarkLocaleSwap(b *testing.B) {
 func svcOut(evs ...event.Event) svc.Out { return svc.Out{Events: evs} }
 
 func TestBootResolvesAutoLanguageOnce(t *testing.T) {
-	t.Setenv("LAZYCIDER_LANG", "es")
+	t.Setenv("SIDRACLI_LANG", "es")
 	a, _ := cfgApp(t)
 	rev := a.env.Rev
 	a.bootConfig()

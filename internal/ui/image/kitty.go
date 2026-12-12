@@ -4,8 +4,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/stiffis/lazycider/internal/artwork"
-	"github.com/stiffis/lazycider/internal/term/kitty"
+	"github.com/stiffis/sidraCLI/internal/artwork"
+	"github.com/stiffis/sidraCLI/internal/term/kitty"
 )
 
 const (

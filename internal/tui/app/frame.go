@@ -6,13 +6,13 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/stiffis/lazycider/internal/i18n"
-	"github.com/stiffis/lazycider/internal/tui/comp"
-	"github.com/stiffis/lazycider/internal/tui/comp/statusline"
-	"github.com/stiffis/lazycider/internal/ui/layout"
-	"github.com/stiffis/lazycider/internal/ui/memo"
-	"github.com/stiffis/lazycider/internal/ui/text"
-	"github.com/stiffis/lazycider/internal/ui/theme"
+	"github.com/stiffis/sidraCLI/internal/i18n"
+	"github.com/stiffis/sidraCLI/internal/tui/comp"
+	"github.com/stiffis/sidraCLI/internal/tui/comp/statusline"
+	"github.com/stiffis/sidraCLI/internal/ui/layout"
+	"github.com/stiffis/sidraCLI/internal/ui/memo"
+	"github.com/stiffis/sidraCLI/internal/ui/text"
+	"github.com/stiffis/sidraCLI/internal/ui/theme"
 )
 
 const clearDelay = 30 * time.Millisecond

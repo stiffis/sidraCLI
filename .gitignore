@@ -1,4 +1,4 @@
-/lazycider
+/build/
 *.test
 /coverage.out
 .env

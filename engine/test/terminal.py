@@ -1,0 +1,93 @@
+"""Drive the actual Go TUI through its native addon using a private test profile."""
+import errno
+import fcntl
+import json
+import os
+from pathlib import Path
+import pty
+import select
+import signal
+import struct
+import termios
+import tempfile
+import time
+
+
+def exercise(root):
+    config = root / "sidraCLI"
+    config.mkdir(mode=0o700)
+    providers = [{"id": name, "enabled": False} for name in ("backend", "lrclib", "lyricsovh")]
+    (config / "config.json").write_text(json.dumps({"version": 1, "lyrics": {"providers": providers}}))
+    (config / "config.json").chmod(0o600)
+    log = root / "calls"
+    log.touch()
+    pid, fd = pty.fork()
+    if pid == 0:
+        fcntl.ioctl(0, termios.TIOCSWINSZ, struct.pack("HHHH", 42, 120, 0, 0))
+        os.environ.update(HOME=str(root), XDG_CONFIG_HOME=str(root), XDG_CACHE_HOME=str(root),
+                          TERM="xterm-256color", SIDRACLI_TERM_PROBE="off", SIDRACLI_LANG="en",
+                          SIDRACLI_BACKEND="sidra", SIDRACLI_ARTWORK="off")
+        os.execvp("node", ["node", str(Path(__file__).with_suffix(".cjs")), str(log)])
+
+    screen = bytearray()
+
+    def pump():
+        if select.select([fd], [], [], 0.05)[0]:
+            try:
+                screen.extend(os.read(fd, 65536))
+            except OSError as e:
+                if e.errno != errno.EIO:
+                    raise
+
+    def until(predicate, label):
+        deadline = time.monotonic() + 8
+        while not predicate():
+            if time.monotonic() > deadline:
+                raise AssertionError(f"Timed out waiting for {label}: {screen[-1200:]!r}, calls={log.read_text()}")
+            pump()
+
+    def key(seq):
+        os.write(fd, seq)
+        pump()
+
+    def logged(op):
+        return f'"op":"{op}"' in log.read_text()
+
+    reaped = False
+    try:
+        until(lambda: b"No Song Playing" in screen, "initial player frame")
+        key(b"g")
+        time.sleep(0.10)
+        key(b"/")
+        time.sleep(0.10)
+        key(b"waltz")
+        key(b"\r")
+        until(lambda: b"Terminal Waltz" in screen, "search results")
+        key(b"j")
+        key(b"\r")
+        until(lambda: logged("play"), "play from catalog")
+        assert '"value":"725"' in log.read_text()
+        key(b" ")
+        until(lambda: logged("playPause"), "pause")
+        key(b"\x03")
+        deadline = time.monotonic() + 8
+        while time.monotonic() < deadline:
+            pump()
+            child, status = os.waitpid(pid, os.WNOHANG)
+            if child:
+                reaped = True
+                assert os.waitstatus_to_exitcode(status) == 0, status
+                break
+        assert reaped, "TUI did not exit"
+        assert b"\x1b[?1049l" in screen, "TUI did not restore the terminal"
+    finally:
+        if not reaped:
+            os.kill(pid, signal.SIGKILL)
+            os.waitpid(pid, 0)
+        os.close(fd)
+
+
+if __name__ == "__main__":
+    with tempfile.TemporaryDirectory() as tmp:
+        exercise(Path(tmp))
+    print("Terminal OK · search, select, play, pause, quit")

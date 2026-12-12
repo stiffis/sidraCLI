@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/stiffis/lazycider/internal/persist"
-	core "github.com/stiffis/lazycider/internal/text"
-	ui "github.com/stiffis/lazycider/internal/ui/text"
+	"github.com/stiffis/sidraCLI/internal/persist"
+	core "github.com/stiffis/sidraCLI/internal/text"
+	ui "github.com/stiffis/sidraCLI/internal/ui/text"
 )
 
 func TestTERM01_TruncateDisplaySanitizesBeforeMeasuring(t *testing.T) {
@@ -30,7 +30,7 @@ func TestTERM01_TruncateDisplaySanitizesBeforeMeasuring(t *testing.T) {
 
 func TestSECFS01_LoadPersistedStateCleansPlaylistName(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
-	path := filepath.Join(os.Getenv("XDG_CONFIG_HOME"), "lazycider", persist.FileName)
+	path := filepath.Join(os.Getenv("XDG_CONFIG_HOME"), "sidraCLI", persist.FileName)
 	if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
 		t.Fatal(err)
 	}

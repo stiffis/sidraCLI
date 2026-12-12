@@ -3,7 +3,7 @@ package layout
 import (
 	"math"
 
-	"github.com/stiffis/lazycider/internal/ui/theme"
+	"github.com/stiffis/sidraCLI/internal/ui/theme"
 )
 
 const (

@@ -1,8 +1,8 @@
 package settings
 
 import (
-	"github.com/stiffis/lazycider/internal/config"
-	"github.com/stiffis/lazycider/internal/i18n"
+	"github.com/stiffis/sidraCLI/internal/config"
+	"github.com/stiffis/sidraCLI/internal/i18n"
 )
 
 type rowKind uint8
@@ -111,6 +111,8 @@ func Registry() [][]Field {
 
 func connectionFields(kind string) []Field {
 	switch kind {
+	case "sidra":
+		return nil
 	case "mpd":
 		return []Field{
 			f(config.PathMPDAddress, i18n.BackendOptAddress, i18n.BackendHelpGeneric, "mpdaddress"),
@@ -124,6 +126,8 @@ func connectionFields(kind string) []Field {
 
 func backendName(kind string) i18n.Key {
 	switch kind {
+	case "sidra":
+		return i18n.BackendSidra
 	case "mpd":
 		return i18n.BackendMPD
 	case "mpris":

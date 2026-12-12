@@ -12,7 +12,7 @@ func esCore() []Entry {
 		CoreStateReplace & areaMask:       {Other: "state.json fue rechazado ({1}). ¿Reemplazarlo? y/N"},
 		CoreStateNewer & areaMask:         {Other: "state.json es de una versión más nueva; esta sesión no lo guardará"},
 		CoreStateSaveFailed & areaMask:    {Other: "no se pudo guardar state.json: {1}"},
-		CoreSaveLocked & areaMask:         {Other: "otra instancia de lazycider está guardando; se reintentará"},
+		CoreSaveLocked & areaMask:         {Other: "otra instancia de sidraCLI está guardando; se reintentará"},
 		CoreStateUnavailable & areaMask:   {Other: "No se puede guardar esta sesión ({1})"},
 	}
 }

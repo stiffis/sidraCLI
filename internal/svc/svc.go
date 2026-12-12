@@ -3,7 +3,7 @@ package svc
 import (
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/stiffis/lazycider/internal/event"
+	"github.com/stiffis/sidraCLI/internal/event"
 )
 
 type ID uint8

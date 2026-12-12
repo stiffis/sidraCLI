@@ -1,4 +1,4 @@
-module github.com/stiffis/lazycider
+module github.com/stiffis/sidraCLI
 
 go 1.25.0
 

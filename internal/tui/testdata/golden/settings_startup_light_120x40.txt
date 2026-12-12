@@ -2,13 +2,13 @@
  Settings                                                                                 config.json · not created yet 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 █▾ Appearance                                                                                                           
-     Theme mode ................  light                                                            [env LAZYCIDER_THEME]
-     Palette family ............  gruvbox                                                   [env LAZYCIDER_THEME_FAMILY]
+     Theme mode ................  light                                                             [env SIDRACLI_THEME]
+     Palette family ............  gruvbox                                                    [env SIDRACLI_THEME_FAMILY]
      Background ................  terminal                                                                              
-     Artwork ...................  blocks                                                         [env LAZYCIDER_ARTWORK]
+     Artwork ...................  blocks                                                          [env SIDRACLI_ARTWORK]
      Artwork cache (MB) ........  64                                                                                    
  ▾ Language                                                                                                             
-     Language ..................  en                                                                [env LAZYCIDER_LANG]
+     Language ..................  en                                                                 [env SIDRACLI_LANG]
  ▾ Playback source                                                                                                      
      Backend ...................  Cider                                                                                 
  ▾ Cider connection                                                                                                     
@@ -43,13 +43,13 @@
  Settings                                                                                 config.json · not created yet 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  ▾ Appearance                                                                                                           
-     Theme mode ................  light                                                            [env LAZYCIDER_THEME]
-     Palette family ............  gruvbox                                                   [env LAZYCIDER_THEME_FAMILY]
+     Theme mode ................  light                                                             [env SIDRACLI_THEME]
+     Palette family ............  gruvbox                                                    [env SIDRACLI_THEME_FAMILY]
      Background ................  terminal                                                                              
-     Artwork ...................  blocks                                                         [env LAZYCIDER_ARTWORK]
+     Artwork ...................  blocks                                                          [env SIDRACLI_ARTWORK]
      Artwork cache (MB) ........  64                                                                                    
  ▾ Language                                                                                                             
-     Language ..................  en                                                                [env LAZYCIDER_LANG]
+     Language ..................  en                                                                 [env SIDRACLI_LANG]
  ▾ Playback source                                                                                                      
      Backend ...................  Cider                                                                                 
 █▾ Cider connection                                                                                                     
@@ -84,13 +84,13 @@
  Settings                                                                                 config.json · not created yet 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  ▾ Appearance                                                                                                           
-     Theme mode ................  light                                                            [env LAZYCIDER_THEME]
-     Palette family ............  gruvbox                                                   [env LAZYCIDER_THEME_FAMILY]
+     Theme mode ................  light                                                             [env SIDRACLI_THEME]
+     Palette family ............  gruvbox                                                    [env SIDRACLI_THEME_FAMILY]
      Background ................  terminal                                                                              
-     Artwork ...................  blocks                                                         [env LAZYCIDER_ARTWORK]
+     Artwork ...................  blocks                                                          [env SIDRACLI_ARTWORK]
      Artwork cache (MB) ........  64                                                                                    
  ▾ Language                                                                                                             
-     Language ..................  en                                                                [env LAZYCIDER_LANG]
+     Language ..................  en                                                                 [env SIDRACLI_LANG]
  ▾ Playback source                                                                                                      
      Backend ...................  Cider                                                                                 
  ▾ Cider connection                                                                                                     

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/stiffis/lazycider/internal/text"
+	"github.com/stiffis/sidraCLI/internal/text"
 )
 
 func benchRow(i int) map[string]any {

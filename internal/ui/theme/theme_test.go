@@ -7,7 +7,7 @@ import (
 
 	"github.com/muesli/termenv"
 
-	"github.com/stiffis/lazycider/internal/term/probe"
+	"github.com/stiffis/sidraCLI/internal/term/probe"
 )
 
 func TestTerminalFamilyEmitsOnlyANSISlots(t *testing.T) {

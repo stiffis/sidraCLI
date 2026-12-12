@@ -12,11 +12,11 @@ import (
 
 	"github.com/godbus/dbus/v5"
 
-	"github.com/stiffis/lazycider/internal/backend"
-	"github.com/stiffis/lazycider/internal/backend/backendtest"
-	"github.com/stiffis/lazycider/internal/caps"
-	"github.com/stiffis/lazycider/internal/clock"
-	"github.com/stiffis/lazycider/internal/music"
+	"github.com/stiffis/sidraCLI/internal/backend"
+	"github.com/stiffis/sidraCLI/internal/backend/backendtest"
+	"github.com/stiffis/sidraCLI/internal/caps"
+	"github.com/stiffis/sidraCLI/internal/clock"
+	"github.com/stiffis/sidraCLI/internal/music"
 )
 
 type fakePlayer struct {
@@ -171,7 +171,7 @@ func TestPlayerSelectionRejectsInvalidNames(t *testing.T) {
 
 // Run inside a fresh dbus-run-session. Never interact with a desktop player's bus.
 func TestPrivateSession(t *testing.T) {
-	if os.Getenv("LAZYCIDER_TEST_PRIVATE_BUS") != "1" {
+	if os.Getenv("SIDRACLI_TEST_PRIVATE_BUS") != "1" {
 		t.Skip("requires dbus-run-session")
 	}
 	srv, err := session(t.Context(), &signals{dirty: make(chan struct{}, 1)})
@@ -179,7 +179,7 @@ func TestPrivateSession(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer srv.Close()
-	name := prefix + "lazycider_test"
+	name := prefix + "sidraCLI_test"
 	reply, err := srv.RequestName(name, dbus.NameFlagDoNotQueue)
 	if err != nil || reply != dbus.RequestNameReplyPrimaryOwner {
 		t.Fatal(reply, err)
@@ -191,7 +191,7 @@ func TestPrivateSession(t *testing.T) {
 	if err = srv.Export(service, path, player); err != nil {
 		t.Fatal(err)
 	}
-	b, err := open(t.Context(), map[string]string{"player": "lazycider_test"}, backend.Env{})
+	b, err := open(t.Context(), map[string]string{"player": "sidraCLI_test"}, backend.Env{})
 	if err != nil {
 		t.Fatal(err)
 	}

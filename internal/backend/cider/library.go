@@ -3,7 +3,7 @@ package cider
 import (
 	"context"
 
-	"github.com/stiffis/lazycider/internal/backend"
+	"github.com/stiffis/sidraCLI/internal/backend"
 )
 
 func (c *Client) ListLibraryPlaylists(ctx context.Context) ([]apiPlaylist, error) {

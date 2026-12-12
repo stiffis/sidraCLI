@@ -9,8 +9,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/stiffis/lazycider/internal/clock"
-	"github.com/stiffis/lazycider/internal/httpx"
+	"github.com/stiffis/sidraCLI/internal/clock"
+	"github.com/stiffis/sidraCLI/internal/httpx"
 )
 
 const providerBurst = 3
